@@ -107,6 +107,10 @@
                             <i class="bi bi-microsoft-teams"></i>
                             Connect with Teams
                         </button>
+
+                        <button class="btn-connect btn-connect-google" @click="handleConnect('google')">
+                            <span class="gw-label">Sign up with <span class="gw-name"><span class="g-b">G</span><span class="g-r">o</span><span class="g-y">o</span><span class="g-b">g</span><span class="g-g">l</span><span class="g-r">e</span> <span class="gw-ws">Workspace</span></span></span>
+                        </button>
                     </div>
 
                     <div class="terms-text text-black">
@@ -257,7 +261,7 @@ export default {
             }
         },
 
-        async handleConnect(this: any, provider: "slack" | "teams") {
+        async handleConnect(this: any, provider: "slack" | "teams" | "google") {
             this.formError = "";
             const { org_name, industry, website_url } = this.orgProfile;
             if (!org_name.trim() || !industry || !website_url.trim()) {
@@ -575,6 +579,7 @@ select.org-input {
 .connect-row {
     display: flex;
     flex-direction: row;
+    flex-wrap: wrap;
     gap: 12px;
 }
 
@@ -620,6 +625,39 @@ select.org-input {
 
 .btn-connect-teams:hover {
     background: #4756d6;
+}
+
+.btn-connect-google {
+    flex: 1 1 100%;
+    background: #fff;
+    color: #1f1f1f;
+    border: 1px solid #dadce0;
+    font-weight: 500;
+    box-shadow: 0 1px 2px rgba(60, 64, 67, 0.08);
+}
+
+.btn-connect-google:hover {
+    background: #f8f9fa;
+    border-color: #bdc1c6;
+    box-shadow: 0 1px 3px rgba(60, 64, 67, 0.16);
+}
+
+.gw-label {
+    white-space: nowrap;
+}
+
+.gw-name {
+    font-weight: 600;
+}
+
+.g-b { color: #4285f4; }
+.g-r { color: #ea4335; }
+.g-y { color: #fbbc05; }
+.g-g { color: #34a853; }
+
+.gw-ws {
+    color: #5f6368;
+    font-weight: 500;
 }
 
 .back-row {

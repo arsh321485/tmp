@@ -744,10 +744,11 @@ footer nav a{color:var(--muted);font-weight:600}
 <div class="wrap">
 <div class="sh"><div class="eyebrow">FAQ</div><h2>Frequently asked questions</h2></div>
 <div class="faqs" id="faqs">
-<div class="fq"><h3>Which platforms does TestMyPlan work with?</h3><p>Slack and Microsoft Teams. Drills run in channels and direct messages, so participants never need another tool.</p></div>
-<div class="fq"><h3>Do participants need a TestMyPlan account?</h3><p>No. Participants receive drill cards in Slack or Teams and respond there. Only admins use the setup screens.</p></div>
+<div class="fq"><h3>Which platforms does TestMyPlan work with?</h3><p>Slack, Microsoft Teams and Google Chat. Drills run in channels and direct messages, so participants never need another tool.</p></div>
+<div class="fq"><h3>Do participants need a TestMyPlan account?</h3><p>No. Participants receive drill cards in Slack, Teams or Google Chat and respond there. Only admins use the setup screens.</p></div>
 <div class="fq"><h3>Does a drill touch our production systems?</h3><p>No. Drills are simulations. TestMyPlan does not connect to your infrastructure; it tests people, roles and decisions.</p></div>
-<div class="fq"><h3>Which modules are available?</h3><p>Cybersecurity, Privacy and Business Continuity. See <a href="/home/knowledge-base#modules" target="_top">Modules</a> in the knowledge base.</p></div>
+<div class="fq"><h3>Is it safe to run OT drills near live plant?</h3><p>Yes. OT drills never connect to control networks, PLCs or safety systems. They rehearse the decisions operations, safety and security staff would make, such as when to move a process to a safe state.</p></div>
+<div class="fq"><h3>Which modules are available?</h3><p>Cybersecurity, OT and ICS, Privacy and Business Continuity. See the <a href="/home/ot-and-ics" target="_top">OT and ICS module</a>, or <a href="/home/knowledge-base#modules" target="_top">Modules</a> in the knowledge base.</p></div>
 <div class="fq"><h3>Can admins change a scenario mid-drill?</h3><p>Yes. Admins can inject new developments, such as a failed restore or an unreachable role holder, while a drill is live.</p></div>
 <div class="fq"><h3>What evidence do we get?</h3><p>A report per drill covering response times, actions within target, gaps, training needs and RTO, RPO and MTPOD results.</p></div>
 <div class="fq"><h3>Can I get a DPA?</h3><p>Yes. Our <a href="/home/dpa" target="_top">Data Processing Agreement</a> is available to all customers. Enterprise customers can request a countersigned copy from <a href="mailto:legal@testmyplan.ai">legal@testmyplan.ai</a>.</p></div>
@@ -760,13 +761,13 @@ footer nav a{color:var(--muted);font-weight:600}
 <section class="sec" style="padding:72px 0 96px">
 <div class="wrap">
 <div class="sh"><div class="eyebrow">Guides</div><h2>Popular in the knowledge base</h2></div>
-<div class="kbl"><a href="/home/knowledge-base#platform-guide" target="_top">Platform guide</a><a href="/home/knowledge-base#roles-teams" target="_top">Roles, teams &amp; backups</a><a href="/home/knowledge-base#scenario-injects" target="_top">Scenario injects</a><a href="/home/knowledge-base#slack-teams" target="_top">Slack &amp; Teams integration</a><a href="/home/knowledge-base#reports" target="_top">Drill reports &amp; evidence</a><a href="/home/knowledge-base#compliance" target="_top">Certifications &amp; compliance</a></div>
+<div class="kbl"><a href="/home/knowledge-base#platform-guide" target="_top">Platform guide</a><a href="/home/knowledge-base#roles-teams" target="_top">Roles, teams &amp; backups</a><a href="/home/knowledge-base#scenario-injects" target="_top">Scenario injects</a><a href="/home/knowledge-base#slack-teams" target="_top">Slack, Teams &amp; Google Chat integration</a><a href="/home/knowledge-base#reports" target="_top">Drill reports &amp; evidence</a><a href="/home/knowledge-base#compliance" target="_top">Certifications &amp; compliance</a></div>
 </div>
 </section>
 </main>
 <div id="ftr"></div>
 <script src="/marketing/assets/f4798f8ff3ea.js"></script>
-<script src="/marketing/assets/8e92d0039f12.js"></script>
+<script src="/marketing/assets/3a4c7df1f87c.js"></script>
 <script>
 const q=document.getElementById('q'),fqs=[...document.querySelectorAll('.fq')],nr=document.getElementById('nores');
 function filt(){const s=q.value.trim().toLowerCase();let n=0;fqs.forEach(f=>{const m=!s||f.textContent.toLowerCase().includes(s);f.hidden=!m;if(m)n++});nr.hidden=n>0}

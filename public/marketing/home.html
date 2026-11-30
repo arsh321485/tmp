@@ -2,7 +2,7 @@
 <html lang="en"><head><script>window.__resources = {"tmpLogo":"/marketing/assets/44f1cff0f159.svg"};</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TestMyPlan — Incident response drills inside Slack and Teams</title>
+<title>TestMyPlan — Incident response drills inside Slack, Teams and Google Chat</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
@@ -490,7 +490,7 @@ p{margin:0;text-wrap:pretty}
 .mc{padding:52px 22px 26px;font-size:15px;line-height:1.55;color:#cfcbca;border-top:1px solid #303233;position:relative}
 .mc.pl{font-family:var(--disp);font-weight:700;font-size:19px;color:#fff;letter-spacing:-.015em;line-height:1.25}
 .band{position:absolute;left:0;top:14px;z-index:2;font-size:13px;font-weight:800;color:#fff;padding:5px 12px;border-radius:6px;white-space:nowrap}
-.b1{background:var(--ok)}.b2{background:var(--plum)}.b3{background:var(--amber)}
+.b1{background:var(--ok)}.b2{background:var(--plum)}.b3{background:var(--amber)}.b4{background:var(--red-deep)}
 .side{background:var(--red);border-radius:var(--rm);display:grid;place-items:center;padding:20px 0}
 .side span{writing-mode:vertical-rl;font-family:var(--disp);font-weight:700;font-size:15px;color:#fff;letter-spacing:.01em}
 .legend{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:28px;font-size:14px;color:#b3aead}
@@ -703,16 +703,20 @@ footer nav a{color:var(--muted);font-weight:600}
 @media (max-width:980px){.ms-grid{grid-template-columns:minmax(0,1fr)}.sla{overflow-x:auto}}
 @media (max-width:680px){.ms-pts{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>.nav-dd{position:relative;display:flex;align-items:center}.nav-dd-b{font:inherit;font-weight:600;font-size:14.5px;color:var(--muted);background:none;border:0;padding:0;cursor:pointer;display:flex;align-items:center;gap:6px}.nav-dd-b:hover,.nav-dd-b.on,.nav-dd.open .nav-dd-b{color:var(--ink)}.nav-dd-b svg{width:12px;height:12px;transition:transform .15s}.nav-dd.open .nav-dd-b svg{transform:rotate(180deg)}.nav-dd-b:focus-visible{outline:2px solid var(--red);outline-offset:4px;border-radius:4px}.nav-dd-m{position:absolute;top:calc(100% + 18px);left:-18px;width:320px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 48px -24px rgba(20,21,22,.35),0 2px 6px rgba(20,21,22,.06);padding:8px;display:none;z-index:30}.nav-dd-m::before{content:"";position:absolute;left:0;right:0;top:-20px;height:20px}.nav-dd.open .nav-dd-m{display:block}@media (hover:hover){.nav-dd:hover .nav-dd-m{display:block}}.nav-links .nav-dd-m a{display:block;padding:10px 12px;border-radius:10px;color:var(--ink)}.nav-links .nav-dd-m a:hover,.nav-links .nav-dd-m a.on{background:var(--surface-2);color:var(--ink)}.nav-dd-m a b{display:block;font-size:14.5px;font-weight:800}.nav-dd-m a small{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-top:1px}</style>
+<style>.strip .dm-l{color:inherit}.strip .dm-l:hover{color:var(--red-deep)}</style>
+<style>img.ico{object-fit:contain}</style>
+<style>.gw-logo{height:18px;width:auto;display:block;transform:translateY(1px)}.btn.btn-gchat{background:#fff;color:#141516;border-color:var(--line-strong)}.btn.btn-gchat:hover{background:#fff;color:#141516;border-color:#141516}</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute">
 <symbol id="slack" viewBox="0 0 24 24"><rect x="9.5" y="2" width="3.6" height="9" rx="1.8" fill="#36C5F0"></rect><rect x="2" y="9.9" width="9" height="3.6" rx="1.8" fill="#36C5F0" transform="translate(0 0)"></rect><rect x="10.9" y="13" width="3.6" height="9" rx="1.8" fill="#ECB22E"></rect><rect x="13" y="10.5" width="9" height="3.6" rx="1.8" fill="#2EB67D"></rect></symbol>
-<symbol id="teams" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="3" fill="#5059C9"></rect><path d="M5.5 9h7v1.8H10V16H8v-5.2H5.5z" fill="#fff"></path><circle cx="19" cy="7.5" r="2.5" fill="#7B83EB"></circle><rect x="16.5" y="11" width="5.5" height="7" rx="2.5" fill="#7B83EB"></rect></symbol>
+<symbol id="teams" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="3" fill="#5059C9"></rect><path d="M5.5 9h7v1.8H10V16H8v-5.2H5.5z" fill="#fff"></path><circle cx="19" cy="7.5" r="2.5" fill="#7B83EB"></circle><rect x="16.5" y="11" width="5.5" height="7" rx="2.5" fill="#7B83EB"></rect></symbol><symbol id="gchat" viewBox="0 0 24 24"><path d="M5 3.5h14a2 2 0 0 1 2 2v9.5a2 2 0 0 1-2 2h-8.5L6 20.5V17H5a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2z" fill="#141516"></path><path d="M7.5 8.5h9M7.5 12h6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"></path></symbol>
 </svg>
 <header class="nav">
 <div class="wrap">
 <a class="brand" href="#top"><img src="/marketing/assets/44f1cff0f159.svg" alt="TestMyPlan"><b>TestMyPlan</b></a>
-<nav class="nav-links"><a href="/home/how-it-works" target="_top">How it works</a><a href="/home/live-threats" target="_top">Live threats</a><a href="/home/knowledge-base" target="_top">Knowledge base</a><a href="/home/partners" target="_top">Partners</a><a href="/home/support" target="_top">Support</a></nav>
+<nav class="nav-links"><div class="nav-dd"><button type="button" class="nav-dd-b" aria-expanded="false" aria-controls="nav-dd-m">Modules<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="nav-dd-m" id="nav-dd-m"><a href="/home/business-continuity" target="_top"><b>Business Continuity</b><small>Critical processes, tested</small></a><a href="/home/cybersecurity" target="_top"><b>Cybersecurity</b><small>Five-phase response plan</small></a><a href="/home/ot-and-ics" target="_top"><b>OT and ICS</b><small>Safety-first plant response</small></a><a href="/home/data-protection" target="_top"><b>Data Protection</b><small>Clock-driven breach sequence</small></a></div></div><a href="/home/how-it-works" target="_top">How it works</a><a href="/home/use-cases" target="_top">Use cases</a><a href="/home/live-threats" target="_top">Live threats</a><a href="/home/knowledge-base" target="_top">Knowledge base</a><a href="/home/partners" target="_top">Partners</a><a href="/home/support" target="_top">Support</a></nav>
 <div class="nav-cta"><a class="btn btn-red btn-sm" href="#" data-signup="choose">Sign up</a></div>
 </div>
 </header>
@@ -720,12 +724,12 @@ footer nav a{color:var(--muted);font-weight:600}
 <section class="hero">
 <div class="wrap">
 <div>
-<div class="tag"><span>Prepared</span>Incident and continuity drills, run where your team works</div>
+<div class="tag"><span>Prepared</span>Incident, OT and continuity drills, run where your team works</div>
 <h1>Test your incident plan <em>before</em> an attacker does.</h1>
-<p class="lede">TestMyPlan runs role-based incident response and business continuity drills inside Slack and Microsoft Teams — every person gets their exact action, the clock runs, and you get audit-ready evidence of who did what, and how fast.</p>
+<p class="lede">TestMyPlan runs role-based incident response, OT and business continuity drills inside Slack, Microsoft Teams and Google Chat — every person gets their exact action, the clock runs, and you get audit-ready evidence of who did what, and how fast.</p>
 <div class="signup" id="signup">
-<a class="btn btn-slack" href="#" data-signup="slack"><svg class="ico"><use href="#slack"></use></svg>Sign up with Slack</a>
-<a class="btn btn-teams" href="#" data-signup="teams"><svg class="ico"><use href="#teams"></use></svg>Sign up with Microsoft Teams</a>
+<a class="btn btn-slack" href="#" data-signup="slack"><img class="ico" src="/marketing/assets/92274991ab6c.png" alt="">Sign up with Slack</a>
+<a class="btn btn-teams" href="#" data-signup="teams"><img class="ico" src="/marketing/assets/657523607571.png" alt="">Sign up with Microsoft Teams</a><a class="btn btn-teams btn-gchat" href="#" data-signup="gchat">Sign up with <img class="gw-logo" src="/marketing/assets/3be267aff40a.png" alt="Google Workspace"></a>
 </div>
 <div class="fine"><span>No new tool to learn</span><span>Set up in one sitting</span><span>Evidence for auditors</span></div>
 </div>
@@ -752,15 +756,15 @@ footer nav a{color:var(--muted);font-weight:600}
 </section>
 <section class="strip">
 <div class="wrap">
-<div class="dm"><b>Business Continuity</b><span>Critical processes, tested</span><small>Sample scenarios</small><ul><li>Primary data centre outage</li><li>Key supplier fails to deliver</li><li>Head office inaccessible after fire or flood</li><li>Payments platform down at month-end close</li><li>Mass staff absence from illness or travel disruption</li></ul></div>
-<div class="dm"><b>Cybersecurity</b><span>Five-phase response plan</span><small>Sample scenarios</small><ul><li>Ransomware encrypts file servers overnight</li><li>Business email compromise and fraudulent payment request</li><li>Privileged admin credentials stolen</li><li>Zero-day exploited on internet-facing VPN</li><li>DDoS takes the customer portal offline</li></ul></div>
-<div class="dm"><b>Privacy</b><span>Clock-driven breach sequence</span><small>Sample scenarios</small><ul><li>Customer database exfiltrated and posted for sale</li><li>Personal data emailed to the wrong recipient</li><li>Unencrypted laptop with HR records lost</li><li>Third-party processor reports a breach</li><li>Extortion threat to leak patient or employee data</li></ul></div>
-<div class="met"><span><i>RTO</i><i>RPO</i><i>MTPOD</i></span><b>Measured, not assumed.</b><em>Every drill records the recovery times you actually achieve across continuity, cyber and privacy scenarios, alongside the targets in your plan.</em></div>
+<div class="dm"><b><a class="dm-l" href="/home/business-continuity" target="_top">Business Continuity</a></b><span>Critical processes, tested</span><small>Sample scenarios</small><ul><li>Primary data centre outage</li><li>Key supplier fails to deliver</li><li>Head office inaccessible after fire or flood</li><li>Payments platform down at month-end close</li><li>Mass staff absence from illness or travel disruption</li></ul></div>
+<div class="dm"><b><a class="dm-l" href="/home/cybersecurity" target="_top">Cybersecurity</a></b><span>Five-phase response plan</span><small>Sample scenarios</small><ul><li>Ransomware encrypts file servers overnight</li><li>Business email compromise and fraudulent payment request</li><li>Privileged admin credentials stolen</li><li>Zero-day exploited on internet-facing VPN</li><li>DDoS takes the customer portal offline</li></ul></div><div class="dm dm-ot"><b><a class="dm-l" href="/home/ot-and-ics" target="_top">OT and ICS</a></b><span>Safety-first plant response</span><small>Sample scenarios</small><ul class="ot-ul"><li>PLC logic altered to change setpoints while the HMI shows normal values</li><li>Safety instrumented system tampered with or tripped unexpectedly</li><li>Ransomware on IT forces a precautionary shutdown of operations</li><li>Vendor remote access abused to reach the control network</li><li>Unauthorised Modbus or DNP3 commands stop pumps or open breakers</li></ul></div>
+<div class="dm"><b><a class="dm-l" href="/home/data-protection" target="_top">Data Protection</a></b><span>Clock-driven breach sequence</span><small>Sample scenarios</small><ul><li>Customer database exfiltrated and posted for sale</li><li>Personal data emailed to the wrong recipient</li><li>Unencrypted laptop with HR records lost</li><li>Third-party processor reports a breach</li><li>Extortion threat to leak patient or employee data</li></ul></div>
+<div class="std"><div class="std-h"><small>Standards covered</small><p><b>Every drill produces evidence mapped to the clause it tests.</b> Clause-by-clause detail is on each module page.</p></div><div class="std-grid"><div class="std-g"><a href="/home/business-continuity" target="_top"><h3>Business Continuity</h3><span>Know more →</span></a><ul><li>ISO 22301</li><li>ISO/IEC 27031</li><li>NIST SP 800-34</li><li>DORA</li></ul></div><div class="std-g"><a href="/home/cybersecurity" target="_top"><h3>Cybersecurity</h3><span>Know more →</span></a><ul><li>ISO/IEC 27001</li><li>ISO/IEC 27035</li><li>NIST CSF 2.0</li><li>NIST SP 800-61</li><li>NIS2</li><li>PCI DSS v4.0</li><li>SOC 2</li></ul></div><div class="std-g"><a href="/home/ot-and-ics" target="_top"><h3>OT and ICS</h3><span>Know more →</span></a><ul><li>ISA/IEC 62443</li><li>NIST SP 800-82</li><li>NERC CIP-008</li><li>NCA OTCC</li><li>TSA Pipeline SD</li></ul></div><div class="std-g"><a href="/home/data-protection" target="_top"><h3>Data Protection</h3><span>Know more →</span></a><ul><li>GDPR</li><li>ISO/IEC 27701</li><li>Bahrain PDPL</li><li>Saudi PDPL</li><li>UAE PDPL</li><li>HIPAA</li></ul></div></div></div><style>@media (min-width:981px){.strip .wrap{grid-template-columns:repeat(4,minmax(0,1fr))}.strip .dm{padding-left:26px;padding-right:26px}.strip .dm:first-child{padding-left:0}}.strip ul.ot-ul li::before{background:var(--ink);border-radius:2px}.strip .std{grid-column:1/-1;border-top:1px solid var(--line);padding:28px 0 32px}.std-h{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:baseline}.strip .std-h small{margin-top:0}.std-h p{flex:1 1 420px;font-size:15px;color:var(--muted);max-width:760px}.std-h p b{display:inline;font-family:var(--ui);font-size:15px;color:var(--ink);letter-spacing:0}.std-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px}.std-g{background:var(--bg);border:1px solid var(--line);border-radius:var(--rm);padding:18px}.std-g>a{display:flex;justify-content:space-between;align-items:baseline;gap:8px;color:var(--ink)}.std-g>a h3{font-size:16px}.std-g>a span{font-size:13px;font-weight:800;color:var(--red-deep);white-space:nowrap}.std-g>a:hover span{color:var(--ink)}.strip .std-g ul{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.strip .std-g li{display:inline-flex;align-items:center;gap:6px;border:0;padding:4px 10px 4px 6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:700;color:var(--ink)}.strip .std-g li::before{width:14px;height:14px;border-radius:50%;transform:none;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/9px no-repeat}@media (max-width:980px){.std-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:680px){.std-grid{grid-template-columns:minmax(0,1fr)}}</style><div class="met"><span><i>RTO</i><i>RPO</i><i>MTPOD</i></span><b>Measured, not assumed.</b><em>Every drill records the recovery times you actually achieve across continuity, cyber and privacy scenarios, alongside the targets in your plan.</em></div>
 </div>
 </section>
 <section class="sec" id="see-it-run">
 <div class="wrap">
-<div class="sec-head"><div><div class="eyebrow">See it run</div><h2>A full drill, without leaving the chat.</h2></div><p>One command to launch, one tap to respond, an evidence report at the end. Pick a module and switch between Slack and Microsoft Teams.</p></div>
+<div class="sec-head"><div><div class="eyebrow">See it run</div><h2>A full drill, without leaving the chat.</h2></div><p>The admin launches the drill, each team member gets their action and responds with one tap, and an evidence report lands at the end. Pick a module and switch between Slack, Microsoft Teams and Google Chat.</p></div>
 <div id="demo-reel"></div>
 </div>
 </section>
@@ -776,7 +780,7 @@ footer nav a{color:var(--muted);font-weight:600}
 <div class="prob"><div class="prob-n">03</div><h3>Heavy to run</h3><p>Testing plans adds administrative overhead, and orchestrating tests is a challenge.</p></div>
 <div class="prob"><div class="prob-n">04</div><h3>Nobody knows their move</h3><p>Many roles and responsibilities exist, but no one is clear on what to do when an attack hits.</p></div>
 <div class="prob"><div class="prob-n">05</div><h3>Gaps in coverage</h3><p>Plans don’t comprehensively cover threats, incidents, causes, scenarios and phases.</p></div>
-<div class="prob"><div class="prob-n">06</div><h3>Untrained responders</h3><p>IT teams are not trained to respond effectively to an incident.</p></div>
+<div class="prob"><div class="prob-n">06</div><h3>Untrained responders</h3><p>IT and OT teams are not trained to respond effectively to an incident.</p></div>
 <div class="prob"><div class="prob-n">07</div><h3>Proof on demand</h3><p>Regulators and customers increasingly demand regular incident testing — and evidence of it.</p></div>
 <div class="prob"><div class="prob-n">08</div><h3>“Plan not tested”</h3><p>One of the most common audit observations in organisations.</p></div>
 <div class="prob"><div class="prob-n">09</div><h3>No method</h3><p>No methodical, process-based approach to testing that yields real data and assurance.</p></div>
@@ -789,7 +793,7 @@ footer nav a{color:var(--muted);font-weight:600}
 <div class="wrap">
 <div class="sec-head">
 <div><div class="eyebrow">The TestMyPlan approach</div><h2>One method across continuity, recovery and response.</h2></div>
-<p>Every plan is mapped to your own processes — with their RTO, RPO and MTPOD — and technology, covers every threat and incident, and is exercised end to end — from trigger to post-incident activity.</p>
+<p>Every plan is mapped to your own processes — with their RTO, RPO and MTPOD — and technology, including operational technology, covers every threat and incident, and is exercised end to end — from trigger to post-incident activity.</p>
 </div>
 <div class="matrix-wrap">
 <div class="matrix">
@@ -806,6 +810,10 @@ footer nav a{color:var(--muted);font-weight:600}
 <div class="mc" data-k="Objective"><span class="band b3">Coverage of all threats and incidents</span>Identify, contain, eradicate and recover from cybersecurity incidents.</div>
 <div class="mc" data-k="Approach and scope">Structured approach to incident detection, containment, eradication and recovery.</div>
 <div class="mc" data-k="Implementation and maintenance">Regular assessment and testing of the incident response plan.</div>
+<div class="mc pl">OT and ICS Response</div>
+<div class="mc" data-k="Objective"><span class="band b4">Safety first: people, plant and process</span>Detect, contain and recover from attacks on industrial control systems without creating an unsafe state.</div>
+<div class="mc" data-k="Approach and scope">Safety-first response with operations and safety staff, IT/OT boundary isolation, evidence capture and manual fallback.</div>
+<div class="mc" data-k="Implementation and maintenance">Regular ICS drills, with golden images, spare hardware and vendor support verified.</div>
 </div>
 <div class="side"><span>End-to-end preparedness · trigger to post-incident activity</span></div>
 </div>
@@ -828,6 +836,7 @@ footer nav a{color:var(--muted);font-weight:600}
 <div class="injr"><div><b>Incident Commander unreachable</b><small>Hand over to backup · Cyber Response Team</small></div><button type="button">Inject</button></div>
 <div class="injr"><div><b>Regulator calls for a status update</b><small>Privacy · Data Protection Officer</small></div><button type="button">Inject</button></div>
 <div class="injr"><div><b>Payroll process down past RTO</b><small>Business Continuity · Process owner</small></div><button type="button">Inject</button></div>
+<div class="injr"><div><b>PLC logic differs from known-good copy</b><small>OT and ICS · Control systems engineer</small></div><button type="button">Inject</button></div>
 </div>
 </div>
 </div>
@@ -840,7 +849,7 @@ footer nav a{color:var(--muted);font-weight:600}
 </div>
 <div class="sol">
 <div class="sol-c wide"><div class="n">01</div><p>Test readiness to respond to incidents with role plays and scenarios that expose delayed detection, ineffective containment and weak communication.</p></div>
-<div class="sol-c"><div class="n">02</div><p>Identify readiness and dependencies for each incident.</p></div>
+<div class="sol-c"><div class="n">02</div><p>Identify readiness and dependencies for each incident, including IT/OT dependencies.</p></div>
 <div class="sol-c"><div class="n">03</div><p>Pinpoint the users who need training — and in which areas.</p></div>
 <div class="sol-c"><div class="n">04</div><p>Develop team competencies drill by drill.</p></div>
 <div class="sol-c"><div class="n">05</div><p>Meet internal audit and compliance requirements with evidence.</p></div>
@@ -854,10 +863,10 @@ footer nav a{color:var(--muted);font-weight:600}
 <div class="wrap">
 <div class="sec-head">
 <div><div class="eyebrow">How it works</div><h2>From sign-up to first drill in four steps.</h2></div>
-<p>Admins configure once. Participants never leave Slack or Teams.</p>
+<p>Admins configure once. Participants never leave Slack, Teams or Google Chat.</p>
 </div>
 <div class="steps">
-<div class="step"><h3>Confirm threats and processes</h3><p>Start from your organisation profile, set criticality, and map critical processes to their RTO, RPO and MTPOD.</p></div>
+<div class="step"><h3>Confirm threats and processes</h3><p>Start from your organisation profile, set criticality, map critical processes to their RTO, RPO and MTPOD, and set safe states for OT sites.</p></div>
 <div class="step"><h3>Assign roles and backups</h3><p>Build response teams with a mandatory backup for every role and the exact action each one owns.</p></div>
 <div class="step"><h3>Run the drill and inject</h3><p>Scenarios unfold phase by phase in channel — each person gets one clear action and a clock, while admins inject new developments.</p></div>
 <div class="step"><h3>Get the evidence</h3><p>Response times, gaps, training needs and RTO/RPO/MTPOD results — ready for audit and the board.</p></div>
@@ -865,13 +874,175 @@ footer nav a{color:var(--muted);font-weight:600}
 <div class="chain"><span>Threats</span><i>→</i><span>Incidents</span><i>→</i><span>Causes</span><i>→</i><span>Scenarios</span><i>→</i><span>Phases</span><i>→</i><span>Actions</span></div>
 </div>
 </section>
+<style>
+.tm-band{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px}
+.tm-built{background:var(--surface);border:1px solid var(--line);border-radius:var(--rl);padding:28px}
+.tm-you{background:var(--red);border-radius:var(--rl);padding:28px;color:#fff;display:flex;flex-direction:column}
+.tm-k{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tm-you .tm-k{color:#fff}
+.tm-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.tm-items div{border-top:2px solid var(--ink);padding-top:14px}
+.tm-items h3{font-size:18px}
+.tm-items p{font-size:14.5px;color:var(--muted);margin-top:6px}
+.tm-dom{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tm-dom span{background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:700;color:var(--ink)}
+.tm-dom span.ot{background:var(--ink);border-color:var(--ink);color:#fff}
+.tm-steps2{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:12px;flex:1}
+.tm-steps2 li{display:flex;gap:14px;align-items:flex-start;font-family:var(--disp);font-size:21px;font-weight:700;line-height:1.25}
+.tm-steps2 li b{flex:none;width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:14px}
+.tm-steps2 small{display:block;font-family:var(--ui);font-size:14px;font-weight:600;margin-top:4px;color:#fff}
+.tm-you .btn{margin-top:22px;background:#fff;color:var(--red-deep);align-self:flex-start}
+.tm-you .btn:hover{background:var(--ink);color:#fff}
+
+.ot-blk{margin-top:72px}
+.sec-head + .ot-blk{margin-top:0}
+.ot-h{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid #3a3c3d;padding-bottom:14px;margin-bottom:24px}
+.ot-h span{font-family:var(--disp);font-size:13px;font-weight:700;color:var(--hi)}
+.ot-h h3{font-size:clamp(22px,2.4vw,28px);color:#fff}
+.ot-h p{margin-left:auto;color:#b3aead;font-size:15px;max-width:440px;text-align:right}
+.ot-card{background:#1f2122;border:1px solid #2e3031;border-radius:var(--rm);padding:22px}
+.ot-card h4{font-family:var(--disp);font-size:17px;color:#fff;margin:0;letter-spacing:-.02em}
+.ot-card p{font-size:14.5px;color:#c4bfbe;margin-top:8px}
+.ot-lbl{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#b3aead}
+.ot-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;counter-reset:f}
+.ot-flow div{background:#1f2122;border:1px solid #2e3031;border-radius:var(--rm);padding:18px}
+.ot-flow div::before{counter-increment:f;content:"0" counter(f);display:block;font-family:var(--disp);font-size:28px;font-weight:800;color:var(--hi);line-height:1;margin-bottom:10px}
+.ot-flow b{display:block;color:#fff;font-size:15.5px;line-height:1.35}
+.ot-flow small{display:block;color:#b3aead;font-size:13.5px;margin-top:6px;line-height:1.45}
+.ot-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.stride{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.stride div{background:#2a2c2d;border-radius:10px;padding:12px}
+.stride b{display:flex;align-items:baseline;gap:8px;color:#fff;font-size:14.5px}
+.stride b i{font-style:normal;font-family:var(--disp);font-size:22px;font-weight:800;color:var(--hi);line-height:1}
+.stride small{display:block;color:#b3aead;font-size:12.5px;margin-top:4px;line-height:1.4}
+.atree{margin-top:14px;display:flex;flex-direction:column;align-items:center;gap:0}
+.atree .root{background:var(--red);color:#fff;border-radius:10px;padding:10px 16px;font-weight:800;font-size:14px;text-align:center}
+.atree .stem{width:2px;height:16px;background:#4a4c4d}
+.atree .br{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;border-top:2px solid #4a4c4d;padding-top:14px}
+.atree .br div{background:#2a2c2d;border-radius:10px;padding:10px 12px;font-size:13px;color:#d9d5d4;font-weight:600;line-height:1.4;border:1px solid transparent}
+.atree .br div em{display:block;font-style:normal;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#b3aead;margin-top:6px}
+.atree .br div.cheap{border-color:var(--hi);color:#fff}
+.atree .br div.cheap em{color:var(--hi)}
+.kc{display:flex;flex-direction:column;gap:12px}
+.kc-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center;background:#1f2122;border:1px solid #2e3031;border-radius:var(--rm);padding:16px 18px}
+.kc-row>div:first-child b{display:block;font-family:var(--disp);color:#fff;font-size:16px}
+.kc-row>div:first-child small{color:#b3aead;font-size:12.5px;font-weight:600}
+.kc-ch{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.kc-ch span{background:#2a2c2d;border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:700;color:#e8e4e3}
+.kc-ch i{font-style:normal;color:#7d7877;font-size:13px}
+.kc-row.s2{border-color:var(--hi)}
+.kc-row.s2 .kc-ch span{background:var(--hi);color:var(--ink)}
+.kc-note{display:flex;gap:12px;align-items:center;color:#d9d5d4;font-size:15px;padding:4px 2px}
+.kc-note::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--hi)}
+.attck{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.attck .ot-card{padding:18px}
+.attck .ot-card.key{border-color:var(--hi)}
+.attck ul{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-direction:column;gap:6px}
+.attck li{font-size:13.5px;color:#e8e4e3;font-weight:600;display:flex;justify-content:space-between;gap:8px}
+.attck li code{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--hi)}
+
+.inc-sec{background:var(--surface-2);border-top:1px solid var(--line)}
+.inc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.inc-c{background:var(--surface);border:1px solid var(--line);border-radius:var(--rm);padding:22px;display:flex;flex-direction:column}
+.inc-y{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.inc-y b{font-family:var(--disp);font-size:13px;font-weight:800;color:var(--red-deep);background:var(--red-tint);border-radius:7px;padding:3px 9px}
+.inc-y small{font-size:12px;font-weight:700;color:var(--muted);text-align:right}
+.inc-c h3{font-size:19px;margin-top:14px}
+.inc-c p{font-size:14.5px;color:var(--muted);margin-top:8px}
+.inc-c .ls{margin-top:auto;padding-top:14px;border-top:1px dashed var(--line-strong);font-size:13.5px;font-weight:700;color:var(--ink)}
+.inc-c .ls::before{content:"Drill it: ";color:var(--red-deep)}
+.inc-c.hero-c{background:var(--ink);border-color:var(--ink)}
+.inc-c.hero-c h3{color:#fff}
+.inc-c.hero-c p{color:#c4bfbe}
+.inc-c.hero-c .ls{color:#fff;border-color:#4a4c4d}
+.inc-c.hero-c .ls::before{color:var(--hi)}
+.inc-c.hero-c .inc-y small{color:#b3aead}
+
+.ir-map{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.ir-p{background:var(--surface);border:1px solid var(--line);border-radius:var(--rm);padding:18px 16px}
+.ir-p i{font-style:normal;display:block;font-family:var(--disp);font-size:34px;font-weight:800;color:var(--red);line-height:1}
+.ir-p b{display:block;font-size:15.5px;color:var(--ink);margin-top:8px}
+.ir-p small{display:block;font-size:13px;color:var(--muted);margin-top:4px;line-height:1.45}
+.ir-n{grid-row:2;border-radius:10px;background:var(--ink);color:#fff;font-size:13px;font-weight:700;padding:9px 14px;text-align:center}
+.ir-n small{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--hi)}
+.ir-src{display:flex;justify-content:space-between;gap:16px;margin-top:12px;font-size:13px;color:var(--muted);font-weight:600}
+.ir-rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:48px}
+.ir-r{border-top:2px solid var(--ink);padding-top:18px}
+.ir-r span{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--red-deep)}
+.ir-r h3{font-size:18px;margin-top:8px}
+.ir-r p{font-size:14.5px;color:var(--muted);margin-top:8px}
+.ir-cta{margin-top:56px;background:var(--ink);border-radius:var(--rl);padding:28px 32px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.ir-cta div{flex:1;min-width:260px}
+.ir-cta b{display:block;font-family:var(--disp);font-size:22px;color:#fff;letter-spacing:-.02em}
+.ir-cta p{color:#c4bfbe;font-size:15px;margin-top:6px}
+.ir-roles{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.ir-roles span{border:1px solid #4a4c4d;border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:700;color:#e8e4e3}
+
+@media (max-width:980px){
+.tm-band,.ot-two{grid-template-columns:minmax(0,1fr)}
+.ot-flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+.attck,.ir-rules{grid-template-columns:repeat(2,minmax(0,1fr))}
+.inc{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ir-map{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ir-n{grid-row:auto}
+.ot-h{flex-wrap:wrap}.ot-h p{margin-left:0;text-align:left}
+}
+@media (max-width:680px){
+.tm-items,.stride,.atree .br,.attck,.ir-rules,.inc,.ot-flow{grid-template-columns:minmax(0,1fr)}
+.ir-map{grid-template-columns:repeat(2,minmax(0,1fr))}
+.kc-row{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+
+<section class="sec" id="threat-model" style="padding-top:0">
+<div class="wrap">
+<div class="sec-head">
+<div><div class="eyebrow">Threat modeling, done for you</div><h2>We build the threat model. You add the people.</h2></div>
+<p>TestMyPlan develops your threat profile, models threats for every domain and supplies the incidents and their causes. Just add users to team roles and start testing.</p>
+</div>
+<div class="tm-band">
+<div class="tm-built">
+<div class="tm-k">Built by TestMyPlan</div>
+<div class="tm-items">
+<div><h3>Threat profile</h3><p>Shaped by your sector, size, region and technology, then kept current as the threat landscape shifts.</p></div>
+<div><h3>Threat models</h3><p>Assets, data flows, trust boundaries and rated threats, with mitigations, for every domain you run.</p></div>
+<div><h3>Incidents and causes</h3><p>Each threat is broken into realistic incidents, their root causes, scenarios, phases and actions.</p></div>
+</div>
+<div class="tm-dom" aria-label="Domains covered"><span>IT and cloud</span><span class="ot">OT and ICS</span><span>Privacy</span><span>Business continuity</span><span>Disaster recovery</span><span>Third party and supply chain</span><span>Physical and people</span></div>
+</div>
+<div class="tm-you">
+<div class="tm-k">Your part</div>
+<ol class="tm-steps2">
+<li><b>1</b><div>Add users to team roles<small>A named person and a backup for every role.</small></div></li>
+<li><b>2</b><div>Start testing<small>The scenario runs in Slack, Teams or Google Chat, phase by phase.</small></div></li>
+</ol>
+<a class="btn" href="#" data-signup="choose">Start testing</a>
+</div>
+</div>
+</div>
+</section>
+
+<style>.lm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.lm-c{display:flex;flex-direction:column;gap:10px;background:#1f2122;border:1px solid #2e3031;border-radius:var(--rm);padding:24px 22px;color:#d9d5d4;transition:border-color .15s,transform .15s}.lm-c:hover{border-color:var(--hi);color:#d9d5d4;transform:translateY(-2px)}.lm-c small{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#b3aead}.lm-c h3{font-size:21px;color:#fff}.lm-c p{font-size:14.5px;color:#c4bfbe}.lm-ch{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.lm-ch span{background:#2a2c2d;border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:700;color:#e8e4e3}.lm-c em{font-style:normal;margin-top:auto;padding-top:10px;font-weight:800;font-size:14.5px;color:var(--hi)}@media (max-width:980px){.lm{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:680px){.lm{grid-template-columns:minmax(0,1fr)}}</style><section class="sec dark" id="ot">
+<div class="wrap">
+<div class="sec-head">
+<div><div class="eyebrow">Threat modeling by module</div><h2>Every module, modeled with the frameworks your teams already use.</h2></div>
+<p>Each module comes with its threat models, landmark incidents and incident response built in. Pick one to see the detail.</p>
+</div>
+<div class="lm"><a class="lm-c" href="/home/business-continuity" target="_top"><small>Module</small><h3>Business Continuity</h3><p>Business impact analysis, recovery targets and exercises that measure RTO, RPO and MTPOD.</p><div class="lm-ch"><span>BIA</span><span>RTO · RPO · MTPOD</span><span>ISO 22301</span></div><em>Know more →</em></a><a class="lm-c" href="/home/cybersecurity" target="_top"><small>Module</small><h3>Cybersecurity</h3><p>Ransomware, account takeover and supply chain attacks, traced through the Cyber Kill Chain and MITRE ATT&amp;CK.</p><div class="lm-ch"><span>STRIDE</span><span>Cyber Kill Chain</span><span>MITRE ATT&amp;CK</span></div><em>Know more →</em></a><a class="lm-c" href="/home/ot-and-ics" target="_top"><small>Module</small><h3>OT and ICS</h3><p>Safety-first drills for plants, grids and pipelines, modeled with the ICS Kill Chain and MITRE ATT&amp;CK for ICS.</p><div class="lm-ch"><span>STRIDE</span><span>ICS Kill Chain</span><span>ATT&amp;CK for ICS</span></div><em>Know more →</em></a><a class="lm-c" href="/home/data-protection" target="_top"><small>Module</small><h3>Data Protection</h3><p>Privacy threat modeling with LINDDUN, impact assessments and the 72-hour breach clock.</p><div class="lm-ch"><span>LINDDUN</span><span>DPIA</span><span>72-hour clock</span></div><em>Know more →</em></a></div>
+</div>
+</section>
+
+
+
+
+
 <section class="sec ms" id="mssp">
 <div class="wrap">
-<div class="sec-head"><div><div class="eyebrow">For MSSPs &amp; MDR providers</div><h2>Every client’s drills in one console, measured against your SLAs.</h2></div><p>Deliver incident response and continuity testing as a recurring managed service. Each client drills in their own Slack or Teams; you see every response time against the SLA you signed.</p></div>
+<div class="sec-head"><div><div class="eyebrow">For MSSPs &amp; MDR providers</div><h2>Every client’s drills in one console, measured against your SLAs.</h2></div><p>Deliver incident response, OT and continuity testing as a recurring managed service. Each client drills in their own Slack, Teams or Google Chat; you see every response time against the SLA you signed.</p></div>
 <div class="ms-grid">
 <div>
 <div class="ms-pts">
-<div><h3><span>01</span>One console, every client</h3><p>Connect each client’s Slack or Teams. Their data stays separate; you get one view across all of them.</p></div>
+<div><h3><span>01</span>One console, every client</h3><p>Connect each client’s Slack, Teams or Google Chat. Their data stays separate; you get one view across all of them.</p></div>
 <div><h3><span>02</span>SLA clocks on every drill</h3><p>Time to acknowledge, escalate, contain and notify, measured against each client’s contracted SLA.</p></div>
 <div><h3><span>03</span>Catch misses before they’re real</h3><p>Drills show where an SLA would be missed, so you fix the runbook before a live incident tests it.</p></div>
 <div><h3><span>04</span>Evidence for reviews and renewals</h3><p>Client-ready reports for quarterly business reviews, audits and renewals — under your brand.</p></div>
@@ -880,7 +1051,7 @@ footer nav a{color:var(--muted);font-weight:600}
 </div>
 <div class="sla">
 <div class="sla-h"><b>Client SLA board</b><span>24 clients · 38 drills this quarter</span><em>SLA met 87%</em></div>
-<table class="sla-t"><thead><tr><th>Client · last drill</th><th>Acknowledge<small>SLA 15m</small></th><th>Escalate<small>SLA 30m</small></th><th>Contain<small>SLA 4h</small></th><th>Status</th></tr></thead><tbody><tr><td>Northwind Bank<small>Ransomware · 12 Nov</small></td><td>6m</td><td>22m</td><td>3h 10m</td><td><span class="sla-s">Met</span></td></tr><tr><td>Halcyon Health<small>Privacy breach · 9 Nov</small></td><td>12m</td><td class="no">41m</td><td class="no">4h 50m</td><td><span class="sla-s risk">At risk</span></td></tr><tr><td>Brightline Retail<small>Data centre outage · 7 Nov</small></td><td>9m</td><td>18m</td><td>2h 05m</td><td><span class="sla-s">Met</span></td></tr><tr><td>Orbis Logistics<small>BEC fraud · 4 Nov</small></td><td class="no">19m</td><td class="no">35m</td><td>3h 40m</td><td><span class="sla-s br">Breach</span></td></tr></tbody></table>
+<table class="sla-t"><thead><tr><th>Client · last drill</th><th>Acknowledge<small>SLA 15m</small></th><th>Escalate<small>SLA 30m</small></th><th>Contain<small>SLA 4h</small></th><th>Status</th></tr></thead><tbody><tr><td>Northwind Bank<small>Ransomware · 12 Nov</small></td><td>6m</td><td>22m</td><td>3h 10m</td><td><span class="sla-s">Met</span></td></tr><tr><td>Halcyon Health<small>Privacy breach · 9 Nov</small></td><td>12m</td><td class="no">41m</td><td class="no">4h 50m</td><td><span class="sla-s risk">At risk</span></td></tr><tr><td>Brightline Retail<small>Data centre outage · 7 Nov</small></td><td>9m</td><td>18m</td><td>2h 05m</td><td><span class="sla-s">Met</span></td></tr><tr><td>Orbis Logistics<small>BEC fraud · 4 Nov</small></td><td class="no">19m</td><td class="no">35m</td><td>3h 40m</td><td><span class="sla-s br">Breach</span></td></tr><tr><td>Meridian Water<small>OT · PLC tampering · 2 Nov</small></td><td>8m</td><td>24m</td><td>3h 25m</td><td><span class="sla-s">Met</span></td></tr></tbody></table>
 <div class="sla-f"><i></i><span><b>Halcyon Health</b> escalated 11m over SLA. A follow-up drill for the escalation path is scheduled for 21 Nov.</span></div>
 </div>
 </div>
@@ -893,13 +1064,13 @@ footer nav a{color:var(--muted);font-weight:600}
 <p>The threat landscape changes every week. Your incident response and continuity plans should be proven against it just as often.</p>
 </div>
 <div class="why">
-<div class="why-i"><h3><span>01</span>Cyber threat landscape changes</h3><p>New threats and attack vectors emerge constantly. Testing shows whether you are ready for the latest ones.</p></div>
+<div class="why-i"><h3><span>01</span>Cyber threat landscape changes</h3><p>New threats and attack vectors emerge constantly, across IT and OT. Testing shows whether you are ready for the latest ones.</p></div>
 <div class="why-i"><h3><span>02</span>Detection and response capabilities</h3><p>Assess how well you detect and respond to malware outbreaks, data breaches and ransomware before they hit operations, data integrity and reputation.</p></div>
 <div class="why-i"><h3><span>03</span>Assessing incident response plans</h3><p>Simulated attacks and breach scenarios reveal weaknesses such as delayed detection, ineffective containment or inadequate communication.</p></div>
 <div class="why-i"><h3><span>04</span>Backup and recovery validation</h3><p>Confirm backups are complete, accessible and intact, and that recovery restores critical systems promptly.</p></div>
 <div class="why-i"><h3><span>05</span>Evaluation of cybersecurity controls</h3><p>See how your preventive, detective and response controls perform in real-world scenarios — and where the gaps are.</p></div>
 <div class="why-i"><h3><span>06</span>Training and awareness</h3><p>Most incidents start with human error. Drills teach best practice and make sure everyone knows their role.</p></div>
-<div class="why-i"><h3><span>07</span>Compliance and regulatory requirements</h3><p>Demonstrate to regulators that you safeguard data, maintain operations and can recover from cyber incidents.</p></div>
+<div class="why-i"><h3><span>07</span>Compliance and regulatory requirements</h3><p>Demonstrate to regulators that you safeguard data, maintain operations, keep industrial processes safe and can recover from cyber incidents.</p></div>
 <div class="why-i"><h3><span>08</span>Stakeholder confidence and reputation</h3><p>Regular testing reassures customers, investors and your board that cyber risk is managed — protecting trust.</p></div>
 </div>
 </div>
@@ -926,8 +1097,8 @@ footer nav a{color:var(--muted);font-weight:600}
 <span class="prep">Prepared</span>
 <div><h2>Prepare now.</h2><p>Don’t wait to find out in a real incident. Sign up, map your threats and critical processes, and run your first drill this week.</p></div>
 <div class="stack">
-<a class="btn btn-slack" href="#" data-signup="slack"><svg class="ico"><use href="#slack"></use></svg>Sign up with Slack</a>
-<a class="btn btn-teams" href="#" data-signup="teams"><svg class="ico"><use href="#teams"></use></svg>Sign up with Microsoft Teams</a>
+<a class="btn btn-slack" href="#" data-signup="slack"><img class="ico" src="/marketing/assets/92274991ab6c.png" alt="">Sign up with Slack</a>
+<a class="btn btn-teams" href="#" data-signup="teams"><img class="ico" src="/marketing/assets/657523607571.png" alt="">Sign up with Microsoft Teams</a><a class="btn btn-teams btn-gchat" href="#" data-signup="gchat">Sign up with <img class="gw-logo" src="/marketing/assets/3be267aff40a.png" alt="Google Workspace"></a>
 </div>
 </div>
 </div>
@@ -938,14 +1109,14 @@ footer nav a{color:var(--muted);font-weight:600}
 <div class="dlg" id="dlg"></div>
 </div>
 <script src="/marketing/assets/1555a73aba81.js"></script>
-<script src="/marketing/assets/2dc29ec4a0ee.js"></script>
+<script src="/marketing/assets/2a5fd61d861c.js"></script>
 <script src="/marketing/assets/940c50d504cd.js"></script>
 <script>
-const P={slack:{name:'Slack',ws:'Slack workspace URL',ph:'yourcompany.slack.com',perms:['Post drill cards to channels you choose','Send direct messages to assigned participants','Read responses to TestMyPlan messages only']},teams:{name:'Microsoft Teams',ws:'Microsoft 365 tenant domain',ph:'yourcompany.onmicrosoft.com',perms:['Post drill cards to teams and channels you choose','Send chat messages to assigned participants','Read responses to TestMyPlan messages only']}};
+const P={slack:{name:'Slack',ws:'Slack workspace URL',ph:'yourcompany.slack.com',perms:['Post drill cards to channels you choose','Send direct messages to assigned participants','Read responses to TestMyPlan messages only']},teams:{name:'Microsoft Teams',ws:'Microsoft 365 tenant domain',ph:'yourcompany.onmicrosoft.com',perms:['Post drill cards to teams and channels you choose','Send chat messages to assigned participants','Read responses to TestMyPlan messages only']},gchat:{name:'Google Workspace',ws:'Google Workspace domain',ph:'yourcompany.com',perms:['Post drill cards to spaces you choose','Send direct messages to assigned participants','Read responses to TestMyPlan messages only']}};
 let org='org';const ORGS=[['org','My organisation'],['mssp','MSSP / MDR provider'],['consult','Consultancy or auditor'],['resell','Reseller or distributor']];
 const DONE={org:'Approve TestMyPlan there and you\'ll land in setup, starting with your organisational threats.',mssp:'Approve TestMyPlan there and you\'ll land in the MSSP console, where you can connect your first client workspace and set its SLAs.',consult:'Approve TestMyPlan there and you\'ll land in engagement setup, where you can create your first client assessment.',resell:'Approve TestMyPlan there and our partner team will set up your reseller account within one business day.'};
 const modal=document.getElementById('modal'),dlg=document.getElementById('dlg');
-function open(k){if(k==='choose'){dlg.innerHTML=`<div class="dlg-top"><img src="/marketing/assets/44f1cff0f159.svg" alt=""><a href="#" class="x" style="margin-left:auto" data-close>×</a></div><h3>Sign up to TestMyPlan</h3><p>Choose where your team works. Drills run there — no new tool to learn.</p><div class="choose"><a class="btn btn-slack" href="#" data-signup="slack"><svg class="ico"><use href="#slack"></use></svg>Sign up with Slack</a><a class="btn btn-teams" href="#" data-signup="teams"><svg class="ico"><use href="#teams"></use></svg>Sign up with Microsoft Teams</a></div>`;modal.classList.add('open');return}const p=P[k];dlg.innerHTML=`<div class="dlg-top"><img src="/marketing/assets/44f1cff0f159.svg" alt=""><span style="color:var(--faint);font-weight:800">+</span><svg class="ico" style="width:32px;height:32px"><use href="#${k}"></use></svg><a href="#" class="x" style="margin-left:auto" data-close>×</a></div><h3>Sign up with ${p.name}</h3><p>You'll be sent to ${p.name} to approve the app for your organisation.</p><form id="f"><label class="field"><span>Work email</span><input type="email" required placeholder="you@company.com"></label><div class="field"><span>Signing up as</span><div class="orgs" role="radiogroup">${ORGS.map(([v,l])=>`<label><input type="radio" name="org" value="${v}"${v===org?' checked':''}><b>${l}</b></label>`).join('')}</div></div><label class="field" id="mssp-n"${org==='mssp'?'':' hidden'}><span>Client organisations you manage</span><select><option>1–10</option><option>11–50</option><option>51–200</option><option>200+</option></select></label><label class="field"><span>${p.ws}</span><input required placeholder="${p.ph}"></label><div class="perm"><b>TestMyPlan will be able to</b><ul>${p.perms.map(x=>`<li>${x}</li>`).join('')}</ul></div><button class="btn ${k==='slack'?'btn-slack':'btn-red'}" type="submit"><svg class="ico"><use href="#${k}"></use></svg>Continue to ${p.name}</button></form>`;modal.classList.add('open');dlg.querySelector('input').focus();dlg.querySelectorAll('input[name=org]').forEach(r=>r.onchange=()=>{org=r.value;dlg.querySelector('#mssp-n').hidden=org!=='mssp'});dlg.querySelector('#f').onsubmit=e=>{e.preventDefault();dlg.innerHTML=`<div class="done"><div class="ok">✓</div><h3>Redirecting to ${p.name}…</h3><p style="color:var(--muted);margin-top:8px">${DONE[org]}</p><a href="#" class="btn btn-ghost" data-close style="margin-top:18px">Close</a></div>`}}
+function open(k){if(k==='choose'){dlg.innerHTML=`<div class="dlg-top"><img src="/marketing/assets/44f1cff0f159.svg" alt=""><a href="#" class="x" style="margin-left:auto" data-close>×</a></div><h3>Sign up to TestMyPlan</h3><p>Choose where your team works. Drills run there — no new tool to learn.</p><div class="choose"><a class="btn btn-slack" href="#" data-signup="slack"><img class="ico" src="/marketing/assets/92274991ab6c.png" alt="">Sign up with Slack</a><a class="btn btn-teams" href="#" data-signup="teams"><img class="ico" src="/marketing/assets/657523607571.png" alt="">Sign up with Microsoft Teams</a><a class="btn btn-teams btn-gchat" href="#" data-signup="gchat">Sign up with <img class="gw-logo" src="/marketing/assets/3be267aff40a.png" alt="Google Workspace"></a></div>`;modal.classList.add('open');return}const p=P[k];dlg.innerHTML=`<div class="dlg-top"><img src="/marketing/assets/44f1cff0f159.svg" alt=""><span style="color:var(--faint);font-weight:800">+</span><svg class="ico" style="width:32px;height:32px"><use href="#${k}"></use></svg><a href="#" class="x" style="margin-left:auto" data-close>×</a></div><h3>Sign up with ${p.name}</h3><p>You'll be sent to ${p.name} to approve the app for your organisation.</p><form id="f"><label class="field"><span>Work email</span><input type="email" required placeholder="you@company.com"></label><div class="field"><span>Signing up as</span><div class="orgs" role="radiogroup">${ORGS.map(([v,l])=>`<label><input type="radio" name="org" value="${v}"${v===org?' checked':''}><b>${l}</b></label>`).join('')}</div></div><label class="field" id="mssp-n"${org==='mssp'?'':' hidden'}><span>Client organisations you manage</span><select><option>1–10</option><option>11–50</option><option>51–200</option><option>200+</option></select></label><label class="field"><span>${p.ws}</span><input required placeholder="${p.ph}"></label><div class="perm"><b>TestMyPlan will be able to</b><ul>${p.perms.map(x=>`<li>${x}</li>`).join('')}</ul></div><button class="btn ${k==='slack'?'btn-slack':'btn-red'}" type="submit"><svg class="ico"><use href="#${k}"></use></svg>Continue to ${p.name}</button></form>`;modal.classList.add('open');dlg.querySelector('input').focus();dlg.querySelectorAll('input[name=org]').forEach(r=>r.onchange=()=>{org=r.value;dlg.querySelector('#mssp-n').hidden=org!=='mssp'});dlg.querySelector('#f').onsubmit=e=>{e.preventDefault();dlg.innerHTML=`<div class="done"><div class="ok">✓</div><h3>Redirecting to ${p.name}…</h3><p style="color:var(--muted);margin-top:8px">${DONE[org]}</p><a href="#" class="btn btn-ghost" data-close style="margin-top:18px">Close</a></div>`}}
 document.addEventListener('click',e=>{const s=e.target.closest('[data-signup]');if(s){e.preventDefault();if(s.dataset.org)org=s.dataset.org;open(s.dataset.signup)}if(e.target.closest('[data-close]')||e.target===modal){e.preventDefault();modal.classList.remove('open')}});
 document.querySelectorAll('.injr:not(.sent) button').forEach(b=>b.onclick=()=>{const r=b.closest('.injr'),t=new Date();r.classList.add('sent');b.textContent='Sent';r.querySelector('small').textContent='Injected '+t.getHours()+':'+String(t.getMinutes()).padStart(2,'0')+' · awaiting responses'});
 (function(){
@@ -959,7 +1130,8 @@ load();setInterval(load,3e5);
 })();
 document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open')});
 </script>
-<script src="/marketing/assets/743ec555e6fb.js"></script>
+<script src="/marketing/assets/bd35e72879c8.js"></script>
 
 
+<script>(function(){document.querySelectorAll(".nav-dd").forEach(function(d){var b=d.querySelector(".nav-dd-b");function set(o){d.classList.toggle("open",o);b.setAttribute("aria-expanded",o)}b.addEventListener("click",function(e){e.stopPropagation();set(!d.classList.contains("open"))});document.addEventListener("click",function(e){if(!d.contains(e.target))set(false)});d.addEventListener("keydown",function(e){if(e.key==="Escape"){set(false);b.focus()}})})})();</script>
 </body></html>

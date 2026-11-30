@@ -125,6 +125,51 @@ const router = createRouter({
         frameName: "tmp|Sub-processors.html|",
       },
     },
+    {
+      path: "/home/business-continuity",
+      name: "home-business-continuity",
+      component: MarketingPage,
+      meta: {
+        marketingSrc: "/marketing/business-continuity.html",
+        frameName: "tmp|Business Continuity.html|",
+      },
+    },
+    {
+      path: "/home/cybersecurity",
+      name: "home-cybersecurity",
+      component: MarketingPage,
+      meta: {
+        marketingSrc: "/marketing/cybersecurity.html",
+        frameName: "tmp|Cybersecurity.html|",
+      },
+    },
+    {
+      path: "/home/ot-and-ics",
+      name: "home-ot-and-ics",
+      component: MarketingPage,
+      meta: {
+        marketingSrc: "/marketing/ot-and-ics.html",
+        frameName: "tmp|OT and ICS.html|",
+      },
+    },
+    {
+      path: "/home/data-protection",
+      name: "home-data-protection",
+      component: MarketingPage,
+      meta: {
+        marketingSrc: "/marketing/data-protection.html",
+        frameName: "tmp|Data Protection.html|",
+      },
+    },
+    {
+      path: "/home/use-cases",
+      name: "home-use-cases",
+      component: MarketingPage,
+      meta: {
+        marketingSrc: "/marketing/use-cases.html",
+        frameName: "tmp|Use Cases.html|",
+      },
+    },
 
     {
       path: "/industries",

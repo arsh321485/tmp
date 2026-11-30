@@ -5,6 +5,8 @@ const css=`.dr{display:grid;grid-template-columns:340px minmax(0,1fr);gap:40px;a
 .dr-pf button{display:flex;align-items:center;gap:8px;border:0;background:transparent;border-radius:999px;padding:8px 14px;font:700 13.5px var(--ui);color:var(--muted);cursor:pointer}
 .dr-pf button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(20,21,22,.12)}
 .dr-pf svg{width:16px;height:16px}
+.dr-pf{flex-wrap:wrap}.dr-pf button{padding:8px 12px}
+.is-gchat .dr-side{background:#f6f8fc;color:#444746}.is-gchat .dr-side h4{color:#1f1f1f}.is-gchat .dr-side div.on{background:#d3e3fd;color:#041e49;font-weight:700;border-radius:999px}.is-gchat .dr-av{border-radius:50%}.is-gchat .dr-comp{border-radius:999px}
 .dr-tabs{display:flex;flex-direction:column;gap:10px;margin-top:18px}
 .dr-tab{position:relative;overflow:hidden;display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:var(--rm);padding:18px 20px;cursor:pointer;font:inherit;color:inherit;transition:border-color .2s}
 .dr-tab:hover{border-color:var(--line-strong)}.dr-tab.on{border-color:var(--ink)}
@@ -78,37 +80,45 @@ const css=`.dr{display:grid;grid-template-columns:340px minmax(0,1fr);gap:40px;a
 @media (max-width:980px){.dr{grid-template-columns:minmax(0,1fr)}.dr-tab ol{display:none!important}}
 @media (max-width:760px){.dr-win{grid-template-columns:minmax(0,1fr);height:580px}.dr-side{display:none}.dr-rep{grid-template-columns:minmax(0,1fr)}.dr-head .tabs{display:none}}`;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
-const STEPS=['Launch with one command','Every role gets its exact action','One tap to respond, clock running','Live inject tests decisions','Evidence report, ready for audit'];
+const STEPS=['Admin launches the drill','Every role gets its exact action','One tap to respond, clock running','Live inject tests decisions','Evidence report, ready for audit'];
 const MODS=[
 {id:'bc',name:'Business Continuity',sub:'Primary data centre outage',ch:'bcm-drill',tch:'BCM drill',ppl:'9 members',
-admin:{n:'Maya Chen',c:'#006767'},cmd:'/testmyplan run bc "Primary data centre outage"',
+admin:{n:'Maya Chen',c:'#006767'},
 launch:{t:'Primary data centre outage — DC‑1 unavailable',f:[['Critical processes','Payments · Customer service · Payroll'],['People notified','9 across 3 teams'],['Targets','RTO 4h · RPO 1h · MTPOD 24h']]},
 move:{who:{n:'Daniel Okafor',c:'#6b2a6e'},role:'IT Recovery Lead',backup:'Sam Lee',t:'Invoke DR failover for the payments platform',m:14,s:59},
 reply:'Failover started — DR site coming up now.',done:'✓ Daniel completed in 2m 41s · within target',
-inject:{k:'Inject · T+45m',t:'DR replication is 3 hours behind. Payments data since 09:00 is at risk.',b:['Restore from backup','Accept data loss','Escalate']},injDone:'✓ Decision logged by Maya Chen · Restore from backup',
+inject:{to:'Daniel Okafor',k:'Inject · T+45m',t:'DR replication is 3 hours behind. Payments data since 09:00 is at risk.',b:['Restore from backup','Accept data loss','Escalate']},injDone:'✓ Decision logged by Daniel Okafor · Restore from backup',
 report:{t:'Primary data centre outage',m:[['RTO','Target 4h','3h 12m',1],['RPO','Target 1h','3h',0],['MTPOD','Target 24h','Within',1]],foot:'1 gap found · added to the remediation plan'}},
 {id:'cy',name:'Cybersecurity',sub:'Ransomware on file servers',ch:'ir-war-room',tch:'IR war room',ppl:'12 members',
-admin:{n:'Arjun Mehta',c:'#a85a12'},cmd:'/testmyplan run cyber "Ransomware on file servers"',
+admin:{n:'Arjun Mehta',c:'#a85a12'},
 launch:{t:'Ransomware spreading from file server FS‑02',f:[['Plan','IR plan v4 · 5 phases'],['People notified','12 across 4 teams'],['Phase','1 of 5 · Detect & triage']]},
 move:{who:{n:'Priya Shah',c:'#b2111a'},role:'Incident Commander',backup:'Tom Reyes',t:'Authorise network isolation of the finance VLAN',m:9,s:59},
 reply:'Isolation authorised. SOC, confirm once the VLAN is cut.',done:'✓ Priya completed in 3m 12s · within target',
-inject:{k:'Inject · Phase 3',t:'Attackers post a ransom note claiming 200 GB was exfiltrated.',b:['Brief legal & comms','Engage negotiator','Escalate']},injDone:'✓ Decision logged by Arjun Mehta · Brief legal & comms',
+inject:{to:'Priya Shah',k:'Inject · Phase 3',t:'Attackers post a ransom note claiming 200 GB was exfiltrated.',b:['Brief legal & comms','Engage negotiator','Escalate']},injDone:'✓ Decision logged by Priya Shah · Brief legal & comms',
 report:{t:'Ransomware on file servers',m:[['Containment','Target 15m','11m',1],['Escalation','Target 30m','22m',1],['Roles responded','Target 12','11 of 12',0]],foot:'1 role missed · backup reassigned automatically'}},
+{id:'ot',name:'OT and ICS',sub:'PLC logic tampered at a pump station',ch:'ot-control-room',tch:'OT control room',ppl:'10 members',
+admin:{n:'Omar Haddad',c:'#3d5a80'},
+launch:{t:'PLC logic changed at Pump Station 3 — HMI still shows normal',f:[['Safety','Ops and Safety on the response team'],['People notified','10 across 3 teams'],['Phase','1 of 5 · Detect']]},
+move:{who:{n:'Layla Nasser',c:'#b2111a'},role:'Operations Lead',backup:'Victor Diaz',t:'Decide whether to move Pump Station 3 to a safe state',m:9,s:59},
+reply:'Moving PS‑3 to manual control and a safe state. Safety officer confirming.',done:'✓ Layla completed in 4m 05s · within target',
+inject:{to:'Layla Nasser',k:'Inject · Phase 3',t:'A field check shows the tank level 18% higher than the HMI reports.',b:['Isolate IT/OT boundary','Call vendor support','Escalate']},injDone:'✓ Decision logged by Layla Nasser · Isolate IT/OT boundary',
+report:{t:'PLC logic tampered at pump station',m:[['Safe state','Target 10m','4m',1],['IT/OT isolation','Target 30m','26m',1],['Golden image','Target current','Outdated',0]],foot:'1 gap found · PLC golden image refresh added to the plan'}},
 {id:'pr',name:'Privacy',sub:'Customer database exfiltrated',ch:'privacy-response',tch:'Privacy response',ppl:'7 members',
-admin:{n:'Elena Rossi',c:'#6b2a6e'},cmd:'/testmyplan run privacy "Customer database exfiltrated"',
+admin:{n:'Elena Rossi',c:'#6b2a6e'},
 launch:{t:'Customer database exfiltrated — ~48,000 records',f:[['Regulator clock','72h · GDPR Art. 33'],['People notified','7 across 3 teams'],['Data types','Names · Emails · Order history']]},
 move:{who:{n:'Marcus Lee',c:'#006767'},role:'Legal Counsel',backup:'Aisha Khan',t:'Assess whether the notification threshold is met',m:59,s:59},
 reply:'Threshold met — drafting the notice to the supervisory authority.',done:'✓ Marcus completed in 38m · regulator clock at 71h 22m',
-inject:{k:'Inject · T+6h',t:'A journalist asks for comment on the leaked customer data.',b:['Route to comms lead','No comment','Escalate']},injDone:'✓ Decision logged by Elena Rossi · Route to comms lead',
+inject:{to:'Aisha Khan',k:'Inject · T+6h',t:'A journalist asks for comment on the leaked customer data.',b:['Route to comms lead','No comment','Escalate']},injDone:'✓ Decision logged by Aisha Khan · Route to comms lead',
 report:{t:'Customer database exfiltrated',m:[['Assessment','Target 1h','38m',1],['Regulator notice','Target 72h','19h',1],['Subject notice','Template','Missing',0]],foot:'1 gap found · notice template added to the plan'}}];
 let mi=0,pf='slack',tk={dead:true},vis=false,tmin=0;
-root.innerHTML=`<div class="dr"><div><div class="dr-pf" role="tablist" aria-label="Platform"><button type="button" data-pf="slack" class="on"><svg><use href="#slack"></use></svg>Slack</button><button type="button" data-pf="teams"><svg><use href="#teams"></use></svg>Microsoft Teams</button></div><div class="dr-tabs">${MODS.map((m,i)=>`<button type="button" class="dr-tab" data-m="${i}"><b>${m.name}</b><span>${m.sub}</span><ol>${STEPS.map(s=>`<li>${s}</li>`).join('')}</ol><i class="dr-bar"></i></button>`).join('')}</div></div><div class="dr-win"><aside class="dr-side"></aside><div class="dr-main"><div class="dr-head"></div><div class="dr-feed" aria-live="off"></div><div class="dr-typ">TestMyPlan is typing…</div><div class="dr-comp"></div></div><svg class="dr-cur" viewBox="0 0 24 24"><path d="M4 2l15 11-6.5 1.2L16 21l-3 1.4-3.4-6.9L4 20z" fill="#141516" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"></path></svg></div></div>`;
+root.innerHTML=`<div class="dr"><div><div class="dr-pf" role="tablist" aria-label="Platform"><button type="button" data-pf="slack" class="on"><svg><use href="#slack"></use></svg>Slack</button><button type="button" data-pf="teams"><svg><use href="#teams"></use></svg>Microsoft Teams</button><button type="button" data-pf="gchat"><svg><use href="#gchat"></use></svg>Google Chat</button></div><div class="dr-tabs">${MODS.map((m,i)=>`<button type="button" class="dr-tab" data-m="${i}"><b>${m.name}</b><span>${m.sub}</span><ol>${STEPS.map(s=>`<li>${s}</li>`).join('')}</ol><i class="dr-bar"></i></button>`).join('')}</div></div><div class="dr-win"><aside class="dr-side"></aside><div class="dr-main"><div class="dr-head"></div><div class="dr-feed" aria-live="off"></div><div class="dr-typ">TestMyPlan is typing…</div><div class="dr-comp"></div></div><svg class="dr-cur" viewBox="0 0 24 24"><path d="M4 2l15 11-6.5 1.2L16 21l-3 1.4-3.4-6.9L4 20z" fill="#141516" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"></path></svg></div></div>`;
 const win=root.querySelector('.dr-win'),side=root.querySelector('.dr-side'),head=root.querySelector('.dr-head'),feed=root.querySelector('.dr-feed'),typ=root.querySelector('.dr-typ'),comp=root.querySelector('.dr-comp'),cur=root.querySelector('.dr-cur');
 const tabs=[...root.querySelectorAll('.dr-tab')];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function chrome(){const m=MODS[mi];win.classList.toggle('is-teams',pf==='teams');
-if(pf==='slack'){side.innerHTML=`<h4>Acme Corp</h4><small>Channels</small>${['general','ir-war-room','bcm-drill','privacy-response','testmyplan-command-center'].map(c=>`<div class="${c===m.ch?'on':''}"># ${c}</div>`).join('')}<small>Apps</small><div>TestMyPlan</div>`;head.innerHTML=`# ${m.ch} <span class="live">LIVE DRILL</span><small>${m.ppl}</small>`;comp.dataset.ph='Message #'+m.ch}
-else{side.innerHTML=`<h4>Teams</h4><small>Acme Response</small>${['General','IR war room','BCM drill','Privacy response','Command center'].map(c=>`<div class="${c===m.tch?'on':''}">${c}</div>`).join('')}`;head.innerHTML=`${m.tch} <span class="live">LIVE DRILL</span><span class="tabs"><span class="on">Posts</span><span>Files</span><span>TestMyPlan</span></span><small>${m.ppl}</small>`;comp.dataset.ph='Type a message'}
+function chrome(){const m=MODS[mi];win.classList.toggle('is-teams',pf==='teams');win.classList.toggle('is-gchat',pf==='gchat');
+if(pf==='slack'){side.innerHTML=`<h4>Acme Corp</h4><small>Channels</small>${['general','ir-war-room','ot-control-room','bcm-drill','privacy-response','testmyplan-command-center'].map(c=>`<div class="${c===m.ch?'on':''}"># ${c}</div>`).join('')}<small>Apps</small><div>TestMyPlan</div>`;head.innerHTML=`# ${m.ch} <span class="live">LIVE DRILL</span><small>${m.ppl}</small>`;comp.dataset.ph='Message #'+m.ch}
+else if(pf==='gchat'){side.innerHTML=`<h4>Google Chat</h4><small>Spaces</small>${['General','IR war room','OT control room','BCM drill','Privacy response','Command center'].map(c=>`<div class="${c===m.tch?'on':''}">${c}</div>`).join('')}`;head.innerHTML=`${m.tch} <span class="live">LIVE DRILL</span><small>${m.ppl}</small>`;comp.dataset.ph='Message '+m.tch}
+else{side.innerHTML=`<h4>Teams</h4><small>Acme Response</small>${['General','IR war room','OT control room','BCM drill','Privacy response','Command center'].map(c=>`<div class="${c===m.tch?'on':''}">${c}</div>`).join('')}`;head.innerHTML=`${m.tch} <span class="live">LIVE DRILL</span><span class="tabs"><span class="on">Posts</span><span>Files</span><span>TestMyPlan</span></span><small>${m.ppl}</small>`;comp.dataset.ph='Type a message'}
 if(!comp.classList.contains('ty'))comp.textContent=comp.dataset.ph}
 function setStep(n){const t=tabs[mi];t.querySelectorAll('li').forEach((li,i)=>li.className=i<n?'done':i===n?'on':'');t.querySelector('.dr-bar').style.width=Math.min(100,(n+1)/STEPS.length*100)+'%'}
 async function wait(ms,k){let t=0;while(t<ms){await new Promise(r=>setTimeout(r,100));if(k.dead)throw 0;if(vis)t+=100}}
@@ -122,14 +132,13 @@ const card=(c,k,t,body)=>`<div class="dr-card" style="--c:${c}"><div class="dr-k
 const facts=f=>`<dl class="dr-f">${f.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl>`;
 const btns=b=>`<div class="dr-b">${b.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`;
 async function run(k){const m=MODS[mi];tmin=0;feed.innerHTML='';comp.classList.remove('ty');chrome();
-setStep(0);await wait(700,k);comp.classList.add('ty');comp.textContent='';for(const ch of m.cmd){comp.textContent+=ch;await wait(ch===' '?60:35,k)}await wait(400,k);comp.classList.remove('ty');comp.textContent=comp.dataset.ph;
-post(m.admin,`<div class="dr-tx"><code>${esc(m.cmd)}</code></div>`);await wait(300,k);
-await bot(card('var(--red)','Drill launched · '+m.name,m.launch.t,facts(m.launch.f)),k);await wait(2200,k);
+setStep(0);await wait(900,k);
+await bot(card('var(--red)','Drill launched · '+m.name,m.launch.t,facts([['Launched by',m.admin.n+' · Admin']].concat(m.launch.f))),k);await wait(2200,k);
 setStep(1);const mv=m.move;const el=await bot(card('var(--red)',`Your move · @${mv.who.n} <b class="tm">${mv.m}:${String(mv.s).padStart(2,'0')}</b>`,mv.t,facts([['Your role',mv.role],['Backup',mv.backup]])+btns(['Done','Need help','Hand to backup'])),k);
 let sec=mv.m*60+mv.s;const tmEl=el.querySelector('.tm');const iv=setInterval(()=>{if(!vis)return;sec--;tmEl.textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')},1000);
 try{await wait(2200,k);setStep(2);await click(el.querySelector('.dr-b span'),k)}finally{clearInterval(iv)}
 tmEl.textContent='Done';await wait(500,k);post(mv.who,`<div class="dr-tx">${esc(m.reply)}</div>`);await wait(700,k);await bot(`<div class="dr-log">${esc(m.done)}</div>`,k);await wait(1800,k);
-setStep(3);const ij=await bot(card('var(--amber)',m.inject.k,m.inject.t,btns(m.inject.b)),k);await wait(1800,k);await click(ij.querySelector('.dr-b span'),k);await wait(300,k);await bot(`<div class="dr-log">${esc(m.injDone)}</div>`,k);await wait(1800,k);
+setStep(3);const ij=await bot(card('var(--amber)',`${m.inject.k} · @${m.inject.to}`,m.inject.t,btns(m.inject.b)),k);await wait(1800,k);await click(ij.querySelector('.dr-b span'),k);await wait(300,k);await bot(`<div class="dr-log">${esc(m.injDone)}</div>`,k);await wait(1800,k);
 setStep(4);await bot(card('var(--ink)','Drill report · Evidence ready',m.report.t,`<div class="dr-rep">${m.report.m.map(([a,t,v,ok])=>`<div class="${ok?'':'no'}"><small>${a}</small><b>${v}</b><span>${t}</span></div>`).join('')}</div><div class="dr-ft">${m.report.foot}</div>`+btns(['Open report','Export evidence'])),k);
 setStep(5);await wait(5000,k)}
 async function loop(k){while(!k.dead){try{await run(k)}catch(e){return}if(k.dead)return;mi=(mi+1)%MODS.length;sel()}}

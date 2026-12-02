@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pricing — TestMyPlan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/marketing/site.css">
+<style>
+.pt-hero{background:var(--ink);padding:88px 0 80px}
+.pt-hero .eyebrow{color:var(--hi)}
+.pt-hero h1{color:#fff;font-size:clamp(40px,5.6vw,68px);font-weight:800;letter-spacing:-.04em;line-height:1.02;margin-top:16px;max-width:880px}
+.pt-hero h1 em{font-style:normal;color:var(--red)}
+.pt-hero p{color:#b3aead;font-size:19px;margin-top:20px;max-width:620px}
+.pt-hero .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.pt-hero .btn-teams{background:transparent;color:#fff;border-color:#5a5c5d}
+.pt-hero .btn-teams:hover{border-color:#fff;color:#fff}
+.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ty{background:var(--surface);border:1px solid var(--line);border-radius:var(--rm);padding:26px 24px;display:flex;flex-direction:column;gap:10px;border-top:4px solid var(--c)}
+.ty small{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.ty h3{font-size:20px}
+.ty p{color:var(--muted);font-size:15px}
+.ty ul{margin:auto 0 0;padding:12px 0 0;list-style:none;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700;color:var(--ink)}
+.ty li::before{content:"→ ";color:var(--red)}
+.ben{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.bi{border-top:1px solid var(--line);padding:24px 0;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px}
+.bi span{font-family:var(--disp);font-weight:700;font-size:14px;color:var(--red);padding-top:3px}
+.bi h3{font-size:19px}
+.bi p{color:var(--muted);font-size:15.5px;margin-top:6px}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
+.fl{padding:26px 28px 0 0;position:relative}
+.fl::after{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--red)}
+.fl b{font-family:var(--disp);font-size:44px;font-weight:800;letter-spacing:-.04em;color:var(--ink);line-height:1}
+.fl h3{font-size:19px;margin-top:16px}
+.fl p{color:var(--muted);font-size:15px;margin-top:8px}
+.apply{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:56px;align-items:start}
+.apply h2{font-size:clamp(30px,4vw,46px);font-weight:700;line-height:1.08;margin-top:14px}
+.apply .l p{color:var(--muted);font-size:17px;margin-top:14px}
+.apply .l a{font-weight:800}
+.pf{background:var(--surface);border:1px solid var(--line);border-radius:var(--rl);padding:32px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pf label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:800;color:var(--ink)}
+.pf .full{grid-column:1/-1}
+.pf input,.pf select,.pf textarea{font:inherit;font-size:15px;font-weight:500;color:var(--ink);border:1px solid var(--line-strong);border-radius:var(--rs);padding:0 14px;height:46px;background:var(--surface)}
+.pf textarea{height:110px;padding:12px 14px;resize:vertical}
+.pf input:focus,.pf select:focus,.pf textarea:focus{outline:2px solid var(--red);outline-offset:-1px;border-color:var(--red)}
+.pf .btn{grid-column:1/-1;height:52px}
+.pf-done{grid-column:1/-1;text-align:center;padding:24px 0}
+.pf-done b{display:block;font-family:var(--disp);font-size:22px;color:var(--ink)}
+.pf-done p{color:var(--muted);margin-top:6px}
+@media (max-width:980px){.types{grid-template-columns:repeat(2,minmax(0,1fr))}.apply{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.types,.ben,.flow,.pf{grid-template-columns:minmax(0,1fr)}.flow{row-gap:36px}.pf{padding:22px}}
+
+.pr-tog{display:inline-flex;gap:4px;background:#1f2122;border:1px solid #3a3c3d;border-radius:999px;padding:4px;margin-top:28px}
+.pr-tog button{font:inherit;font-weight:700;font-size:14px;color:#c4bfbe;background:none;border:0;border-radius:999px;padding:8px 18px;cursor:pointer}
+.pr-tog button[aria-pressed="true"]{background:#fff;color:#141516}
+.pr-tog button:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+.pr-tog em{font-style:normal;font-size:11.5px;font-weight:800;color:var(--ok);margin-left:6px}
+.pr-tog button[aria-pressed="false"] em{color:var(--hi)}
+.pr-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:-72px;position:relative;z-index:2}
+.pr-c{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--rl);padding:28px;display:flex;flex-direction:column;box-shadow:0 18px 40px -28px rgba(20,21,22,.35)}
+.pr-c.feat{border:2px solid var(--red);box-shadow:0 24px 48px -24px rgba(226,20,27,.35)}
+.pr-badge{position:absolute;top:-13px;left:28px;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--red);border-radius:6px;padding:4px 9px}
+.pr-c h2{font-size:15px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--red-deep);font-family:var(--ui)}
+.pr-c .who{font-family:var(--disp);font-size:19px;font-weight:700;color:var(--ink);margin-top:8px;letter-spacing:-.015em;line-height:1.3;min-height:50px}
+.pr-p{display:flex;align-items:baseline;gap:6px;margin-top:20px}
+.pr-p b{font-family:var(--disp);font-size:46px;font-weight:800;color:var(--ink);letter-spacing:-.03em;line-height:1}
+.pr-p span{color:var(--muted);font-weight:600}
+.pr-bill{font-size:13px;color:var(--muted);margin-top:6px;min-height:18px}
+.pr-c .btn{margin-top:22px;justify-content:center}
+.pr-c .lead{font-size:13px;font-weight:800;color:var(--ink);margin-top:24px}
+.pr-c ul{list-style:none;margin:10px 0 0;padding:0}
+.pr-c li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;font-size:14.5px;color:var(--text);padding:7px 0;line-height:1.45}
+.pr-c li::before{content:"";width:18px;height:18px;margin-top:1px;border-radius:50%;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/11px no-repeat}
+.pr-band{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.pr-b{background:var(--surface);border:1px solid var(--line);border-radius:var(--rl);padding:24px 28px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.pr-b div{flex:1;min-width:220px}
+.pr-b h3{font-size:19px}
+.pr-b p{color:var(--muted);font-size:14.5px;margin-top:6px}
+.pr-b.dark{background:var(--ink);border-color:var(--ink)}
+.pr-b.dark h3{color:#fff}.pr-b.dark p{color:#c4bfbe}
+.pr-note{font-size:13px;color:var(--muted);margin-top:16px}
+.pr-tbl{width:100%;border-collapse:collapse;font-size:14.5px}
+.pr-tbl th,.pr-tbl td{padding:13px 14px;border-bottom:1px solid var(--line);text-align:center}
+.pr-tbl th:first-child,.pr-tbl td:first-child{text-align:left;color:var(--text)}
+.pr-tbl thead th{font-family:var(--disp);font-size:16px;color:var(--ink);background:var(--bg)}
+.pr-tbl thead th.feat{color:var(--red-deep)}
+.pr-tbl tbody th{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding-top:26px}
+.pr-tbl td.y{color:var(--ok);font-weight:800}
+.pr-tbl td.n{color:var(--faint)}
+.pr-tbl td.mid{background:rgba(226,20,27,.04)}
+.pr-wrap{overflow-x:auto}
+.pr-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:st}
+.pr-steps div{border-top:2px solid var(--ink);padding-top:18px}
+.pr-steps div::before{counter-increment:st;content:"0" counter(st);display:block;font-family:var(--disp);font-weight:800;font-size:28px;color:var(--red);line-height:1;margin-bottom:10px}
+.pr-steps h3{font-size:19px}
+.pr-steps p{color:var(--muted);font-size:15px;margin-top:8px}
+.pr-faq{max-width:860px}
+.pr-faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.pr-faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font-family:var(--disp);font-weight:700;font-size:18px;color:var(--ink);padding:16px 0}
+.pr-faq summary::-webkit-details-marker{display:none}
+.pr-faq summary::after{content:"+";font-size:24px;line-height:1;color:var(--red);transition:transform .15s}
+.pr-faq details[open] summary::after{transform:rotate(45deg)}
+.pr-faq summary:focus-visible{outline:2px solid var(--red);outline-offset:4px;border-radius:6px}
+.pr-faq p{color:var(--muted);font-size:15.5px;padding:0 0 18px;max-width:760px}
+.pr-faq a{color:var(--red-deep);font-weight:700}
+@media (max-width:980px){.pr-plans{grid-template-columns:minmax(0,1fr);margin-top:-48px}.pr-band,.pr-steps{grid-template-columns:minmax(0,1fr)}}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}</style>
+</head>
+<body>
+<div id="hdr"></div>
+<main>
+<section class="pt-hero" style="padding-bottom:110px">
+<div class="wrap">
+<div class="eyebrow">Pricing</div>
+<h1>Priced by what you need to <em>prove</em>.</h1>
+<p>Every plan runs live drills inside Slack, Microsoft Teams or Google Workspace and hands you dated evidence. Start with one module for three months, or run a full year-round programme.</p>
+</div>
+</section>
+<section class="sec" style="padding-top:0">
+<div class="wrap">
+<div class="pr-plans"><article class="pr-c" aria-labelledby="pl-essentials"><h2 id="pl-essentials">Essentials</h2><div class="who">Prove one plan works, in three months.</div><div class="pr-p"><b>$399</b><span>one payment</span></div><div class="pr-bill">Valid for 3 months, no subscription</div><a class="btn btn-teams" href="#" data-signup="choose">Start with Essentials</a><div class="lead">Includes:</div><ul><li>Any one module: Business Continuity, Cybersecurity, OT and ICS or Data Protection</li><li>One threat, one incident, one scenario</li><li>2 testing modes: pre-notified or surprise</li><li>TMP Agent: ask questions about your test</li><li>Drills in Slack, Microsoft Teams or Google Workspace</li><li>Timed actions, backups and mid-drill injects</li><li>Drill report and preparedness scorecard</li><li>Findings register, closed by retest</li><li>1 business unit</li></ul></article><article class="pr-c feat" aria-labelledby="pl-program"><span class="pr-badge">Most popular</span><h2 id="pl-program">Program</h2><div class="who">A year-round preparedness programme across the business.</div><div class="pr-p"><b>$2,499</b><span>/ year</span></div><div class="pr-bill">Annual subscription</div><a class="btn btn-red" href="#" data-signup="choose">Choose Program</a><div class="lead">Everything in Essentials, plus:</div><ul><li>Unlimited drills</li><li>Cybersecurity, Data Protection and Business Continuity</li><li>Up to 10 business units, one rolled-up view</li><li>AI threat profile and threat models</li><li>AI annual drill plan built around your gaps</li><li>Custom AI-built drills</li><li>Compliance mapping to the standards in your region</li><li>Insurer and auditor evidence packs</li><li>Restricted reports for sensitive findings</li><li>Module admins for each module</li></ul></article><article class="pr-c" aria-labelledby="pl-ot"><h2 id="pl-ot">OT and ICS add-on</h2><div class="who">Add plant, grid and pipeline drills to Program.</div><div class="pr-p"><b>$1,499</b><span>/ year</span></div><div class="pr-bill">Added to an annual Program subscription</div><a class="btn btn-teams" href="#" data-signup="choose">Add OT to Program</a><div class="lead">Adds to Program:</div><ul><li>The OT and ICS module for all your business units</li><li>Safety-first drills with operations and safety staff</li><li>Threat models with the ICS Kill Chain and MITRE ATT&amp;CK for ICS</li><li>Safe-state, IT/OT isolation and manual fallback scenarios</li><li>Mapping to IEC 62443, NIST SP 800-82, NERC CIP-008 and NCA OTCC</li><li>Safety review of every generated OT scenario</li></ul></article></div>
+<div class="pr-band">
+<div class="pr-b"><div><h3>Not ready to commit? Run one drill for $149.</h3><p>One live drill in your chat tool, with the report, scorecard and findings register. No subscription.</p></div><a class="btn btn-teams" href="#" data-signup="choose">Buy a single drill</a></div>
+<div class="pr-b dark"><div><h3>Managed service provider?</h3><p>Per-client pricing, a multi-client console and white-label evidence packs for the clients you protect.</p></div><a class="btn btn-red" href="/home/partners" target="_top">Partner pricing</a></div>
+</div>
+<p class="pr-note">Prices in US dollars, excluding taxes. Participants join from their chat tool, so you never pay for seats in another app. No free trial: a $149 single drill is the fastest way to see it working.</p>
+</div>
+</section>
+<section class="sec" id="compare" style="background:var(--surface);border-top:1px solid var(--line)">
+<div class="wrap">
+<div class="sec-head"><div><div class="eyebrow">Compare plans</div><h2>Everything in each plan.</h2></div><p>Both plans include live drills with backups and timed injects. Essentials tests one threat, one incident and one scenario; Program adds unlimited drills, three modules, business units, AI planning and the evidence auditors and insurers ask for.</p></div>
+<div class="pr-wrap"><table class="pr-tbl"><caption class="sr">Plan comparison</caption><thead><tr><th scope="col">Feature</th><th scope="col">Essentials</th><th scope="col" class="feat">Program</th></tr></thead><tbody><tr><th scope="rowgroup" colspan="3">Drills</th></tr><tr><td>Live drills in Slack, Teams or Google Workspace</td><td class="y"><span aria-hidden="true">✓</span><span class="sr">Included</span></td><td class="y mid"><span aria-hidden="true">✓</span><span class="sr">Included</span></td></tr><tr><td>Drill scope</td><td>One threat, one incident, one scenario</td><td class="mid">Unlimited drills all year</td></tr><tr><td>Testing modes: pre-notified or surprise</td><td class="y"><span aria-hidden="true">✓</span><span class="sr">Included</span></td><td class="y mid"><span aria-hidden="true">✓</span><span class="sr">Included</span></td></tr><tr><td>TMP Agent: ask questions about your test</td><td class="y"><span aria-hidden="true">✓</span><span class="sr">Included</span></td><td class="y mid"><span aria-hidden="true">✓</span><span class="sr">Included</span></td></tr><tr><td>Timed actions, backups, role-offline injects</td><td class="y"><span aria-hidden="true">✓</span><span class="sr">Included</span></td><td class="y mid"><span aria-hidden="true">✓</span><span class="sr">Included</span></td></tr><tr><td>Modules</td><td>Any 1</td><td class="mid">Cybersecurity, Data Protection, Business Continuity</td></tr><tr><td>OT and ICS module</td><td>If chosen as your module</td><td class="mid">Add-on, $1,499 a year</td></tr><tr><td>Custom AI-built drills</td><td class="n"><span aria-hidden="true">—</span><span class="sr">Not included</span></td><td class="y mid"><span aria-hidden="true">✓</span><span class="sr">Included</span></td></tr><tr><th scope="rowgroup" colspan="3">Planning</th></tr><tr><td>Scenario library from landmark incidents</td><td class="y"><span aria-hidden="true">✓</span><span class="sr">Included</span></td><td class="y mid"><span aria-hidden="true">✓</span><span class="sr">Included</span></td></tr><tr><td>AI threat profile and threat models</td><td class="n"><span aria-hidden="true">—</span><span class="sr">Not included</span></td><td class="y mid"><span aria-hidden="true">✓</span><span class="sr">Included</span></td></tr><tr><td>AI annual drill plan</td><td class="n"><span aria-hidden="true">—</span><span class="sr">Not included</span></td><td class="y mid"><span aria-hidden="true">✓</span><span class="sr">Included</span></td></tr><tr><td>Incident response plan built into every drill</td><td class="y"><span aria-hidden="true">✓</span><span class="sr">Included</span></td><td class="y mid"><span aria-hidden="true">✓</span><span class="sr">Included</span></td></tr><tr><td>Business impact analysis</td><td>Upload yours or we create it</td><td class="mid">Upload yours or we create it</td></tr><tr><th scope="rowgroup" colspan="3">Evidence</th></tr><tr><td>Drill report and preparedness scorecard</td><td class="y"><span aria-hidden="true">✓</span><span class="sr">Included</span></td><td class="y mid"><span aria-hidden="true">✓</span><span class="sr">Included</span></td></tr><tr><td>Findings register, closed by retest</td><td class="y"><span aria-hidden="true">✓</span><span class="sr">Included</span></td><td class="y mid"><span aria-hidden="true">✓</span><span class="sr">Included</span></td></tr><tr><td>Compliance mapping by region</td><td class="n"><span aria-hidden="true">—</span><span class="sr">Not included</span></td><td class="y mid"><span aria-hidden="true">✓</span><span class="sr">Included</span></td></tr><tr><td>Insurer and auditor evidence packs</td><td class="n"><span aria-hidden="true">—</span><span class="sr">Not included</span></td><td class="y mid"><span aria-hidden="true">✓</span><span class="sr">Included</span></td></tr><tr><td>Restricted reports for sensitive findings</td><td class="n"><span aria-hidden="true">—</span><span class="sr">Not included</span></td><td class="y mid"><span aria-hidden="true">✓</span><span class="sr">Included</span></td></tr><tr><th scope="rowgroup" colspan="3">Organisation</th></tr><tr><td>Business units, rolled up</td><td>1</td><td class="mid">Up to 10</td></tr><tr><td>Term</td><td>3 months</td><td class="mid">12 months</td></tr></tbody></table></div>
+</div>
+</section>
+<section class="sec">
+<div class="wrap">
+<div class="sec-head"><div><div class="eyebrow">How it works</div><h2>Running this week, evidence this month.</h2></div><p>No consultants and no new app to roll out.</p></div>
+<div class="pr-steps">
+<div><h3>Connect and assign roles</h3><p>Install TestMyPlan in Slack, Teams or Google Workspace, then put a person and a backup in every role.</p></div>
+<div><h3>Run a drill live</h3><p>Launch from the console. Each person gets their action, a timer and injects in chat, and decisions are logged as they happen.</p></div>
+<div><h3>Hand over the evidence</h3><p>Get the report, the scorecard and the findings register the moment the drill closes, then retest to close each finding.</p></div>
+</div>
+</div>
+</section>
+<section class="sec" style="padding-top:0">
+<div class="wrap">
+<div class="sec-head"><div><div class="eyebrow">FAQ</div><h2>Questions buyers ask.</h2></div></div>
+<div class="pr-faq"><details><summary>Do participants need a licence?</summary><p>No. Participants respond from Slack, Microsoft Teams or Google Workspace, so you never pay for seats in another app.</p></details><details><summary>Is there a free trial?</summary><p>No. Run a single drill for $149 with no subscription: you get the full drill, the report and the findings register.</p></details><details><summary>What does Essentials cover?</summary><p>One module of your choice (Business Continuity, Cybersecurity, OT and ICS or Data Protection) and, within it, one threat, one incident and one scenario, for three months.</p></details><details><summary>What happens when Essentials ends?</summary><p>After three months you can renew Essentials for another three months or move to the annual Program.</p></details><details><summary>How do I add OT and ICS?</summary><p>Add the OT and ICS module to an annual Program subscription for $1,499 a year. It covers all your business units. On Essentials, you can choose OT and ICS as your one module.</p></details><details><summary>What is the TMP Agent?</summary><p>An AI assistant in your drill channel. Type @TMP Agent to ask about your test: what to do next, who your backup is, what an inject means or why a target was missed. It answers from your plan and the drill log, never reveals upcoming injects, and cannot change a drill or its results.</p></details><details><summary>What are pre-notified and surprise drills?</summary><p>In a pre-notified drill, participants know the date and time in advance, which suits a first run or a training session. A surprise drill starts without warning, so it tests how people really respond. Both plans include both modes.</p></details><details><summary>Do we need a business impact analysis?</summary><p>It helps. Upload your existing BIA and TestMyPlan uses its processes and recovery targets in every drill. If you don't have one, we can create it with your process owners.</p></details><details><summary>Do we need single sign-on?</summary><p>No. Everyone reaches TestMyPlan through Slack, Microsoft Teams or Google Workspace, which already sit behind your company sign-in.</p></details><details><summary>What is a custom AI-built drill?</summary><p>Describe the incident you want to test. TestMyPlan researches it against your threat profile, builds the phases, actions and injects, and runs a safety and quality review. An admin approves it before it runs.</p></details><details><summary>Does any plan connect to our production or OT systems?</summary><p>No. Every drill is a simulation. TestMyPlan never connects to your infrastructure, control networks, PLCs or safety systems.</p></details><details><summary>We are an MSSP. How do we buy?</summary><p>Partners get per-client pricing and a multi-client console. See the <a href="/home/partners" target="_top">Partners page</a> to talk to us.</p></details></div>
+</div>
+</section>
+</main>
+<div id="ftr"></div>
+<script src="/marketing/footer.js"></script>
+<script src="/marketing/site.js"></script>
+<script src="/marketing/threat-feed.js"></script>
+<script src="/marketing/ticker.js"></script>
+</body>
+</html>

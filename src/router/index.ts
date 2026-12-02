@@ -170,6 +170,15 @@ const router = createRouter({
         frameName: "tmp|Use Cases.html|",
       },
     },
+    {
+      path: "/home/pricing",
+      name: "home-pricing",
+      component: MarketingPage,
+      meta: {
+        marketingSrc: "/marketing/pricing.html",
+        frameName: "tmp|Pricing.html|",
+      },
+    },
 
     {
       path: "/industries",

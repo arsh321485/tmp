@@ -19,6 +19,7 @@ const PAGES: Record<string, string> = {
   "OT and ICS.html": "/home/ot-and-ics",
   "Data Protection.html": "/home/data-protection",
   "Use Cases.html": "/home/use-cases",
+  "Pricing.html": "/home/pricing",
 };
 
 const route = useRoute();

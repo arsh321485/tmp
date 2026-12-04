@@ -4,15 +4,22 @@
     <div class="modal fade signup-modal" id="signupModal" tabindex="-1" aria-labelledby="signupModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable signup-modal-dialog">
             <div class="modal-content signup-modal-content">
-                <button type="button" class="btn-close modal-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <div class="signup-topbar">
+                    <button type="button" class="modal-close" data-bs-dismiss="modal" aria-label="Close">
+                        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                            <path d="M3.2 3.2l9.6 9.6M12.8 3.2l-9.6 9.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                        </svg>
+                    </button>
+                </div>
 
                 <div class="modal-body signup-modal-body">
                     <div class="modal-header-block">
+                        <img class="org-logo" src="/marketing/assets/tmp-logo.svg" alt="TestMyPlan" />
                         <h2 class="org-form-title">Tell us about your organization</h2>
                     </div>
 
                     <div class="org-field">
-                        <label>Organization name *</label>
+                        <label>Organization name <span class="req">*</span></label>
                         <div class="org-input-wrap">
                             <i class="bi bi-building org-input-icon"></i>
                             <input type="text" class="org-input" v-model="orgProfile.org_name" placeholder="e.g. Acme Health Systems" />
@@ -20,11 +27,20 @@
                     </div>
 
                     <div class="org-field">
-                        <label>Industry *</label>
-                        <select class="org-input" v-model="orgProfile.industry">
-                            <option value="" disabled>Select…</option>
-                            <option v-for="opt in industryOptions" :key="opt" :value="opt">{{ opt }}</option>
-                        </select>
+                        <label>Industry <span class="req">*</span></label>
+                        <div class="select-dropdown" :class="{ open: industryDropdownOpen }" ref="industryDropdown">
+                            <button type="button" class="org-input select-trigger" :class="{ open: industryDropdownOpen, placeholder: !orgProfile.industry }" @click="toggleIndustry">
+                                <span>{{ orgProfile.industry || "Select…" }}</span>
+                                <svg class="select-chevron" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                                    <path d="M3.5 6L8 10.5 12.5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </button>
+                            <div class="select-panel" v-if="industryDropdownOpen">
+                                <button type="button" v-for="opt in industryOptions" :key="opt" class="select-option" :class="{ active: orgProfile.industry === opt }" @click="pickIndustry(opt)">
+                                    {{ opt }}
+                                </button>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="org-field">
@@ -36,14 +52,23 @@
 
                     <div class="org-field">
                         <label>Company size</label>
-                        <select class="org-input" v-model="orgProfile.company_size">
-                            <option value="" disabled>Select…</option>
-                            <option v-for="opt in companySizeOptions" :key="opt" :value="opt">{{ opt }}</option>
-                        </select>
+                        <div class="select-dropdown" :class="{ open: companySizeDropdownOpen }" ref="companySizeDropdown">
+                            <button type="button" class="org-input select-trigger" :class="{ open: companySizeDropdownOpen, placeholder: !orgProfile.company_size }" @click="toggleCompanySize">
+                                <span>{{ orgProfile.company_size || "Select…" }}</span>
+                                <svg class="select-chevron" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                                    <path d="M3.5 6L8 10.5 12.5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </button>
+                            <div class="select-panel" v-if="companySizeDropdownOpen">
+                                <button type="button" v-for="opt in companySizeOptions" :key="opt" class="select-option" :class="{ active: orgProfile.company_size === opt }" @click="pickCompanySize(opt)">
+                                    {{ opt }}
+                                </button>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="org-field">
-                        <label>Website URL *</label>
+                        <label>Website URL <span class="req">*</span></label>
                         <div class="org-input-wrap">
                             <i class="bi bi-globe2 org-input-icon"></i>
                             <input type="text" class="org-input" v-model="orgProfile.website_url" placeholder="https://yourcompany.com" />
@@ -99,17 +124,17 @@
 
                     <div class="connect-row">
                         <button class="btn-connect btn-connect-slack" @click="handleConnect('slack')">
-                            <i class="bi bi-slack"></i>
-                            Connect with Slack
+                            <img class="connect-mark" src="/marketing/assets/logos/slack-mark.png" alt="" />
+                            Sign up with Slack
                         </button>
 
                         <button class="btn-connect btn-connect-teams" @click="handleConnect('teams')">
-                            <i class="bi bi-microsoft-teams"></i>
-                            Connect with Teams
+                            <img class="connect-mark" src="/marketing/assets/logos/teams-mark.png" alt="" />
+                            Sign up with Microsoft Teams
                         </button>
 
                         <button class="btn-connect btn-connect-google" @click="handleConnect('google')">
-                            <span class="gw-label">Sign up with <span class="gw-name"><span class="g-b">G</span><span class="g-r">o</span><span class="g-y">o</span><span class="g-b">g</span><span class="g-g">l</span><span class="g-r">e</span> <span class="gw-ws">Workspace</span></span></span>
+                            Sign up with <img class="gw-logo" src="/marketing/assets/logos/google-workspace.png" alt="Google Workspace" />
                         </button>
                     </div>
 
@@ -175,6 +200,8 @@ export default {
             formError: "",
             countryDropdownOpen: false,
             countrySearch: "",
+            industryDropdownOpen: false,
+            companySizeDropdownOpen: false,
         };
     },
 
@@ -206,6 +233,9 @@ export default {
         // CookiesModal's window.openCookiesModal.
         win.openSignupModal = () => {
             this.formError = "";
+            this.industryDropdownOpen = false;
+            this.companySizeDropdownOpen = false;
+            this.countryDropdownOpen = false;
             signupModal.show();
         };
 
@@ -218,14 +248,45 @@ export default {
 
     methods: {
         handleCountryDropdownOutsideClick(this: any, e: MouseEvent) {
-            const el = this.$refs.countryDropdown as HTMLElement | undefined;
-            if (el && !el.contains(e.target as Node)) {
+            const target = e.target as Node;
+            const country = this.$refs.countryDropdown as HTMLElement | undefined;
+            if (country && !country.contains(target)) this.countryDropdownOpen = false;
+            const industry = this.$refs.industryDropdown as HTMLElement | undefined;
+            if (industry && !industry.contains(target)) this.industryDropdownOpen = false;
+            const size = this.$refs.companySizeDropdown as HTMLElement | undefined;
+            if (size && !size.contains(target)) this.companySizeDropdownOpen = false;
+        },
+
+        toggleIndustry(this: any) {
+            this.industryDropdownOpen = !this.industryDropdownOpen;
+            if (this.industryDropdownOpen) {
+                this.companySizeDropdownOpen = false;
                 this.countryDropdownOpen = false;
             }
         },
 
+        pickIndustry(this: any, opt: string) {
+            this.orgProfile.industry = opt;
+            this.industryDropdownOpen = false;
+        },
+
+        toggleCompanySize(this: any) {
+            this.companySizeDropdownOpen = !this.companySizeDropdownOpen;
+            if (this.companySizeDropdownOpen) {
+                this.industryDropdownOpen = false;
+                this.countryDropdownOpen = false;
+            }
+        },
+
+        pickCompanySize(this: any, opt: string) {
+            this.orgProfile.company_size = opt;
+            this.companySizeDropdownOpen = false;
+        },
+
         focusCountrySearch(this: any) {
             this.countryDropdownOpen = true;
+            this.industryDropdownOpen = false;
+            this.companySizeDropdownOpen = false;
             this.$nextTick(() => (this.$refs.countrySearchInput as HTMLInputElement | undefined)?.focus());
         },
 
@@ -304,6 +365,8 @@ export default {
 </script>
 
 <style scoped>
+@import url("https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@500;600;700;800&display=swap");
+
 .signup-modal {
     /* The navbar uses z-index: 2000, higher than Bootstrap's own modal
     default (1055) -- without this the navbar rendered ON TOP of the
@@ -314,9 +377,12 @@ export default {
 .signup-modal-dialog {
     /* Sit over the right half of the page (where the hero's "Start
     Preparedness Now" column is), not dead-center -- margin-left: auto
-    pushes it toward the right edge, margin-right keeps a gap from it. */
+    pushes it toward the right edge, margin-right keeps a gap from it.
+    Width is capped to the viewport so the close button stays on screen. */
+    width: min(640px, calc(100vw - 48px));
+    max-width: min(640px, calc(100vw - 48px));
     margin-left: auto !important;
-    margin-right: 6% !important;
+    margin-right: max(24px, 6vw) !important;
 }
 
 @media (max-width: 992px) {
@@ -327,37 +393,80 @@ export default {
 }
 
 .signup-modal-content {
-    border-radius: 16px;
-    border: none;
-    padding: 12px;
+    border-radius: 20px;
+    border: 1px solid #e5e2e1;
+    border-top: 3px solid #e2141b;
+    padding: 0;
     max-height: 90vh;
+    background: #fbf9f8;
+    font-family: "Manrope", system-ui, sans-serif;
+    color: #2c2b2b;
+    box-shadow: 0 40px 80px -36px rgba(20, 21, 22, 0.45), 0 2px 6px rgba(20, 21, 22, 0.06);
+    overflow: hidden;
+}
+
+.signup-topbar {
+    position: relative;
+    flex: none;
+    height: 52px;
+    background: #fbf9f8;
+    border-bottom: 1px solid #f4f1f0;
 }
 
 .signup-modal-body {
     overflow-y: auto;
-    padding: 8px 16px 20px 16px;
+    padding: 18px 22px 24px;
+    scrollbar-width: thin;
+    scrollbar-color: #d6d2d1 transparent;
 }
 
 .modal-close {
     position: absolute;
-    top: 16px;
-    right: 16px;
+    top: 10px;
+    right: 12px;
     z-index: 2;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid #e5e2e1;
+    background: #f4f1f0;
+    color: #141516;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.modal-close:hover {
+    background: #e2141b;
+    border-color: #e2141b;
+    color: #fff;
 }
 
 .modal-header-block {
     text-align: center;
     padding-bottom: 18px;
     margin-bottom: 22px;
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e5e2e1;
+}
+
+.org-logo {
+    width: 42px;
+    height: 42px;
+    display: block;
+    margin: 4px auto 12px;
 }
 
 .org-form-title {
-    font-size: 1.4rem;
+    font-family: "Sora", system-ui, sans-serif;
+    font-size: 26px;
     font-weight: 700;
-    line-height: 1.3;
-    color: #111;
-    margin: 0 0 8px 0;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    color: #141516;
+    margin: 0;
     text-align: center;
 }
 
@@ -377,10 +486,15 @@ export default {
 
 .org-field label {
     display: block;
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: #333;
+    font-family: "Manrope", system-ui, sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    color: #141516;
     margin-bottom: 6px;
+}
+
+.req {
+    color: #e2141b;
 }
 
 .org-input-wrap {
@@ -389,24 +503,30 @@ export default {
 
 .org-input-icon {
     position: absolute;
-    left: 13px;
+    left: 14px;
     top: 50%;
     transform: translateY(-50%);
-    color: #9aa0a6;
-    font-size: 0.95rem;
+    color: #948f8e;
+    font-size: 15px;
     pointer-events: none;
 }
 
 .org-input {
     width: 100%;
     box-sizing: border-box;
-    height: 42px;
-    padding: 0 12px;
+    height: 46px;
+    padding: 0 14px;
     border-radius: 10px;
-    border: 1px solid #d7d9dc;
-    font-size: 0.88rem;
-    color: #111;
+    border: 1px solid #e5e2e1;
+    font-family: "Manrope", system-ui, sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: #141516;
     background: #fff;
+}
+
+.org-input:hover {
+    border-color: #d6d2d1;
 }
 
 .org-input-wrap .org-input {
@@ -414,18 +534,101 @@ export default {
 }
 
 .org-input:focus {
-    outline: none;
-    border-color: #5b6bf5;
-    box-shadow: 0 0 0 3px rgba(91, 107, 245, 0.15);
+    outline: 2px solid #e2141b;
+    outline-offset: -1px;
+    border-color: #e2141b;
+    background: #fff;
 }
 
-select.org-input {
+.select.org-input {
     appearance: auto;
 }
 
+.select-dropdown {
+    position: relative;
+}
+
+.select-dropdown.open {
+    z-index: 40;
+}
+
+.select-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.select-trigger.placeholder span {
+    color: #948f8e;
+    font-weight: 500;
+}
+
+.select-chevron {
+    flex: none;
+    color: #948f8e;
+    transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.select-trigger.open {
+    border-color: #e2141b;
+    outline: 2px solid #e2141b;
+    outline-offset: -1px;
+}
+
+.select-trigger.open .select-chevron {
+    transform: rotate(180deg);
+    color: #e2141b;
+}
+
+.select-panel {
+    position: absolute;
+    top: calc(100% + 6px);
+    bottom: auto;
+    left: 0;
+    right: 0;
+    z-index: 30;
+    background: #fff;
+    border: 1px solid #e5e2e1;
+    border-radius: 10px;
+    box-shadow: 0 18px 40px -24px rgba(20, 21, 22, 0.45);
+    padding: 6px;
+    max-height: 240px;
+    overflow-y: auto;
+}
+
+.select-option {
+    display: block;
+    width: 100%;
+    text-align: left;
+    border: none;
+    background: transparent;
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-family: "Manrope", system-ui, sans-serif;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #141516;
+    cursor: pointer;
+}
+
+.select-option:hover {
+    background: #fdeceb;
+    color: #b2111a;
+}
+
+.select-option.active {
+    background: #fdeceb;
+    color: #b2111a;
+    font-weight: 800;
+}
+
 .pill-group {
-    background: #f7f8fa;
-    border-radius: 12px;
+    background: #fff;
+    border: 1px solid #e5e2e1;
+    border-radius: 10px;
     padding: 12px;
 }
 
@@ -448,19 +651,19 @@ select.org-input {
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    background: #eef0ff;
-    color: #3a46c4;
+    background: #141516;
+    color: #fff;
     border-radius: 6px;
     padding: 3px 6px 3px 10px;
-    font-size: 0.82rem;
-    font-weight: 500;
+    font-size: 13px;
+    font-weight: 700;
     white-space: nowrap;
 }
 
 .country-tag-remove {
     background: none;
     border: none;
-    color: #3a46c4;
+    color: #fff;
     font-size: 1rem;
     line-height: 1;
     padding: 0 2px;
@@ -476,8 +679,10 @@ select.org-input {
     min-width: 80px;
     border: none;
     outline: none;
-    font-size: 0.88rem;
-    color: #111;
+    font-family: "Manrope", system-ui, sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: #141516;
     background: transparent;
     height: 28px;
 }
@@ -489,9 +694,9 @@ select.org-input {
     right: 0;
     z-index: 10;
     background: #fff;
-    border: 1px solid #d7d9dc;
+    border: 1px solid #e5e2e1;
     border-radius: 10px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 18px 40px -24px rgba(20, 21, 22, 0.35);
     padding: 8px;
 }
 
@@ -502,14 +707,15 @@ select.org-input {
 
 .country-option-plain {
     padding: 8px 10px;
-    border-radius: 6px;
-    font-size: 0.85rem;
-    color: #333;
+    border-radius: 8px;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #141516;
     cursor: pointer;
 }
 
 .country-option-plain:hover {
-    background: #f7f8fa;
+    background: #f4f1f0;
 }
 
 .country-option-empty {
@@ -527,29 +733,33 @@ select.org-input {
 
 .org-pill {
     padding: 7px 14px;
-    border-radius: 20px;
-    border: 1px solid #d7d9dc;
+    border-radius: 8px;
+    border: 1px solid #d6d2d1;
     background: #fff;
-    color: #333;
-    font-size: 0.78rem;
-    font-weight: 500;
+    color: #141516;
+    font-family: "Manrope", system-ui, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
     cursor: pointer;
     transition: all 0.15s ease;
 }
 
 .org-pill:hover {
-    border-color: #5b6bf5;
+    background: #fdeceb;
+    border-color: #e2141b;
+    color: #b2111a;
 }
 
 .org-pill.active {
-    background: #5b6bf5;
-    border-color: #5b6bf5;
+    background: #e2141b;
+    border-color: #e2141b;
     color: #fff;
 }
 
 .org-form-error {
-    color: #e11d48;
-    font-size: 0.78rem;
+    color: #e2141b;
+    font-size: 13px;
+    font-weight: 700;
     margin: 0 0 12px 0;
     text-align: left;
 }
@@ -577,87 +787,84 @@ select.org-input {
 }
 
 .connect-row {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
 }
 
 @media (max-width: 480px) {
     .connect-row {
-        flex-direction: column;
+        grid-template-columns: 1fr;
     }
 }
 
 .btn-connect {
-    flex: 1 1 0;
     min-width: 0;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
-    height: 50px;
+    height: 52px;
     padding: 0 14px;
-    border-radius: 25px;
-    border: none;
-    color: #fff;
-    font-size: 0.95rem;
-    font-weight: 600;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    font-family: "Manrope", system-ui, sans-serif;
+    font-size: 14.5px;
+    font-weight: 700;
     cursor: pointer;
-    transition: all 0.15s ease;
+    white-space: nowrap;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease;
 }
 
-.btn-connect i {
-    font-size: 1.15rem;
+.btn-connect:hover {
+    transform: translateY(-1px);
+}
+
+.connect-mark {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    flex: none;
 }
 
 .btn-connect-slack {
-    background: #e11d48;
+    background: #141516;
+    color: #fff;
 }
 
 .btn-connect-slack:hover {
-    background: #c81440;
+    color: #fff;
+    box-shadow: 0 10px 24px -10px rgba(20, 21, 22, 0.55);
 }
 
 .btn-connect-teams {
-    background: #5b6bf5;
+    background: #fff;
+    color: #141516;
+    border-color: #d6d2d1;
 }
 
 .btn-connect-teams:hover {
-    background: #4756d6;
+    color: #141516;
+    border-color: #141516;
 }
 
 .btn-connect-google {
-    flex: 1 1 100%;
+    grid-column: 1 / -1;
     background: #fff;
-    color: #1f1f1f;
-    border: 1px solid #dadce0;
-    font-weight: 500;
-    box-shadow: 0 1px 2px rgba(60, 64, 67, 0.08);
+    color: #141516;
+    border-color: #d6d2d1;
 }
 
 .btn-connect-google:hover {
-    background: #f8f9fa;
-    border-color: #bdc1c6;
-    box-shadow: 0 1px 3px rgba(60, 64, 67, 0.16);
+    background: #fff;
+    color: #141516;
+    border-color: #141516;
 }
 
-.gw-label {
-    white-space: nowrap;
-}
-
-.gw-name {
-    font-weight: 600;
-}
-
-.g-b { color: #4285f4; }
-.g-r { color: #ea4335; }
-.g-y { color: #fbbc05; }
-.g-g { color: #34a853; }
-
-.gw-ws {
-    color: #5f6368;
-    font-weight: 500;
+.gw-logo {
+    height: 18px;
+    width: auto;
+    display: block;
 }
 
 .back-row {
@@ -680,8 +887,9 @@ select.org-input {
 }
 
 .terms-text {
-    font-size: 0.75rem;
-    color: #555;
+    font-family: "Manrope", system-ui, sans-serif;
+    font-size: 13px;
+    color: #625e5d;
     line-height: 1.6;
     text-align: center;
     margin-top: 16px;
@@ -689,7 +897,8 @@ select.org-input {
 }
 
 .terms-text a {
-    color: #555;
+    color: #b2111a;
+    font-weight: 700;
     text-decoration: underline;
 }
 

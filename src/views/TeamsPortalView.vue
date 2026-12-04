@@ -231,7 +231,13 @@
                           @change="saveAssignment(activeTeam, member)"
                         >
                           <option :value="undefined">— none —</option>
-                          <option v-for="p in members" :key="p.i" :value="p.i">{{ p.n }}</option>
+                          <option
+                            v-for="p in members.filter((m) => m.i !== member.primary_slack_user_ids[0])"
+                            :key="p.i"
+                            :value="p.i"
+                          >
+                            {{ p.n }}
+                          </option>
                         </select>
                       </div>
                       <div class="role-buttons">
@@ -632,6 +638,15 @@ export default defineComponent({
       this.stage = "assign";
     },
     async saveAssignment(team: TeamDoc, member: TeamMemberRow) {
+      // A person just made primary can't also still be their own backup --
+      // changing primary to whoever was already picked as backup must
+      // clear the now-invalid backup instead of saving both as the same person.
+      if (
+        member.primary_slack_user_ids[0] &&
+        member.primary_slack_user_ids[0] === member.backup_slack_user_ids[0]
+      ) {
+        member.backup_slack_user_ids[0] = undefined;
+      }
       const key = team.slug + member.role;
       this.savingKey = key;
       try {

@@ -308,13 +308,19 @@ function snapshot(items: Item[], liveCount: number): FeedSnapshot {
   };
 }
 
-// Our own threats backend (live-threats-backend/testmyplan-backend) already
-// polls, dedupes and persists all 4 sources server-side -- try it first so
-// every visitor shares one feed instead of each browser hitting ransomware.live/
-// HIBP/CISA directly. Falls back to the old direct-browser-fetch behavior
-// (per-source fetch + sample) if the backend can't be reached at all.
+// tmb-backend already polls, dedupes and persists all 4 sources
+// server-side (livethreats app, same Django service as everything
+// else -- sir's call: one backend, not a second deployment) -- try it
+// first so every visitor shares one feed instead of each browser
+// hitting ransomware.live/HIBP/CISA directly. Falls back to the old
+// direct-browser-fetch behavior (per-source fetch + sample) if the
+// backend can't be reached at all.
 function backendBase(): string {
-  const configured = (import.meta.env.VITE_THREATS_API_BASE as string | undefined)?.trim();
+  // VITE_THREATS_API_BASE only needed if this ever moves back to a
+  // separate service -- defaults to the same backend everything else
+  // already calls.
+  const override = (import.meta.env.VITE_THREATS_API_BASE as string | undefined)?.trim();
+  const configured = override || (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim();
   return configured ? configured.replace(/\/$/, "") : "";
 }
 

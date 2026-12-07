@@ -308,7 +308,59 @@ function snapshot(items: Item[], liveCount: number): FeedSnapshot {
   };
 }
 
+// tmb-backend already polls, dedupes and persists all 4 sources
+// server-side (livethreats app, same Django service as everything
+// else -- sir's call: one backend, not a second deployment) -- try it
+// first so every visitor shares one feed instead of each browser
+// hitting ransomware.live/HIBP/CISA directly. Falls back to the old
+// direct-browser-fetch behavior (per-source fetch + sample) if the
+// backend can't be reached at all.
+function backendBase(): string {
+  // VITE_THREATS_API_BASE only needed if this ever moves back to a
+  // separate service -- defaults to the same backend everything else
+  // already calls.
+  const override = (import.meta.env.VITE_THREATS_API_BASE as string | undefined)?.trim();
+  const configured = override || (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim();
+  return configured ? configured.replace(/\/$/, "") : "";
+}
+
+async function fetchFromBackend(): Promise<{ items: Item[]; liveCount: number } | null> {
+  const base = backendBase();
+  if (!base) return null;
+  try {
+    const json = (await getJson(`${base}/api/threats?days=90`)) as {
+      items?: Record<string, unknown>[];
+    };
+    const rows = Array.isArray(json?.items) ? json.items : [];
+    const items = rows
+      .map((row) => {
+        const type = str(row.type) as Kind;
+        if (!TYPES[type]) return null;
+        const date = parseDate(str(row.d));
+        if (!date) return null;
+        return {
+          type,
+          title: str(row.title),
+          meta: str(row.meta),
+          d: date,
+          c: str(row.c) || undefined,
+          n: typeof row.n === "number" ? row.n : undefined,
+          rw: row.rw === true,
+        } as Item;
+      })
+      .filter((item): item is Item => item !== null);
+    if (!items.length) return null;
+    const liveCount = new Set(items.map((item) => item.type)).size;
+    return { items, liveCount };
+  } catch {
+    return null;
+  }
+}
+
 async function loadAll() {
+  const fromBackend = await fetchFromBackend();
+  if (fromBackend) return snapshot(fromBackend.items, fromBackend.liveCount);
+
   const items: Item[] = [];
   let liveCount = 0;
   await Promise.all((Object.keys(sources) as Kind[]).map(async (kind) => {

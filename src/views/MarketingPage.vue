@@ -2,6 +2,7 @@
 import { computed, onMounted, onUnmounted, ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { openSignupModal } from "@/utils/signup";
+import { startCheckout } from "@/utils/billing";
 
 const PAGES: Record<string, string> = {
   "Landing Page.html": "/home",
@@ -47,7 +48,12 @@ function attachSignup(loaded: HTMLIFrameElement | null) {
       if (!target) return;
       event.preventDefault();
       event.stopImmediatePropagation();
-      parent.postMessage({ tmpSignup: true }, "*");
+      var plan = target.getAttribute("data-plan");
+      if (plan) {
+        parent.postMessage({ tmpCheckout: true, plan: plan }, "*");
+      } else {
+        parent.postMessage({ tmpSignup: true }, "*");
+      }
     }, true);
   `;
   doc.documentElement.appendChild(script);
@@ -58,11 +64,22 @@ function onLoad(event: Event) {
 }
 
 function onMessage(event: MessageEvent) {
-  const data = event.data as { tmpGo?: string; hash?: string; tmpSignup?: boolean } | null;
+  const data = event.data as {
+    tmpGo?: string;
+    hash?: string;
+    tmpSignup?: boolean;
+    tmpCheckout?: boolean;
+    plan?: string;
+  } | null;
   if (!data) return;
   if (data.tmpSignup) {
     if (frame.value && event.source !== frame.value.contentWindow) return;
     openSignupModal();
+    return;
+  }
+  if (data.tmpCheckout) {
+    if (frame.value && event.source !== frame.value.contentWindow) return;
+    if (data.plan) startCheckout(data.plan);
     return;
   }
   if (typeof data.tmpGo !== "string") return;

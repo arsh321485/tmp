@@ -139,14 +139,23 @@
                             Sign up with Slack
                         </button>
 
-                        <button type="button" class="btn-connect btn-connect-teams btn-connect-soon" disabled aria-label="Microsoft Teams, coming soon">
+                        <button
+                            class="btn-connect btn-connect-teams btn-connect-disabled"
+                            disabled
+                            title="Coming soon"
+                        >
                             <img class="connect-mark" src="/marketing/assets/logos/teams-mark.png" alt="" />
-                            Coming soon
+                            Sign up with Microsoft Teams
+                            <span class="connect-soon">Coming soon</span>
                         </button>
 
-                        <button type="button" class="btn-connect btn-connect-google btn-connect-soon" disabled aria-label="Google Workspace, coming soon">
-                            <img class="gw-logo" src="/marketing/assets/logos/google-workspace.png" alt="Google Workspace" />
-                            Coming soon
+                        <button
+                            class="btn-connect btn-connect-google btn-connect-disabled"
+                            disabled
+                            title="Coming soon"
+                        >
+                            Sign up with <img class="gw-logo" src="/marketing/assets/logos/google-workspace.png" alt="Google Workspace" />
+                            <span class="connect-soon">Coming soon</span>
                         </button>
                     </div>
 
@@ -879,6 +888,39 @@ export default {
     transform: translateY(-1px);
 }
 
+.btn-connect-disabled {
+    position: relative;
+    background: #f1efed !important;
+    color: #9b9794 !important;
+    border-color: #e4e0dd !important;
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+.btn-connect-disabled:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.btn-connect-disabled .connect-mark,
+.btn-connect-disabled .gw-logo {
+    filter: grayscale(100%);
+    opacity: 0.6;
+}
+
+.connect-soon {
+    position: absolute;
+    top: -9px;
+    right: 10px;
+    background: #9b9794;
+    color: #fff;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    padding: 2px 7px;
+    border-radius: 999px;
+}
+
 .connect-mark {
     width: 18px;
     height: 18px;
@@ -918,17 +960,6 @@ export default {
     background: #fff;
     color: #141516;
     border-color: #141516;
-}
-
-.btn-connect-soon,
-.btn-connect-soon:hover,
-.btn-connect-soon:disabled {
-    background: #f4f1f0;
-    color: #948f8e;
-    border-color: #e5e2e1;
-    cursor: not-allowed;
-    transform: none;
-    box-shadow: none;
 }
 
 .gw-logo {

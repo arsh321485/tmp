@@ -18,7 +18,34 @@ sample(){return[['Online retailer',1240000,'Email addresses, Names, Phone number
 kev:{name:'CISA Known Exploited Vulnerabilities',href:'https://www.cisa.gov/known-exploited-vulnerabilities-catalog',async fetch(){const j=await get('https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json',10000);return(j.vulnerabilities||[]).map(v=>({type:'kev',title:v.cveID+' · '+v.vendorProject+' '+v.product,meta:v.vulnerabilityName+(v.knownRansomwareCampaignUse==='Known'?' · used in ransomware':''),d:pd(v.dateAdded),url:'https://nvd.nist.gov/vuln/detail/'+v.cveID,rw:v.knownRansomwareCampaignUse==='Known'}))},
 sample(){return[['VPN appliance','Authentication bypass',1,1],['Email server','Remote code execution',2,0],['File transfer software','SQL injection',5,1],['Browser engine','Use-after-free',8,0],['Firewall OS','Command injection',12,1]].map(x=>({type:'kev',title:x[0]+' · '+x[1],meta:'Actively exploited'+(x[3]?' · used in ransomware':''),d:new Date(now()-x[2]*D),rw:!!x[3],sample:1}))}}
 };
-async function loadAll(){const out={items:[],status:{}};await Promise.all(Object.keys(SRC).map(async k=>{let it=[],live=false;try{it=(await SRC[k].fetch()).filter(x=>x.d);live=it.length>0}catch(e){}if(!live)it=SRC[k].sample();out.status[k]={live,count:it.length,name:SRC[k].name,href:SRC[k].href};out.items.push(...it)}));out.items.sort((a,b)=>b.d-a.d);return out}
+// tmb-backend already polls/dedupes/persists all 4 sources server-side
+// (livethreats app, same Django service as everything else) -- try it
+// first so this page doesn't call ransomware.live/HIBP/CISA straight
+// from the browser (where HIBP/CISA block CORS anyway). Falls back to
+// the old direct-fetch-per-source + sample behavior below if the
+// backend isn't configured or can't be reached.
+// No build step processes this plain file (unlike src/utils/threatFeed.ts,
+// which reads VITE_API_BASE_URL), so the real backend URL is hardcoded
+// here -- override by setting window.TMP_API_BASE before this script
+// loads (see live-threats.html) if it ever needs to point elsewhere.
+const API_BASE=(window.TMP_API_BASE||'https://tmb-backend.onrender.com').replace(/\/$/,'');
+async function fromBackend(){
+  if(!API_BASE)return null;
+  try{
+    const j=await get(API_BASE+'/api/threats?days=90');
+    const rows=Array.isArray(j&&j.items)?j.items:[];
+    if(!rows.length)return null;
+    const items=rows.map(r=>({type:r.type,title:r.title,meta:r.meta,d:pd(r.d),c:r.c,s:r.s,n:r.n,rw:r.rw})).filter(x=>T[x.type]&&x.d);
+    if(!items.length)return null;
+    const status={};
+    Object.keys(SRC).forEach(k=>{const st=(j.status||{})[k]||{};status[k]={live:!!st.live,count:st.count||0,name:SRC[k].name,href:SRC[k].href}});
+    return{items,status};
+  }catch(e){return null}
+}
+async function loadAll(){
+  const viaBackend=await fromBackend();
+  if(viaBackend){viaBackend.items.sort((a,b)=>b.d-a.d);return viaBackend}
+  const out={items:[],status:{}};await Promise.all(Object.keys(SRC).map(async k=>{let it=[],live=false;try{it=(await SRC[k].fetch()).filter(x=>x.d);live=it.length>0}catch(e){}if(!live)it=SRC[k].sample();out.status[k]={live,count:it.length,name:SRC[k].name,href:SRC[k].href};out.items.push(...it)}));out.items.sort((a,b)=>b.d-a.d);return out}
 function stats(items){const w=(t,ms)=>items.filter(x=>x.type===t&&now()-x.d<ms);const b30=w('breach',30*D);return{rw24:w('ransomware',D).length,rwTotal:items.filter(x=>x.type==='ransomware').length,atk7:w('attack',7*D).length,br30:b30.length,acc30:b30.reduce((s,x)=>s+(x.n||0),0),kev30:w('kev',30*D).length,kevRw30:w('kev',30*D).filter(x=>x.rw).length,countries:new Set(items.map(x=>x.c).filter(Boolean)).size}}
 const fmt=n=>n>=1e9?(n/1e9).toFixed(1)+'B':n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?Math.round(n/1e3)+'K':String(n);
 const uid=x=>{let h=0;const s=x.type+'|'+x.title;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return 't-'+(h>>>0).toString(36)};

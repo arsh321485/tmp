@@ -45,8 +45,19 @@
 
                     <div class="org-field">
                         <label>Sub-industry</label>
-                        <div class="org-input-wrap">
-                            <input type="text" class="org-input" v-model="orgProfile.sub_industry" placeholder="e.g. Capital Markets, Retail Banking" />
+                        <div class="select-dropdown" :class="{ open: subIndustryDropdownOpen }" ref="subIndustryDropdown">
+                            <button type="button" class="org-input select-trigger" :class="{ open: subIndustryDropdownOpen, placeholder: !orgProfile.sub_industry }" @click="toggleSubIndustry">
+                                <span>{{ orgProfile.sub_industry || "Select…" }}</span>
+                                <svg class="select-chevron" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                                    <path d="M3.5 6L8 10.5 12.5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </button>
+                            <div class="select-panel" v-if="subIndustryDropdownOpen">
+                                <div v-if="subIndustryOptions.length === 0" class="select-option select-option-note">Select an industry first</div>
+                                <button type="button" v-for="opt in subIndustryOptions" :key="opt" class="select-option" :class="{ active: orgProfile.sub_industry === opt }" @click="pickSubIndustry(opt)">
+                                    {{ opt }}
+                                </button>
+                            </div>
                         </div>
                     </div>
 
@@ -128,13 +139,14 @@
                             Sign up with Slack
                         </button>
 
-                        <button class="btn-connect btn-connect-teams" @click="handleConnect('teams')">
+                        <button type="button" class="btn-connect btn-connect-teams btn-connect-soon" disabled aria-label="Microsoft Teams, coming soon">
                             <img class="connect-mark" src="/marketing/assets/logos/teams-mark.png" alt="" />
-                            Sign up with Microsoft Teams
+                            Coming soon
                         </button>
 
-                        <button class="btn-connect btn-connect-google" @click="handleConnect('google')">
-                            Sign up with <img class="gw-logo" src="/marketing/assets/logos/google-workspace.png" alt="Google Workspace" />
+                        <button type="button" class="btn-connect btn-connect-google btn-connect-soon" disabled aria-label="Google Workspace, coming soon">
+                            <img class="gw-logo" src="/marketing/assets/logos/google-workspace.png" alt="Google Workspace" />
+                            Coming soon
                         </button>
                     </div>
 
@@ -179,9 +191,22 @@ export default {
                 regulations: [] as string[],
             },
             industryOptions: [
-                "Healthcare", "Financial Services", "Retail", "Manufacturing", "Technology",
+                "Healthcare", "Financial Services", "Banking", "Retail", "Manufacturing", "Technology",
                 "Legal", "Education", "Government", "Energy", "Other",
             ],
+            subIndustryOptionsMap: {
+                Healthcare: ["Hospitals", "Clinics", "Health Insurance", "Pharmaceuticals", "Other"],
+                "Financial Services": ["Capital Markets", "Insurance", "Asset Management", "Payments", "Fintech", "Other"],
+                Banking: ["Retail Banking", "Commercial Banking", "Investment Banking", "Capital Markets", "Payments", "Other"],
+                Retail: ["Grocery", "E-commerce", "Specialty Retail", "Other"],
+                Manufacturing: ["Industrial", "Consumer Goods", "Automotive", "Other"],
+                Technology: ["Software", "IT Services", "Telecom", "Other"],
+                Legal: ["Law Firm", "Legal Services", "Other"],
+                Education: ["Schools", "Higher Education", "EdTech", "Other"],
+                Government: ["Central Government", "Local Government", "Public Sector", "Other"],
+                Energy: ["Oil & Gas", "Power & Utilities", "Renewables", "Other"],
+                Other: ["Other"],
+            } as Record<string, string[]>,
             companySizeOptions: ["1-50", "51-200", "201-1000", "1000+"],
             GLOBAL_REGION: "Global (All Countries)",
             regionOptions: [
@@ -201,11 +226,16 @@ export default {
             countryDropdownOpen: false,
             countrySearch: "",
             industryDropdownOpen: false,
+            subIndustryDropdownOpen: false,
             companySizeDropdownOpen: false,
         };
     },
 
     computed: {
+        subIndustryOptions(this: any): string[] {
+            return this.subIndustryOptionsMap[this.orgProfile.industry] || [];
+        },
+
         filteredRegionOptions(this: any): string[] {
             // Once "Global (All Countries)" is picked, it replaces the
             // whole list (sir's call -- operating everywhere shouldn't
@@ -234,6 +264,7 @@ export default {
         win.openSignupModal = () => {
             this.formError = "";
             this.industryDropdownOpen = false;
+            this.subIndustryDropdownOpen = false;
             this.companySizeDropdownOpen = false;
             this.countryDropdownOpen = false;
             signupModal.show();
@@ -253,6 +284,8 @@ export default {
             if (country && !country.contains(target)) this.countryDropdownOpen = false;
             const industry = this.$refs.industryDropdown as HTMLElement | undefined;
             if (industry && !industry.contains(target)) this.industryDropdownOpen = false;
+            const subIndustry = this.$refs.subIndustryDropdown as HTMLElement | undefined;
+            if (subIndustry && !subIndustry.contains(target)) this.subIndustryDropdownOpen = false;
             const size = this.$refs.companySizeDropdown as HTMLElement | undefined;
             if (size && !size.contains(target)) this.companySizeDropdownOpen = false;
         },
@@ -260,20 +293,38 @@ export default {
         toggleIndustry(this: any) {
             this.industryDropdownOpen = !this.industryDropdownOpen;
             if (this.industryDropdownOpen) {
+                this.subIndustryDropdownOpen = false;
                 this.companySizeDropdownOpen = false;
                 this.countryDropdownOpen = false;
             }
         },
 
         pickIndustry(this: any, opt: string) {
+            const nextSubs = this.subIndustryOptionsMap[opt] || [];
+            if (!nextSubs.includes(this.orgProfile.sub_industry)) this.orgProfile.sub_industry = "";
             this.orgProfile.industry = opt;
             this.industryDropdownOpen = false;
+        },
+
+        toggleSubIndustry(this: any) {
+            this.subIndustryDropdownOpen = !this.subIndustryDropdownOpen;
+            if (this.subIndustryDropdownOpen) {
+                this.industryDropdownOpen = false;
+                this.companySizeDropdownOpen = false;
+                this.countryDropdownOpen = false;
+            }
+        },
+
+        pickSubIndustry(this: any, opt: string) {
+            this.orgProfile.sub_industry = opt;
+            this.subIndustryDropdownOpen = false;
         },
 
         toggleCompanySize(this: any) {
             this.companySizeDropdownOpen = !this.companySizeDropdownOpen;
             if (this.companySizeDropdownOpen) {
                 this.industryDropdownOpen = false;
+                this.subIndustryDropdownOpen = false;
                 this.countryDropdownOpen = false;
             }
         },
@@ -286,6 +337,7 @@ export default {
         focusCountrySearch(this: any) {
             this.countryDropdownOpen = true;
             this.industryDropdownOpen = false;
+            this.subIndustryDropdownOpen = false;
             this.companySizeDropdownOpen = false;
             this.$nextTick(() => (this.$refs.countrySearchInput as HTMLInputElement | undefined)?.focus());
         },
@@ -323,6 +375,7 @@ export default {
         },
 
         async handleConnect(this: any, provider: "slack" | "teams" | "google") {
+            if (provider !== "slack") return;
             this.formError = "";
             const { org_name, industry, website_url } = this.orgProfile;
             if (!org_name.trim() || !industry || !website_url.trim()) {
@@ -625,6 +678,12 @@ export default {
     font-weight: 800;
 }
 
+.select-option-note {
+    color: #948f8e;
+    cursor: default;
+    font-weight: 600;
+}
+
 .pill-group {
     background: #fff;
     border: 1px solid #e5e2e1;
@@ -859,6 +918,17 @@ export default {
     background: #fff;
     color: #141516;
     border-color: #141516;
+}
+
+.btn-connect-soon,
+.btn-connect-soon:hover,
+.btn-connect-soon:disabled {
+    background: #f4f1f0;
+    color: #948f8e;
+    border-color: #e5e2e1;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
 }
 
 .gw-logo {

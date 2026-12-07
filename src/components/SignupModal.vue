@@ -128,13 +128,23 @@
                             Sign up with Slack
                         </button>
 
-                        <button class="btn-connect btn-connect-teams" @click="handleConnect('teams')">
+                        <button
+                            class="btn-connect btn-connect-teams btn-connect-disabled"
+                            disabled
+                            title="Coming soon"
+                        >
                             <img class="connect-mark" src="/marketing/assets/logos/teams-mark.png" alt="" />
                             Sign up with Microsoft Teams
+                            <span class="connect-soon">Coming soon</span>
                         </button>
 
-                        <button class="btn-connect btn-connect-google" @click="handleConnect('google')">
+                        <button
+                            class="btn-connect btn-connect-google btn-connect-disabled"
+                            disabled
+                            title="Coming soon"
+                        >
                             Sign up with <img class="gw-logo" src="/marketing/assets/logos/google-workspace.png" alt="Google Workspace" />
+                            <span class="connect-soon">Coming soon</span>
                         </button>
                     </div>
 
@@ -818,6 +828,39 @@ export default {
 
 .btn-connect:hover {
     transform: translateY(-1px);
+}
+
+.btn-connect-disabled {
+    position: relative;
+    background: #f1efed !important;
+    color: #9b9794 !important;
+    border-color: #e4e0dd !important;
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+.btn-connect-disabled:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.btn-connect-disabled .connect-mark,
+.btn-connect-disabled .gw-logo {
+    filter: grayscale(100%);
+    opacity: 0.6;
+}
+
+.connect-soon {
+    position: absolute;
+    top: -9px;
+    right: 10px;
+    background: #9b9794;
+    color: #fff;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    padding: 2px 7px;
+    border-radius: 999px;
 }
 
 .connect-mark {

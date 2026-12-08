@@ -1,6 +1,5 @@
 import { createRouter, createWebHistory } from "vue-router";
 import MarketingPage from "../views/MarketingPage.vue";
-import MainSignin from "@/components/MainSignin.vue";
 import IndustriesView from "@/views/IndustriesView.vue";
 import CybersecurityView from "@/views/CybersecurityView.vue";
 import FaqView from "@/views/FaqView.vue";
@@ -31,8 +30,7 @@ const router = createRouter({
   routes: [
     {
       path: "/",
-      name: "signin",
-      component: MainSignin,
+      redirect: "/home",
     },
 
     {

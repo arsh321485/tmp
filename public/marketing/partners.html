@@ -61,7 +61,7 @@
 <div class="eyebrow">Partner programme</div>
 <h1>Help your clients get <em>prepared</em>, and prove it.</h1>
 <p>Partner with TestMyPlan to deliver incident response and business continuity testing as a repeatable service, run in the chat tools your clients already use.</p>
-<div class="row"><a class="btn btn-red" href="#apply">Become a partner</a><a class="btn btn-teams" href="mailto:partners@testmyplan.ai">partners@testmyplan.ai</a></div>
+<div class="row"><a class="btn btn-red" href="#apply">Become a partner</a><a class="btn btn-teams" href="mailto:partners@testmyplan.ai" data-copy-email>partners@testmyplan.ai</a></div>
 </div>
 </section>
 <section class="sec">
@@ -143,6 +143,18 @@ btn.disabled=false;btn.textContent=was;
 }
 };
 })();
+document.querySelectorAll('[data-copy-email]').forEach(a=>{
+a.addEventListener('click',async e=>{
+if(!navigator.clipboard)return;
+e.preventDefault();
+try{
+await navigator.clipboard.writeText('partners@testmyplan.ai');
+const was=a.textContent;
+a.textContent='Copied!';
+setTimeout(()=>{a.textContent=was},1800);
+}catch(err){window.location.href=a.href}
+});
+});
 </script>
 <script src="/marketing/threat-feed.js"></script>
 <script src="/marketing/ticker.js"></script>

@@ -100,12 +100,13 @@
 <div class="wrap apply">
 <div class="l"><div class="eyebrow">Apply</div><h2>Become a TestMyPlan partner.</h2><p>Complete the form and our partner team will be in touch. Prefer email? Write to <a href="mailto:partners@testmyplan.ai">partners@testmyplan.ai</a>.</p></div>
 <form class="pf" id="pf">
-<label>Full name<input required autocomplete="name"></label>
-<label>Work email<input type="email" required autocomplete="email"></label>
-<label>Company<input required autocomplete="organization"></label>
-<label>Country or region<input required></label>
-<label class="full">Partner type<select required><option value="">Select…</option><option>MSSP / MDR provider</option><option>Consultancy / auditor</option><option>Reseller / distributor</option><option>Technology partner</option></select></label>
-<label class="full">Tell us about your clients<textarea placeholder="Sectors, size, and the services you offer today"></textarea></label>
+<label>Full name<input id="pf-name" required autocomplete="name"></label>
+<label>Work email<input id="pf-email" type="email" required autocomplete="email"></label>
+<label>Company<input id="pf-company" required autocomplete="organization"></label>
+<label>Country or region<input id="pf-country" required></label>
+<label class="full">Partner type<select id="pf-type" required><option value="">Select…</option><option>MSSP / MDR provider</option><option>Consultancy / auditor</option><option>Reseller / distributor</option><option>Technology partner</option></select></label>
+<label class="full">Tell us about your clients<textarea id="pf-notes" placeholder="Sectors, size, and the services you offer today"></textarea></label>
+<p id="pf-error" class="full" style="display:none;color:#e2141b;font-size:13.5px;margin:-6px 0 0"></p>
 <button class="btn btn-red" type="submit">Submit application</button>
 </form>
 </div>
@@ -115,7 +116,33 @@
 <script src="/marketing/footer.js"></script>
 <script src="/marketing/site.js"></script>
 <script>
-document.getElementById('pf').onsubmit=e=>{e.preventDefault();e.target.innerHTML='<div class="pf-done"><b>Thanks, your application is in.</b><p>Our partner team will reply from partners@testmyplan.ai.</p></div>'};
+(function(){
+const API_BASE=(window.TMP_API_BASE||'https://tmb-backend.onrender.com').replace(/\/$/,'');
+const form=document.getElementById('pf'),err=document.getElementById('pf-error');
+form.onsubmit=async e=>{
+e.preventDefault();
+err.style.display='none';
+const btn=form.querySelector('button[type=submit]'),was=btn.textContent;
+btn.disabled=true;btn.textContent='Submitting…';
+try{
+const res=await fetch(API_BASE+'/api/partners/apply',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+fullName:document.getElementById('pf-name').value,
+workEmail:document.getElementById('pf-email').value,
+company:document.getElementById('pf-company').value,
+country:document.getElementById('pf-country').value,
+partnerType:document.getElementById('pf-type').value,
+notes:document.getElementById('pf-notes').value,
+})});
+const body=await res.json().catch(()=>({}));
+if(!res.ok)throw new Error(body.error||'Something went wrong. Please try again.');
+form.innerHTML='<div class="pf-done"><b>Thanks, your application is in.</b><p>Our partner team will reply from partners@testmyplan.ai.</p></div>';
+}catch(e){
+err.textContent=e.message||'Something went wrong. Please try again, or email partners@testmyplan.ai directly.';
+err.style.display='block';
+btn.disabled=false;btn.textContent=was;
+}
+};
+})();
 </script>
 <script src="/marketing/threat-feed.js"></script>
 <script src="/marketing/ticker.js"></script>

@@ -51,5 +51,5 @@ const fmt=n=>n>=1e9?(n/1e9).toFixed(1)+'B':n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?
 const uid=x=>{let h=0;const s=x.type+'|'+x.title;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return 't-'+(h>>>0).toString(36)};
 const samples=()=>Object.keys(SRC).flatMap(k=>SRC[k].sample()).sort((a,b)=>b.d-a.d);
 function srcOf(x){if(!x||x.sample)return null;if(x.srcUrl&&/^https?:\/\//.test(x.srcUrl))return{name:x.src||'Source',url:x.srcUrl};const S=SRC[x.type];if(!S)return null;if(x.type==='attack'&&x.url){let h='';try{h=new URL(x.url).hostname.replace(/^www\./,'')}catch(e){}return{name:h||S.name,url:x.url}}if(x.type==='breach'&&x.url)return{name:S.name,url:x.url};if(x.type==='kev'){const m=/^CVE-\d+-\d+/.exec(x.title||'');return{name:'CISA KEV',url:S.href+(m?'?search_api_fulltext='+m[0]:'')}}return{name:S.name,url:S.href}}
-window.TMPFeed={T,id:uid,loadAll,samples,stats,ago,esc,fmt,D,H,srcOf};
+window.TMPFeed={T,id:uid,loadAll,samples,stats,ago,esc,fmt,D,H,src:srcOf};
 })();

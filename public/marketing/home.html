@@ -213,6 +213,7 @@ p{margin:0;text-wrap:pretty}
 .f-t.new{color:var(--hi)}
 .f-m b{display:block;color:#fff;font-size:15px;font-weight:700;line-height:1.35}
 .f-m small{display:block;color:#9d9897;font-size:13px;margin-top:2px}
+.srcl{display:table;margin-top:3px;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:2px}
 .f-k{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--red-deep);border-radius:5px;padding:4px 8px}
 .feed-src{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:14px 20px;font-size:12.5px;color:#7d7877;border-top:1px solid #2d2f30}
 .feed-src a{color:#b3aead;text-decoration:underline;text-underline-offset:2px}
@@ -764,7 +765,7 @@ document.querySelectorAll('.injr:not(.sent) button').forEach(b=>b.onclick=()=>{c
 (function(){
 const F=window.TMPFeed,list=document.getElementById('feed-list'),clock=document.getElementById('feed-clock');
 async function load(){const d=await F.loadAll();const pick=[],seen={};d.items.forEach(x=>{seen[x.type]=(seen[x.type]||0);if(pick.length<9&&seen[x.type]<3){pick.push(x);seen[x.type]++}});pick.sort((a,b)=>b.d-a.d);
-list.innerHTML=pick.map((x,i)=>`<li style="animation-delay:${i*70}ms"><span class="f-t${Date.now()-x.d<F.H*3?' new':''}">${F.ago(x.d)}</span><div class="f-m"><b>${F.esc(x.title)}</b><small>${F.esc(x.meta)}</small></div><span class="f-k" style="background:${F.T[x.type].color}">${F.T[x.type].label}</span></li>`).join('');
+list.innerHTML=pick.map((x,i)=>`<li style="animation-delay:${i*70}ms"><span class="f-t${Date.now()-x.d<F.H*3?' new':''}">${F.ago(x.d)}</span><div class="f-m"><b>${F.esc(x.title)}</b><small>${F.esc(x.meta)}${(s=>s?`<a class="srcl" href="${F.esc(s.url)}" target="_blank" rel="noopener">Source: ${F.esc(s.name)} ↗</a>`:'')(F.src?F.src(x):null)}</small></div><span class="f-k" style="background:${F.T[x.type].color}">${F.T[x.type].label}</span></li>`).join('');
 const s=F.stats(d.items);document.getElementById('st-24').textContent=s.rw24>=s.rwTotal&&s.rwTotal>=100?'100+':s.rw24;document.getElementById('st-c').textContent=F.fmt(s.acc30);document.getElementById('st-cl').textContent='across '+s.br30+' new breach'+(s.br30===1?'':'es');document.getElementById('st-s').textContent=s.kev30;document.getElementById('st-sp').textContent=s.kevRw30+' linked to ransomware';
 const live=Object.values(d.status).filter(v=>v.live).length;clock.textContent=live?'Updated '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'Sample data';document.getElementById('feed-note').textContent=live===4?'4 public sources · refreshes every 5 minutes':live+' of 4 sources live · others show sample data';
 }

@@ -61,7 +61,7 @@
 <div class="eyebrow">Partner programme</div>
 <h1>Help your clients get <em>prepared</em>, and prove it.</h1>
 <p>Partner with TestMyPlan to deliver incident response and business continuity testing as a repeatable service, run in the chat tools your clients already use.</p>
-<div class="row"><a class="btn btn-red" href="#apply">Become a partner</a><a class="btn btn-teams" href="mailto:partners@testmyplan.ai" data-copy-email>partners@testmyplan.ai</a></div>
+<div class="row"><a class="btn btn-red" href="#apply">Become a partner</a><a class="btn btn-teams" href="https://mail.google.com/mail/?view=cm&fs=1&to=partners@testmyplan.ai" target="_blank" rel="noopener">partners@testmyplan.ai</a></div>
 </div>
 </section>
 <section class="sec">
@@ -98,7 +98,7 @@
 </section>
 <section class="sec" id="apply" style="padding-top:0">
 <div class="wrap apply">
-<div class="l"><div class="eyebrow">Apply</div><h2>Become a TestMyPlan partner.</h2><p>Complete the form and our partner team will be in touch. Prefer email? Write to <a href="mailto:partners@testmyplan.ai">partners@testmyplan.ai</a>.</p></div>
+<div class="l"><div class="eyebrow">Apply</div><h2>Become a TestMyPlan partner.</h2><p>Complete the form and our partner team will be in touch. Prefer email? Write to <a href="https://mail.google.com/mail/?view=cm&fs=1&to=partners@testmyplan.ai" target="_blank" rel="noopener">partners@testmyplan.ai</a>.</p></div>
 <form class="pf" id="pf">
 <label>Full name<input id="pf-name" required autocomplete="name"></label>
 <label>Work email<input id="pf-email" type="email" required autocomplete="email"></label>
@@ -143,18 +143,6 @@ btn.disabled=false;btn.textContent=was;
 }
 };
 })();
-document.querySelectorAll('[data-copy-email]').forEach(a=>{
-a.addEventListener('click',async e=>{
-if(!navigator.clipboard)return;
-e.preventDefault();
-try{
-await navigator.clipboard.writeText('partners@testmyplan.ai');
-const was=a.textContent;
-a.textContent='Copied!';
-setTimeout(()=>{a.textContent=was},1800);
-}catch(err){window.location.href=a.href}
-});
-});
 </script>
 <script src="/marketing/threat-feed.js"></script>
 <script src="/marketing/ticker.js"></script>

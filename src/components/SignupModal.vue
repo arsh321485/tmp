@@ -384,7 +384,7 @@ export default {
         },
 
         async handleConnect(this: any, provider: "slack" | "teams" | "google") {
-            if (provider !== "slack") return;
+            if (provider === "teams" || provider === "google") return;
             this.formError = "";
             const { org_name, industry, website_url } = this.orgProfile;
             if (!org_name.trim() || !industry || !website_url.trim()) {

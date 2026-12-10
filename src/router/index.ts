@@ -179,16 +179,6 @@ const router = createRouter({
       },
     },
     {
-      path: "/billing/success",
-      name: "billing-success",
-      component: MarketingPage,
-      meta: {
-        marketingSrc: "/marketing/billing-success.html",
-        frameName: "tmp|Billing Success.html|",
-      },
-    },
-
-    {
       path: "/industries",
       name: "industries",
       component: IndustriesView,

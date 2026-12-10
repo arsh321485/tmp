@@ -27,7 +27,11 @@ const route = useRoute();
 const router = useRouter();
 const frame = ref<HTMLIFrameElement | null>(null);
 
-const src = computed(() => String(route.meta.marketingSrc || "") + (route.hash || ""));
+const src = computed(() => {
+  const base = String(route.meta.marketingSrc || "");
+  const query = new URLSearchParams(route.query as Record<string, string>).toString();
+  return base + (query ? `?${query}` : "") + (route.hash || "");
+});
 
 const frameName = computed(() => {
   const page = String(route.meta.frameName || "tmp||").split("|")[1] || "";

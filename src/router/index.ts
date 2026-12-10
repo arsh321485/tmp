@@ -22,6 +22,7 @@ import ConfigureTeamsView from "@/views/ConfigureTeamsView.vue";
 import ParticipantFlowView from "@/views/ParticipantFlowView.vue";
 import CommandCenterView from "@/views/CommandCenterView.vue";
 import DashboardView from "@/views/DashboardView.vue";
+import BillingSuccessView from "@/views/BillingSuccessView.vue";
 import TeamsPortalView from "@/views/TeamsPortalView.vue";
 import ScenarioPortalView from "@/views/ScenarioPortalView.vue";
 
@@ -319,6 +320,12 @@ const router = createRouter({
     },
 
     {
+      path: "/billing/success",
+      name: "billing-success",
+      component: BillingSuccessView,
+    },
+
+    {
       path: "/teams-portal",
       name: "teams-portal",
       component: TeamsPortalView,
@@ -339,6 +346,17 @@ const router = createRouter({
       };
     }
   },
+});
+
+router.beforeEach((to) => {
+  const sessionId = to.query.session_id;
+  if (
+    to.name !== "billing-success" &&
+    typeof sessionId === "string" &&
+    sessionId.startsWith("cs_")
+  ) {
+    return { name: "billing-success", query: to.query };
+  }
 });
 
 export default router;

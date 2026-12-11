@@ -335,6 +335,11 @@ const router = createRouter({
       name: "scenario-portal",
       component: ScenarioPortalView,
     },
+
+    {
+      path: "/:pathMatch(.*)*",
+      redirect: "/home",
+    },
   ],
 
   scrollBehavior(to) {

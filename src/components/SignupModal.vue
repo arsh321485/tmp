@@ -218,6 +218,9 @@ export default {
             } as Record<string, string[]>,
             companySizeOptions: ["1-50", "51-200", "201-1000", "1000+"],
             GLOBAL_REGION: "Global (All Countries)",
+            countrySearchAliases: {
+                "United States": ["usa", "us", "america", "united states of america", "united state", "united state america", "united states america"],
+            } as Record<string, string[]>,
             regionOptions: [
                 "United States", "Canada", "United Kingdom", "Ireland", "Germany", "France", "Netherlands",
                 "Spain", "Italy", "Switzerland", "Sweden", "Norway", "Denmark", "Finland", "Poland",
@@ -230,7 +233,7 @@ export default {
                 "Brazil", "Mexico", "Argentina", "Chile", "Colombia", "Peru",
                 "Other",
             ],
-            regulationOptions: ["GDPR", "HIPAA", "NIS2", "DSPT", "SOC 2", "PCI DSS", "Not sure yet"],
+            regulationOptions: ["GDPR", "HIPAA", "NIS2", "DSPT", "SOC 2", "PCI DSS", "KSA PDPL", "Bahrain PDPL", "NCA", "NIST", "Not sure yet"],
             formError: "",
             countryDropdownOpen: false,
             countrySearch: "",
@@ -256,7 +259,12 @@ export default {
             const notYetSelected = this.regionOptions.filter((r: string) => !this.orgProfile.regions.includes(r));
             const withGlobal = q ? [] : [this.GLOBAL_REGION];
             if (!q) return [...withGlobal, ...notYetSelected];
-            return notYetSelected.filter((r: string) => r.toLowerCase().includes(q));
+            return notYetSelected.filter((r: string) => {
+                const name = r.toLowerCase();
+                if (name.includes(q)) return true;
+                const aliases = (this.countrySearchAliases[r] || []).map((alias: string) => alias.toLowerCase());
+                return aliases.some((alias: string) => alias.includes(q));
+            });
         },
     },
 

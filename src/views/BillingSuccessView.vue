@@ -19,7 +19,7 @@
         <p class="eyebrow">Subscription active</p>
         <h1>You're all set!</h1>
         <p>Head back to Slack to see your drills and start testing.</p>
-        <a class="slack" href="https://app.slack.com">
+        <a class="slack" :href="slackUrl">
           <img src="/marketing/assets/logos/slack-mark.png" alt="" />
           Open Slack
         </a>
@@ -41,18 +41,40 @@ import { useRoute, useRouter } from "vue-router";
 const route = useRoute();
 const router = useRouter();
 const phase = ref<"confirming" | "ready" | "missing">("confirming");
+const slackUrl = ref("https://app.slack.com");
 let timer = 0;
 
 function isPaidSession(value: unknown): value is string {
   return typeof value === "string" && /^cs_(test|live)_/.test(value);
 }
 
+function backendBase(): string {
+  const configured = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim();
+  return configured ? configured.replace(/\/$/, "") : "";
+}
+
+async function loadWorkspaceLink(sessionId: string) {
+  const base = backendBase();
+  if (!base) return;
+  try {
+    const res = await fetch(`${base}/api/billing/checkout-session-info?session_id=${encodeURIComponent(sessionId)}`);
+    const body = await res.json();
+    if (res.ok && body.team_id) {
+      slackUrl.value = `https://app.slack.com/client/${body.team_id}`;
+    }
+  } catch {
+    // Falls back to the generic app.slack.com link.
+  }
+}
+
 onMounted(() => {
-  if (!isPaidSession(route.query.session_id)) {
+  const sessionId = route.query.session_id;
+  if (!isPaidSession(sessionId)) {
     phase.value = "missing";
     router.replace("/home/pricing");
     return;
   }
+  loadWorkspaceLink(sessionId);
   timer = window.setTimeout(() => {
     phase.value = "ready";
   }, 2200);

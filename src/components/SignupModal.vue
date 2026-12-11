@@ -140,9 +140,11 @@
                         </button>
 
                         <button
+                            type="button"
                             class="btn-connect btn-connect-teams btn-connect-disabled"
-                            disabled
+                            aria-disabled="true"
                             title="Coming soon"
+                            @click.prevent
                         >
                             <img class="connect-mark" src="/marketing/assets/logos/teams-mark.png" alt="" />
                             Sign up with Microsoft Teams
@@ -150,9 +152,11 @@
                         </button>
 
                         <button
+                            type="button"
                             class="btn-connect btn-connect-google btn-connect-disabled"
-                            disabled
+                            aria-disabled="true"
                             title="Coming soon"
+                            @click.prevent
                         >
                             Sign up with <img class="gw-logo" src="/marketing/assets/logos/google-workspace.png" alt="Google Workspace" />
                             <span class="connect-soon">Coming soon</span>
@@ -898,11 +902,8 @@ export default {
 
 .btn-connect-disabled {
     position: relative;
-    background: #f1efed !important;
-    color: #9b9794 !important;
-    border-color: #e4e0dd !important;
     cursor: not-allowed;
-    opacity: 0.65;
+    opacity: 1;
 }
 
 .btn-connect-disabled:hover {
@@ -910,23 +911,19 @@ export default {
     box-shadow: none;
 }
 
-.btn-connect-disabled .connect-mark,
-.btn-connect-disabled .gw-logo {
-    filter: grayscale(100%);
-    opacity: 0.6;
-}
-
 .connect-soon {
     position: absolute;
-    top: -9px;
+    top: -8px;
     right: 10px;
-    background: #9b9794;
+    background: #141516;
     color: #fff;
-    font-size: 9.5px;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    padding: 2px 7px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0;
+    padding: 4px 8px;
     border-radius: 999px;
+    line-height: 1;
+    pointer-events: none;
 }
 
 .connect-mark {

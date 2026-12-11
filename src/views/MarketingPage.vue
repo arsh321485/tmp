@@ -53,11 +53,7 @@ function attachSignup(loaded: HTMLIFrameElement | null) {
       event.preventDefault();
       event.stopImmediatePropagation();
       var plan = target.getAttribute("data-plan");
-      if (plan) {
-        parent.postMessage({ tmpCheckout: true, plan: plan }, "*");
-      } else {
-        parent.postMessage({ tmpSignup: true }, "*");
-      }
+      parent.postMessage({ tmpSignup: true, plan: plan || "" }, "*");
     }, true);
   `;
   doc.documentElement.appendChild(script);
@@ -78,6 +74,7 @@ function onMessage(event: MessageEvent) {
   if (!data) return;
   if (data.tmpSignup) {
     if (frame.value && event.source !== frame.value.contentWindow) return;
+    if (data.plan) sessionStorage.setItem("tmpSelectedPlan", data.plan);
     openSignupModal();
     return;
   }

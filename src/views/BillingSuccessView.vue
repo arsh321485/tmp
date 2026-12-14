@@ -60,7 +60,13 @@ async function loadWorkspaceLink(sessionId: string) {
     const res = await fetch(`${base}/api/billing/checkout-session-info?session_id=${encodeURIComponent(sessionId)}`);
     const body = await res.json();
     if (res.ok && body.team_id) {
-      slackUrl.value = `https://app.slack.com/client/${body.team_id}`;
+      // Pointing at the specific channel (when we have it) lands the
+      // user straight on the real command center -- without it, Slack
+      // just reopens whatever channel they had open last, which right
+      // after paying is usually the pricing channel they were just on.
+      slackUrl.value = body.channel_id
+        ? `https://app.slack.com/client/${body.team_id}/${body.channel_id}`
+        : `https://app.slack.com/client/${body.team_id}`;
     }
   } catch {
     // Falls back to the generic app.slack.com link.

@@ -217,19 +217,13 @@
                     </div>
                     <div class="table-row">
                       <div class="select-wrap">
-                        <select
-                          v-model="member.primary_slack_user_ids[0]"
-                          @change="saveAssignment(activeTeam, member)"
-                        >
+                        <select v-model="member.primary_slack_user_ids[0]">
                           <option :value="undefined">— none —</option>
                           <option v-for="p in members" :key="p.i" :value="p.i">{{ p.n }}</option>
                         </select>
                       </div>
                       <div class="select-wrap">
-                        <select
-                          v-model="member.backup_slack_user_ids[0]"
-                          @change="saveAssignment(activeTeam, member)"
-                        >
+                        <select v-model="member.backup_slack_user_ids[0]">
                           <option :value="undefined">— none —</option>
                           <option
                             v-for="p in members.filter((m) => m.i !== member.primary_slack_user_ids[0])"
@@ -243,6 +237,13 @@
                       <div class="role-buttons">
                         <span v-if="savingKey === activeTeam.slug + member.role" class="save-status">Saving…</span>
                         <span v-else-if="savedKey === activeTeam.slug + member.role" class="save-status save-status-saved">✓ Saved & sent</span>
+                        <button
+                          class="save-send-btn"
+                          :disabled="savingKey === activeTeam.slug + member.role || !(member.primary_slack_user_ids[0] || member.backup_slack_user_ids[0])"
+                          @click="saveAssignment(activeTeam, member)"
+                        >
+                          💾 Save and send
+                        </button>
                         <button
                           v-if="member.primary_slack_user_ids[0] || member.backup_slack_user_ids[0]"
                           class="remove-btn"
@@ -1638,6 +1639,28 @@ export default defineComponent({
 
 .save-status-saved {
   color: var(--green);
+}
+
+.save-send-btn {
+  border: 1.4px solid var(--teal);
+  color: #fff;
+  background: var(--teal);
+  border-radius: 8px;
+  padding: 8px 0;
+  width: 100%;
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.save-send-btn:hover {
+  opacity: 0.9;
+}
+
+.save-send-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .remove-btn {

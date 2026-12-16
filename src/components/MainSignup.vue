@@ -8,7 +8,7 @@
                     <div class="left-wrapper">
                         <!-- Logo -->
                         <div class="brand">
-                            <img src="../assets/images/testmyplan-logo.jpg" alt="logo" class="brand-logo" />
+                            <img src="../assets/images/testmyplan-logo-new.png" alt="logo" class="brand-logo" />
                             <!-- <span class="brand-text">TESTMYPLAN</span> -->
                         </div>
 

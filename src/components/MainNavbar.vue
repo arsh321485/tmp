@@ -4,7 +4,7 @@
       <div class="nav-shell">
 
         <div class="nav-left-icons">
-          <img src="@/assets/images/testmyplan-logo.jpg" alt="TestMyPlan Logo" class="nav-logo" />
+          <img src="@/assets/images/testmyplan-logo-new.png" alt="TestMyPlan Logo" class="nav-logo" />
         </div>
 
         <!--  -->

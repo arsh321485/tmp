@@ -13,7 +13,7 @@
 
                     </h2>
                     <p class="contact-left-text">
-                        TestMyPlan helps organizations proactively test, validate, and strengthen their cyber, business continuity, and operational resilience strategies.
+                        TestMyPlan helps organizations proactively test, validate, and strengthen their cyber and operational resilience strategies.
                     </p>
 
                     <div class="contact-info-columns">

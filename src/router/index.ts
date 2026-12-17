@@ -7,7 +7,6 @@ import AboutusView from "@/views/AboutusView.vue";
 import PrivacypolicyView from "@/views/PrivacypolicyView.vue";
 import CookiesModal from "@/components/CookiesModal.vue";
 import RegulatoryRequirementsView from "@/views/RegulatoryRequirementsView.vue";
-import BusinessContinuityView from "@/views/BusinessContinuityView.vue";
 import DataPrivacyView from "@/views/DataPrivacyView.vue";
 import EsgView from "@/views/EsgView.vue";
 import EmailConfirmView from "@/views/EmailConfirmView.vue";
@@ -125,15 +124,6 @@ const router = createRouter({
       },
     },
     {
-      path: "/home/business-continuity",
-      name: "home-business-continuity",
-      component: MarketingPage,
-      meta: {
-        marketingSrc: "/marketing/business-continuity.html",
-        frameName: "tmp|Business Continuity.html|",
-      },
-    },
-    {
       path: "/home/cybersecurity",
       name: "home-cybersecurity",
       component: MarketingPage,
@@ -188,12 +178,6 @@ const router = createRouter({
       path: "/cyber-security",
       name: "cyber-security",
       component: CybersecurityView,
-    },
-
-    {
-      path: "/business-continuity",
-      name: "business-continuity",
-      component: BusinessContinuityView,
     },
 
     {

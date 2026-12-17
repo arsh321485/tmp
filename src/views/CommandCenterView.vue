@@ -233,35 +233,6 @@
             <p class="cc-domain-note">GDPR breach-notification drill due this week.</p>
           </div>
 
-          <!-- Business Continuity -->
-          <div class="cc-card cc-domain-card cc-border-red">
-            <div class="cc-domain-top">
-              <div class="cc-domain-title-row">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2l2 7h7l-5.5 4 2 7L12 16l-5.5 4 2-7L3 9h7z" stroke="#555" stroke-width="2" stroke-linejoin="round"/></svg>
-                <div>
-                  <p class="cc-domain-name">Business Continuity</p>
-                  <p class="cc-domain-sub">3/7 plans tested</p>
-                </div>
-              </div>
-              <span class="cc-status-badge cc-overdue">● OVERDUE</span>
-            </div>
-            <div class="cc-domain-mid">
-              <div class="cc-mini-gauge">
-                <svg width="64" height="64" viewBox="0 0 64 64">
-                  <circle cx="32" cy="32" r="26" fill="none" stroke="#f0f0f0" stroke-width="5" stroke-dasharray="122.5 40.8" stroke-dashoffset="0" transform="rotate(135 32 32)" stroke-linecap="round"/>
-                  <circle cx="32" cy="32" r="26" fill="none" stroke="#ef4444" stroke-width="5" stroke-dasharray="77.2 86.1" stroke-dashoffset="0" transform="rotate(135 32 32)" stroke-linecap="round"/>
-                  <text x="32" y="37" text-anchor="middle" font-size="15" font-weight="600" fill="#111" font-family="Plus Jakarta Sans">63</text>
-                </svg>
-              </div>
-              <div class="cc-domain-stats">
-                <div class="cc-ds-row"><span class="cc-ds-label">TREND</span><span class="cc-ds-val cc-red">↓ 3 pts</span></div>
-                <div class="cc-ds-row"><span class="cc-ds-label">LAST TEST</span><span class="cc-ds-val">78 days ago</span></div>
-                <div class="cc-ds-row"><span class="cc-ds-label">NEXT DUE</span><span class="cc-ds-val cc-red">overdue 12 days</span></div>
-              </div>
-            </div>
-            <p class="cc-domain-note">Regional outage failover never validated.</p>
-          </div>
-
           <!-- ESG (row 2, col 2) -->
           <div class="cc-card cc-domain-card cc-border-red">
             <div class="cc-domain-top">
@@ -723,20 +694,6 @@
 
             <div
               class="lm-domain-card"
-              :class="{ 'lm-selected': selectedDomain === 'business-continuity' }"
-              @click="selectedDomain = 'business-continuity'"
-            >
-              <div class="lm-domain-icon" style="background:#fff1f2">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                  <path d="M12 2l2 7h7l-5.5 4 2 7L12 16l-5.5 4 2-7L3 9h7z" stroke="#e03030" stroke-width="2" stroke-linejoin="round"/>
-                </svg>
-              </div>
-              <p class="lm-domain-name">Business Continuity</p>
-              <p class="lm-domain-meta">7 plans · 63 score</p>
-            </div>
-
-            <div
-              class="lm-domain-card"
               :class="{ 'lm-selected': selectedDomain === 'esg' }"
               @click="selectedDomain = 'esg'"
             >
@@ -799,7 +756,6 @@ export default defineComponent({
     const domainLabels: Record<string, string> = {
       'cybersecurity':       'Cybersecurity selected',
       'data-privacy':        'Data Privacy selected',
-      'business-continuity': 'Business Continuity selected',
       'esg':                 'ESG selected',
       'crisis-comms':        'Crisis Comms selected',
     }

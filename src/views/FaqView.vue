@@ -102,7 +102,7 @@ export default defineComponent({
                     number: "01",
                     question: "What is TestMyPlan (TMP)?",
                     answer:
-                        "TMP is an automated incident preparedness platform that converts your Cybersecurity, Business Continuity, Data Privacy, and ESG plans into executable workflows, real-world scenarios, and measurable readiness insights.",
+                        "TMP is an automated incident preparedness platform that converts your Cybersecurity, Data Privacy, and ESG plans into executable workflows, real-world scenarios, and measurable readiness insights.",
                 },
                 {
                     number: "02",

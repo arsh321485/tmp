@@ -102,7 +102,7 @@ import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
 import logo from "@/assets/images/tmp-app-icon.png";
 
 type Platform = "slack" | "teams";
-type ModuleId = "bc" | "cyber" | "privacy";
+type ModuleId = "cyber" | "privacy";
 
 interface Card {
   kicker: string;
@@ -142,38 +142,11 @@ const steps = [
 
 const modules: DrillModule[] = [
   {
-    id: "bc",
-    name: "Business Continuity",
-    scenario: "Primary data centre outage",
-    channel: "bcm-drill",
-    channels: ["general", "ir-war-room", "bcm-drill", "privacy-response", "testmyplan-comman…"],
-    members: "9",
-    beats: [
-      { at: 0, kind: "user", who: "Maya Chen", initials: "MC", time: "10:00 AM", text: '/testmyplan run bc "Primary data centre outage"' },
-      {
-        at: 0, kind: "bot", who: "TestMyPlan", time: "10:01 AM",
-        card: {
-          kicker: "Drill launched · Business continuity",
-          title: "Primary data centre outage — DC-1 unavailable",
-          rows: [
-            ["Critical processes", "Payments · Customer service · Payroll"],
-            ["People notified", "9 across 3 teams"],
-            ["Targets", "RTO 4h · RPO 1h · MTPOD 24h"],
-          ],
-        },
-      },
-      { at: 1, kind: "bot", who: "TestMyPlan", time: "10:01 AM", action: "Confirm DC-1 failover and notify the process owners" },
-      { at: 2, kind: "user", who: "Maya Chen", initials: "MC", time: "10:03 AM", text: "Done · failover confirmed", pills: ["Done · 2m 14s", "Need help", "Hand to backup"] },
-      { at: 3, kind: "bot", who: "TestMyPlan", time: "10:04 AM", text: "Inject · Payments platform cannot fail over. RTO is now at risk." },
-      { at: 4, kind: "bot", who: "TestMyPlan", time: "10:06 AM", text: "Evidence report ready. 9 responses logged, recovery times recorded against plan." },
-    ],
-  },
-  {
     id: "cyber",
     name: "Cybersecurity",
     scenario: "Ransomware on file servers",
     channel: "ir-war-room",
-    channels: ["general", "ir-war-room", "bcm-drill", "privacy-response", "testmyplan-comman…"],
+    channels: ["general", "ir-war-room",  "privacy-response", "testmyplan-comman…"],
     members: "11",
     beats: [
       { at: 0, kind: "user", who: "Priya Shah", initials: "PS", time: "10:40 AM", text: '/testmyplan run cyber "Ransomware on file servers"' },
@@ -200,7 +173,7 @@ const modules: DrillModule[] = [
     name: "Privacy",
     scenario: "Customer database exfiltrated",
     channel: "privacy-response",
-    channels: ["general", "ir-war-room", "bcm-drill", "privacy-response", "testmyplan-comman…"],
+    channels: ["general", "ir-war-room",  "privacy-response", "testmyplan-comman…"],
     members: "7",
     beats: [
       { at: 0, kind: "user", who: "Jordan Lee", initials: "JL", time: "11:12 AM", text: '/testmyplan run privacy "Customer database exfiltrated"' },
@@ -225,7 +198,7 @@ const modules: DrillModule[] = [
 ];
 
 const platform = ref<Platform>("slack");
-const moduleId = ref<ModuleId>("bc");
+const moduleId = ref<ModuleId>("cyber");
 const step = ref(0);
 const bodyEl = ref<HTMLElement | null>(null);
 let timer = 0;
@@ -247,8 +220,8 @@ function advance() {
     step.value += 1;
     return;
   }
-  const order: ModuleId[] = ["bc", "cyber", "privacy"];
-  const next = order[(order.indexOf(moduleId.value) + 1) % order.length] ?? "bc";
+  const order: ModuleId[] = ["cyber", "privacy"];
+  const next = order[(order.indexOf(moduleId.value) + 1) % order.length] ?? "cyber";
   moduleId.value = next;
   step.value = 0;
 }

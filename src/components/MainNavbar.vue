@@ -45,12 +45,6 @@
                 </li>
 
                 <li>
-                  <RouterLink to="/business-continuity" class="submenu-link" @click="closeMobileMenu">
-                    Business Continuity
-                  </RouterLink>
-                </li>
-
-                <li>
                   <RouterLink to="/data-privacy" class="submenu-link" @click="closeMobileMenu">
                     Data Privacy
                   </RouterLink>
@@ -172,7 +166,6 @@ export default defineComponent({
     isModuleRouteActive(): boolean {
       return [
         "/cyber-security",
-        "/business-continuity",
         "/data-privacy",
         "/esg",
       ].includes(this.$route.path);

@@ -38,7 +38,7 @@
 .lane li{counter-increment:l;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line);font-size:15.5px;color:var(--text)}
 .lane li::before{content:counter(l);width:26px;height:26px;border-radius:50%;background:var(--red-tint);color:var(--red-deep);font-weight:800;font-size:13px;display:grid;place-items:center}
 .lane li b{color:var(--ink)}
-.mods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:48px}
+.mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:48px}
 .mod{border-radius:var(--rm);padding:24px;color:#fff;background:var(--ink)}
 .mod small{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--hi)}
 .mod h3{color:#fff;font-size:20px;margin-top:8px}
@@ -82,7 +82,7 @@
 <div class="wrap">
 <div class="eyebrow">How TestMyPlan works</div>
 <h1>Set up once. Drill in chat. <em>Prove it.</em></h1>
-<p>Admins turn your incident response, OT and business continuity plans into timed, role-based drills. Participants act in Slack, Teams or Google Chat. Every response becomes evidence.</p>
+<p>Admins turn your incident response and OT plans into timed, role-based drills. Participants act in Slack, Teams or Google Chat. Every response becomes evidence.</p>
 <div class="stages">
 <a class="stg" href="#setup"><b>01</b><div><span>Set up</span><small>Threats, admins, teams, scenarios</small></div></a>
 <a class="stg" href="#run"><b>02</b><div><span>Run</span><small>Live drills, timed actions, injects</small></div></a>
@@ -95,17 +95,17 @@
 <div class="stage-h"><div class="n">01</div><div><div class="eyebrow">Set up</div><h2>Your plan, turned into a test.</h2><p>Six steps, in order. Each one feeds the next, so every action in a drill traces back to a threat your organisation actually faces.</p></div></div>
 <div class="setup">
 <div class="su"><small>Step 1</small><h3>Organisational threats</h3><p>Start from your sign-up profile. Set criticality and drop threats that don’t apply.</p><div class="ex"><span>Ransomware</span><span>Data breach</span><span>Process outage</span><span>ICS attack</span></div></div>
-<div class="su"><small>Step 2</small><h3>Module admins</h3><p>Assign an admin for each module. Hold the role yourself or delegate it.</p><div class="ex"><span>Cybersecurity</span><span>OT and ICS</span><span>Privacy</span><span>Business Continuity</span></div></div>
+<div class="su"><small>Step 2</small><h3>Module admins</h3><p>Assign an admin for each module. Hold the role yourself or delegate it.</p><div class="ex"><span>Cybersecurity</span><span>OT and ICS</span><span>Privacy</span></div></div>
 <div class="su"><small>Step 3</small><h3>Response teams</h3><p>Add members to each role, assign a mandatory backup, and map responsibilities to exact actions.</p><div class="ex"><span>Incident Commander</span><span>Safety officer</span><span>DPO</span><span>Process owner</span></div></div>
 <div class="su"><small>Step 4</small><h3>Threat map</h3><p>Confirmed threats expand into incidents, causes and scenarios, so coverage gaps are visible.</p><div class="ex"><span>Threats</span><span>Incidents</span><span>Causes</span><span>Scenarios</span></div></div>
 <div class="su"><small>Step 5</small><h3>Scenario builder</h3><p>Choose scenarios and sequence their phases, with the action each role takes in each phase.</p><div class="ex"><span>Detect</span><span>Contain</span><span>Recover</span></div></div>
-<div class="su"><small>Step 6</small><h3>Test plan</h3><p>Schedule drills, pick channels, set response targets, RTO, RPO and MTPOD for critical processes, and safe-state criteria for OT.</p><div class="ex"><span>Schedule</span><span>Channels</span><span>Targets</span></div></div>
+<div class="su"><small>Step 6</small><h3>Test plan</h3><p>Schedule drills, pick channels, set response targets, and safe-state criteria for OT.</p><div class="ex"><span>Schedule</span><span>Channels</span><span>Targets</span></div></div>
 </div>
 <div class="mods">
 <div class="mod"><small>Module</small><h3>Cybersecurity</h3><p>Five-phase response, run in #ir-war-room.</p><div class="ph"><span>Detect</span><span>Contain</span><span>Eradicate</span><span>Recover</span><span>Review</span></div></div>
 <div class="mod"><small>Module</small><h3>OT and ICS</h3><p>Safety-first plant response, run in #ot-control-room.</p><div class="ph"><span>Detect</span><span>Safe state</span><span>Isolate IT/OT</span><span>Recover</span><span>Review</span></div></div>
 <div class="mod"><small>Module</small><h3>Privacy</h3><p>Clock-driven breach sequence, run in #privacy-bridge.</p><div class="ph"><span>Assess</span><span>Notify regulator</span><span>Notify individuals</span></div></div>
-<div class="mod"><small>Module</small><h3>Business Continuity</h3><p>Critical processes tested against their recovery targets.</p><div class="ph"><span>RTO</span><span>RPO</span><span>MTPOD</span></div></div>
+
 </div>
 </div>
 </section>
@@ -114,7 +114,7 @@
 <div class="stage-h"><div class="n">02</div><div><div class="eyebrow">Run</div><h2>The drill happens where your team works.</h2><p>No new tool, no meeting room. Each person gets one clear action and a clock, while admins steer the scenario in real time.</p></div></div>
 <div class="split">
 <div class="lane"><h3><i>Participant</i>What they see</h3><ol><li><div><b>A drill card arrives</b> in the channel or as a direct message, showing role, team, backup and phase.</div></li><li><div><b>One exact action</b>, such as “Authorise network isolation of the finance VLAN,” with a countdown.</div></li><li><div><b>One tap to respond</b>: Done, Need help or Hand to backup.</div></li><li><div><b>The next phase</b> unlocks as the team responds.</div></li><li><div><b>Ask the TMP Agent</b> anything about the test, such as what to do next, who your backup is or what an inject means.</div></li></ol></div>
-<div class="lane"><h3><i>Admin</i>What they control</h3><ol><li><div><b>Launch</b> a scheduled or on-demand drill and watch responses arrive live.</div></li><li><div><b>Inject new developments</b>: a failed restore, a regulator’s call, a process down past RTO, a PLC running unexpected logic.</div></li><li><div><b>Take a role offline</b> to test whether the backup steps in.</div></li><li><div><b>Close the drill</b> and move straight to the evidence report.</div></li></ol></div>
+<div class="lane"><h3><i>Admin</i>What they control</h3><ol><li><div><b>Launch</b> a scheduled or on-demand drill and watch responses arrive live.</div></li><li><div><b>Inject new developments</b>: a failed restore, a regulator’s call, a failed failover, a PLC running unexpected logic.</div></li><li><div><b>Take a role offline</b> to test whether the backup steps in.</div></li><li><div><b>Close the drill</b> and move straight to the evidence report.</div></li></ol></div>
 </div>
 </div>
 </section>
@@ -124,10 +124,10 @@
 <div class="split">
 <div class="rep">
 <div class="rep-h">Drill report · Ransomware on FS‑02<small>Example</small></div>
-<div class="rep-k"><div><small>Actions in target</small><b>14 / 17</b></div><div><small>Median response</small><b>3m 40s</b></div><div><small>Recovery vs RTO</small><b>3h 10m / 4h</b></div></div>
+<div class="rep-k"><div><small>Actions in target</small><b>14 / 17</b></div><div><small>Median response</small><b>3m 40s</b></div><div><small>Restore check</small><b>Verified</b></div></div>
 <table><thead><tr><th>Phase</th><th>Role</th><th>Result</th></tr></thead><tbody><tr><td>Contain</td><td>Incident Commander</td><td class="ok2">3m 12s · in target</td></tr><tr><td>Contain</td><td>Network Lead</td><td class="bad">Handed to backup</td></tr><tr><td>Recover</td><td>DR Lead</td><td class="ok2">Restore verified</td></tr><tr><td>Notify</td><td>DPO</td><td class="bad">22m · over target</td></tr></tbody></table>
 </div>
-<ul class="ticks2"><li><div><b>Response times</b> by role, team and phase</div></li><li><div><b>Gaps</b> in plan coverage and hidden dependencies</div></li><li><div><b>Training needs</b>: who needs help, and in which areas</div></li><li><div><b>RTO, RPO and MTPOD results</b> for critical processes</div></li><li><div><b>Audit-ready records</b> that close the “plan not tested” finding</div></li><li><div><b>TMP Agent answers</b> questions about the results, such as why a target was missed</div></li></ul>
+<ul class="ticks2"><li><div><b>Response times</b> by role, team and phase</div></li><li><div><b>Gaps</b> in plan coverage and hidden dependencies</div></li><li><div><b>Training needs</b>: who needs help, and in which areas</div></li><li><div><b>Audit-ready records</b> that close the “plan not tested” finding</div></li><li><div><b>TMP Agent answers</b> questions about the results, such as why a target was missed</div></li></ul>
 </div>
 </div>
 </section>

@@ -18,7 +18,7 @@
             <p class="hero-description pt-4 heading-para text-white">
               TestMyPlan (TMP) is a modern Preparedness Automation Platform designed
               to ensure organizations are truly ready for Cybersecurity incidents,
-              Business Continuity disruptions, Data Privacy breaches, and ESG-related events.
+              Data Privacy breaches, and ESG-related events.
             </p>
           </div>
 

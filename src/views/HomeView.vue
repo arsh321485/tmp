@@ -42,7 +42,7 @@
             <div class="tag"><span>Prepared</span>Incident and continuity drills, run where your team works</div>
             <h1>Test your incident plan <em>before</em> an attacker does.</h1>
             <p class="lede">
-              TestMyPlan runs role-based incident response and business continuity drills inside Slack and Microsoft Teams — every person gets their exact action, the clock runs, and you get audit-ready evidence of who did what, and how fast.
+              TestMyPlan runs role-based incident response drills inside Slack and Microsoft Teams — every person gets their exact action, the clock runs, and you get audit-ready evidence of who did what, and how fast.
             </p>
             <div class="signup">
               <button type="button" class="btn btn-slack" @click="openSignupModal">
@@ -98,11 +98,6 @@
               <li v-for="item in domain.items" :key="item">{{ item }}</li>
             </ul>
           </div>
-          <div class="met">
-            <span><i>RTO</i><i>RPO</i><i>MTPOD</i></span>
-            <b>Measured, not assumed.</b>
-            <em>Every drill records the recovery times you actually achieve across continuity, cyber and privacy scenarios, alongside the targets in your plan.</em>
-          </div>
         </div>
       </section>
 
@@ -147,9 +142,9 @@
           <div class="sec-head">
             <div>
               <div class="eyebrow">The TestMyPlan approach</div>
-              <h2>One method across continuity, recovery and response.</h2>
+              <h2>One method across recovery and response.</h2>
             </div>
-            <p>Every plan is mapped to your own processes — with their RTO, RPO and MTPOD — and technology, covers every threat and incident, and is exercised end to end — from trigger to post-incident activity.</p>
+            <p>Every plan is mapped to your own processes and technology, covers every threat and incident, and is exercised end to end — from trigger to post-incident activity.</p>
           </div>
           <div class="matrix-wrap">
             <div class="matrix">
@@ -222,7 +217,6 @@
             <div class="sol-c"><div class="n">05</div><p>Meet internal audit and compliance requirements with evidence.</p></div>
             <div class="sol-c"><div class="n">06</div><p>Prepare users to act within stipulated time frames.</p></div>
             <div class="sol-c"><div class="n">07</div><p>Keep incident response plans clear, current and well-defined.</p></div>
-            <div class="sol-c full"><div class="n">08</div><p>Test business continuity end to end — <span>validate RTO, RPO and MTPOD</span> for critical processes and prove backups restore in time.</p></div>
           </div>
         </div>
       </section>
@@ -316,7 +310,7 @@
           <div class="sec-head">
             <div>
               <div class="eyebrow">Why test regularly</div>
-              <h2>Eight reasons to test your business continuity plan regularly.</h2>
+              <h2>Eight reasons to test your incident plan regularly.</h2>
             </div>
             <p>The threat landscape changes every week. Your incident response and continuity plans should be proven against it just as often.</p>
           </div>
@@ -427,17 +421,6 @@ import "@/assets/home-landing.css";
 
 const domains = [
   {
-    name: "Business Continuity",
-    line: "Critical processes, tested",
-    items: [
-      "Primary data centre outage",
-      "Key supplier fails to deliver",
-      "Head office inaccessible after fire or flood",
-      "Payments platform down at month-end close",
-      "Mass staff absence from illness or travel disruption",
-    ],
-  },
-  {
     name: "Cybersecurity",
     line: "Five-phase response plan",
     items: [
@@ -471,18 +454,9 @@ const problems = [
   { title: "Proof on demand", text: "Regulators and customers increasingly demand regular incident testing — and evidence of it." },
   { title: "“Plan not tested”", text: "One of the most common audit observations in organisations." },
   { title: "No method", text: "No methodical, process-based approach to testing that yields real data and assurance." },
-  { title: "Recovery unproven", text: "Most organisations cannot effectively validate RTO, RPO and MTPOD for critical processes." },
 ];
 
 const matrix = [
-  {
-    plan: "Business Continuity",
-    band: "b1",
-    bandText: "Mapping to organisational process RTO, RPO and MTPOD",
-    objective: "Ensure critical business functions continue during a disruption.",
-    approach: "Identify critical business processes and develop continuity strategies.",
-    maintain: "Regular review and testing, including updating as needed.",
-  },
   {
     plan: "Disaster Recovery",
     band: "b2",
@@ -505,7 +479,6 @@ const injects = reactive([
   { title: "Backup restore fails integrity check", note: "Injected 10:51 · DR team · 4 of 6 responded", sentNote: "Injected 10:51 · DR team · 4 of 6 responded", sent: true },
   { title: "Incident Commander unreachable", note: "Hand over to backup · Cyber Response Team", sentNote: "", sent: false },
   { title: "Regulator calls for a status update", note: "Privacy · Data Protection Officer", sentNote: "", sent: false },
-  { title: "Payroll process down past RTO", note: "Business Continuity · Process owner", sentNote: "", sent: false },
 ]);
 
 function sendInject(item: (typeof injects)[number]) {
@@ -517,10 +490,10 @@ function sendInject(item: (typeof injects)[number]) {
 }
 
 const steps = [
-  { title: "Confirm threats and processes", text: "Start from your organisation profile, set criticality, and map critical processes to their RTO, RPO and MTPOD." },
+  { title: "Confirm threats and processes", text: "Start from your organisation profile and set criticality." },
   { title: "Assign roles and backups", text: "Build response teams with a mandatory backup for every role and the exact action each one owns." },
   { title: "Run the drill and inject", text: "Scenarios unfold phase by phase in channel — each person gets one clear action and a clock, while admins inject new developments." },
-  { title: "Get the evidence", text: "Response times, gaps, training needs and RTO/RPO/MTPOD results — ready for audit and the board." },
+  { title: "Get the evidence", text: "Response times, gaps and training needs — ready for audit and the board." },
 ];
 
 const mssp = [

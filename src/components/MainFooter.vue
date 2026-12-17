@@ -40,7 +40,6 @@
               <h6>Modules</h6>
               <ul>
                 <li><a href="#faq">Cybersecurity</a></li>
-                <li><a href="#contact">Business Continuity</a></li>
                 <li><a href="#!">Data Privacy</a></li>
                 <li><a href="#!">ESG</a></li>
               </ul>

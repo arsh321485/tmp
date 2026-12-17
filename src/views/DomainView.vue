@@ -18,7 +18,6 @@
           <div class="domain-section">
             <div class="domain-row">
               <button class="domain-pill active">Cyber Security</button>
-              <button class="domain-pill">Business Continuity</button>
               <button class="domain-pill">Data Privacy</button>
             </div>
 

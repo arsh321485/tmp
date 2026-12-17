@@ -113,7 +113,7 @@ import transportImg from '@/assets/images/industries-img/road_transport.jpg'
 import ScrollToTop from "@/components/ScrollToTop.vue";
 
 
-type TabKey = "cybersecurity" | "businessContinuity" | "dataPrivacy" | "Esg";
+type TabKey = "cybersecurity" | "dataPrivacy" | "Esg";
 type IndustryId =
   | "airline"
   | "automotive"
@@ -219,41 +219,7 @@ export default defineComponent({
 
             ]
           },
-          businessContinuity: {
-            title: "Business Continuity",
-            subtitle: "Every minute of downtime costs millions — continuity failures cascade across routes, fleets, crews, and global travelers",
-            points: [
-              {
-                title: "Airport or Airline System Outage (Check-In, Boarding, Baggage)",
-                description: " Technology outages paralyze passenger movement, creating operational chaos and financial losses."
-              },
 
-              {
-                title: "Ground Operations Disruption",
-                description: "Failures in refueling, maintenance, pushback, or gate operations halt flights and disrupt schedules. "
-              },
-
-              {
-                title: "Crew Scheduling or Duty Time System Failure",
-                description: " If crew roster systems fail, flights cannot legally operate — grounding entire routes. "
-              },
-
-              {
-                title: "Vendor or Partner Failure (Catering, Security, Baggage Handling)",
-                description: "Third-party service interruptions instantly impact customer experience and safety obligations."
-              },
-
-              {
-                title: "Fuel Supply Unavailability or Contamination Incident",
-                description: " Lack of safe fuel supply impacts on-time performance and route viability."
-              },
-
-              {
-                title: "Extreme Weather or Geopolitical Disruptions",
-                description: " Volcanic ash, airport closures, conflict zones, and sudden regulatory changes disrupt entire networks."
-              },
-            ],
-          },
           dataPrivacy: {
             title: "Data Privacy",
             subtitle: "Airlines hold some of the world’s most sensitive travel and identity data — any breach directly impacts trust and safety.",
@@ -368,41 +334,7 @@ export default defineComponent({
               },
             ],
           },
-          businessContinuity: {
-            title: "Business Continuity",
-            subtitle: "Production stops mean millions lost — supply chain delays and factory outages instantly destabilize delivery commitments.",
-            points: [
-              {
-                title: "Manufacturing Line Shutdown",
-                description: "  A breakdown in robotics, ICS, or power systems halts high-volume production."
-              },
 
-              {
-                title: "Supplier Shortages or Delays",
-                description: "  A missing component — even a $5 chip — can stall vehicles worth $30,000+."
-              },
-
-              {
-                title: "Logistics Disruptions",
-                description: " Port closures, container shortages, or transport failures delay global deliveries."
-              },
-
-              {
-                title: "Quality Control System Failure",
-                description: "  If inspection systems go offline, production cannot proceed without risking defects or recalls."
-              },
-
-              {
-                title: "Labour Shortage or Workforce Strike",
-                description: " Sudden unavailability of specialized workers affects operations and output schedules."
-              },
-
-              {
-                title: "Recall Management Failure",
-                description: " A large-scale recall without continuity readiness causes brand damage and operational strain."
-              },
-            ],
-          },
           dataPrivacy: {
             title: "Data Privacy",
             subtitle: "Modern vehicles collect massive user telemetry — mishandling this data risks regulatory action and customer trust.",
@@ -524,41 +456,7 @@ export default defineComponent({
               },
             ],
           },
-          businessContinuity: {
-            title: "Business Continuity",
-            subtitle: "Banking downtime means lost confidence — continuity failures trigger regulatory action and customer distress.",
-            points: [
-              {
-                title: "Digital Banking Channel Outage",
-                description: " Mobile and online platforms go down, leaving customers locked out."
-              },
 
-              {
-                title: "Core Infrastructure Failure (Data Center, Network)",
-                description: " Interruptions halt payments, transfers, and ATM operations."
-              },
-
-              {
-                title: "Third-Party Fintech or Cloud Provider Failures",
-                description: "Dependency on APIs, cloud hosting, and fintech integrations increases systemic risk."
-              },
-
-              {
-                title: "Cash Logistics Disruptions",
-                description: " ATMs go empty during transport strikes or vendor outages."
-              },
-
-              {
-                title: "Branch Workforce Unavailability",
-                description: " Pandemic, emergencies, or regional disruption affects branch operations."
-              },
-
-              {
-                title: "Regulatory Enforcement Shutdown Risks",
-                description: " Non-compliance impacts continuity, licensing, and customer access."
-              },
-            ],
-          },
           dataPrivacy: {
             title: " Data Privacy",
             subtitle: "Banks hold some of the world’s most sensitive personal and financial data — privacy failures lead to massive penalties.",
@@ -674,41 +572,7 @@ export default defineComponent({
               },
             ],
           },
-          businessContinuity: {
-            title: "Business Continuity",
-            subtitle: "Every second of network downtime impacts millions — continuity failures escalate into national-level disruptions.",
-            points: [
-              {
-                title: "Nationwide Network Outages",
-                description: " Power failures, routing issues, or cyberattacks collapse mobile and broadband services."
-              },
 
-              {
-                title: "Fiber Cuts Affecting Regional Connectivity",
-                description: "  Construction work or sabotage disrupts internet backbone routes."
-              },
-
-              {
-                title: "Data Center or Switching Station Failures",
-                description: "  Core infrastructure issues cause long-duration outages."
-              },
-
-              {
-                title: "Vendor or Tower Operator Dependency Failures",
-                description: " Outages at tower or infrastructure partners instantly impact customer experience."
-              },
-
-              {
-                title: "Disasters Affecting Field Work Teams",
-                description: " Inability to deploy engineers quickly disrupts repair timelines."
-              },
-
-              {
-                title: "Regulatory Shutdowns or License Restrictions",
-                description: " Compliance lapses trigger service suspensions or fines impacting operations."
-              },
-            ],
-          },
           dataPrivacy: {
             title: "Data Privacy",
             subtitle: "Telecoms hold the most sensitive form of personal data — real-time location and communication history.",
@@ -816,48 +680,7 @@ export default defineComponent({
               },
             ],
           },
-          businessContinuity: {
-            title: "Business Continuity",
-            subtitle: "Construction delays are costly — continuity failures push timelines, inflate budgets, and strain client relationships.",
-            points: [
 
-              {
-                title: "Site Shutdown Due to Safety or Environmental Incidents",
-                description: "A single accident stops work for days while investigations take place."
-              },
-
-
-              {
-                title: "Material Supply Delays",
-                description: " Cement, steel, or critical equipment shortages stall progress."
-              },
-
-
-              {
-                title: "Heavy Equipment Failure",
-                description: " Cranes, excavators, and concrete pumps going offline directly halt work."
-              },
-
-
-              {
-                title: "Shortage of Skilled Labor or Workforce Unavailability",
-                description: " Workforce strikes or health crises impact progress."
-              },
-
-
-              {
-                title: "Extreme Weather Disruptions",
-                description: " Floods, storms, and heatwaves delay operations and damage material."
-              },
-
-
-              {
-                title: "Vendor or Contractor Insolvency",
-                description: " Financial collapse of subcontractors creates cascading delays."
-              },
-
-            ],
-          },
           dataPrivacy: {
             title: "Data Privacy",
             subtitle: "Construction involves large volumes of workforce, contractor, and client data — mishandling it leads to reputational loss.",
@@ -960,36 +783,7 @@ export default defineComponent({
               },
             ],
           },
-          businessContinuity: {
-            title: "Business Continuity",
-            subtitle: "Healthcare downtime is not an inconvenience — it’s a life-or-death risk.",
-            points: [
-              {
-                title: "Hospital Information System (HIS) Outage",
-                description: " Admissions, diagnostics, and operations freeze."
-              },
-              {
-                title: "Power Failures Affecting Critical Care Equipment",
-                description: " Ventilators, ICU monitors, and surgical tools cannot afford interruptions."
-              },
-              {
-                title: "Supply Chain Disruptions for Medicines & Blood Products",
-                description: "Shortages lead to cancellations of surgeries and treatments."
-              },
-              {
-                title: "Clinical Workforce Shortages",
-                description: " Emergencies or outbreaks reduce available staff."
-              },
-              {
-                title: "Emergency Room Overload Scenarios",
-                description: " Pandemics or disasters create overwhelming surges."
-              },
-              {
-                title: "Failure of Life-Supporting Systems",
-                description: " HVAC, oxygen supply, and sterilization systems cannot fail."
-              },
-            ],
-          },
+
           dataPrivacy: {
             title: "Data Privacy",
             subtitle: "Patient data is deeply personal — privacy breaches break trust and invite strict regulatory action.",
@@ -1090,36 +884,7 @@ export default defineComponent({
               },
             ],
           },
-          businessContinuity: {
-            title: "Business Continuity",
-            subtitle: "Service interruptions directly impact guest experience — continuity failures damage reputation instantly.",
-            points: [
-              {
-                title: "Property Management System (PMS) Outage",
-                description: " Check-ins, housekeeping, billing — all go offline."
-              },
-              {
-                title: "Food Supply Chain Disruptions",
-                description: "  Shortages prevent restaurants from serving guests properly."
-              },
-              {
-                title: "HVAC, Power, or Water System Failure",
-                description: " Guests face discomfort, forcing refunds or relocations."
-              },
-              {
-                title: "Unavailability of Essential Staff",
-                description: " Front desk, housekeeping, or chefs becoming unavailable impacts service delivery."
-              },
-              {
-                title: "Fire Safety or Security System Malfunctions",
-                description: " Alarm or surveillance failures create operational risk."
-              },
-              {
-                title: "Unexpected Local Events (Strikes, Weather, Protests)",
-                description: "These lead to cancellations and logistical challenges."
-              },
-            ],
-          },
+
           dataPrivacy: {
             title: "Data Privacy",
             subtitle: "Guest data is extremely sensitive — privacy breaches reveal personal preferences, movements, and financial details.",
@@ -1221,36 +986,7 @@ export default defineComponent({
               },
             ],
           },
-          businessContinuity: {
-            title: "Business Continuity",
-            subtitle: "IT outages disrupt entire ecosystems — your downtime becomes your clients’ downtime.",
-            points: [
-              {
-                title: "Cloud Service Outages (AWS/Azure/GCP)",
-                description: "Unplanned downtime stalls client applications, SLAs, and critical services."
-              },
-              {
-                title: "Data Center Disruptions",
-                description: " Cooling, power, or network failures impact hosting and managed services."
-              },
-              {
-                title: "Vendor Dependency Failures",
-                description: " API providers, security tools, or license servers go down, impacting your operations."
-              },
-              {
-                title: "Loss of Key Technical Staff or Engineering Knowledge",
-                description: " Sudden attrition stalls critical development or support operations."
-              },
-              {
-                title: "Software Deployment Failures",
-                description: "  A faulty release impacts thousands of customers simultaneously."
-              },
-              {
-                title: "Network Congestion or Routing Issues",
-                description: "  Poor connectivity disrupts support, delivery, and client experience."
-              },
-            ],
-          },
+
           dataPrivacy: {
             title: "Data Privacy",
             subtitle: "IT companies process massive volumes of client data — privacy failures damage long-term trust and partnerships.",
@@ -1350,36 +1086,7 @@ export default defineComponent({
               },
             ],
           },
-          businessContinuity: {
-            title: "Business Continuity",
-            subtitle: "Even one hour of production downtime means huge revenue losses and delivery delays.",
-            points: [
-              {
-                title: "Critical Machinery Failure",
-                description: " Breakdowns stall production and cause bottlenecks."
-              },
-              {
-                title: "Supply Shortages of Raw Materials",
-                description: "Steel, chips, chemicals, or components become unavailable."
-              },
-              {
-                title: "Logistics and Warehouse Disruptions",
-                description: " Shipping delays or inventory issues impact delivery timelines."
-              },
-              {
-                title: "Factory Utility Failures (Power, Water, Gas)",
-                description: " Interruptions halt continuous production processes."
-              },
-              {
-                title: "Labor Unavailability or Safety Shutdowns",
-                description: " Accidents or workforce strikes cause downtime."
-              },
-              {
-                title: "Natural Disasters Affecting Plants",
-                description: "Floods, storms, or earthquakes damage infrastructure."
-              },
-            ],
-          },
+
           dataPrivacy: {
             title: "Data Privacy",
             subtitle: "Manufacturers must protect employee data, supplier information, and proprietary product data from exposure.",
@@ -1481,36 +1188,7 @@ export default defineComponent({
               },
             ],
           },
-          businessContinuity: {
-            title: "Business Continuity",
-            subtitle: "Mining interruptions trigger massive downstream impacts — from extraction delays to global commodity shortages.",
-            points: [
-              {
-                title: "Equipment Breakdown in Critical Operations",
-                description: " Crushers, haul trucks, or mills failing brings extraction to a halt."
-              },
-              {
-                title: "Worker Unavailability in Remote Sites",
-                description: " Logistics issues prevent workforce deployment."
-              },
-              {
-                title: "Fuel Supply Shortages",
-                description: " Critical for operating machinery in remote locations."
-              },
-              {
-                title: "Extreme Weather Blocking Access Roads",
-                description: " Floods, storms, or landslides prevent transportation."
-              },
-              {
-                title: "Safety Shutdowns After Incidents",
-                description: "Any accident triggers extensive audits and downtime."
-              },
-              {
-                title: "Port or Rail Transport Disruptions",
-                description: " Mining relies heavily on logistics for export."
-              },
-            ],
-          },
+
           dataPrivacy: {
             title: "Data Privacy",
             subtitle: "Mining companies collect sensitive workforce, operational, and environmental data — a breach threatens licenses and compliance.",
@@ -1611,36 +1289,7 @@ export default defineComponent({
               },
             ],
           },
-          businessContinuity: {
-            title: "Business Continuity",
-            subtitle: "Operational disruptions can halt extraction, refining, transportation — and ripple through the global economy.",
-            points: [
-              {
-                title: "Pipeline Shutdown Due to Mechanical or SCADA Failure",
-                description: " Even small pressure issues cause full pipeline stoppage."
-              },
-              {
-                title: "Rig or Refinery Equipment Breakdown",
-                description: " Critical systems like compressors or pumps fail, halting operations."
-              },
-              {
-                title: "Port or Terminal Closure",
-                description: " Weather or regulatory intervention disrupts export of crude or LNG."
-              },
-              {
-                title: "Fuel Supply Shortages Affecting Operations",
-                description: " Drilling sites rely heavily on continuous supply."
-              },
-              {
-                title: "Workforce Unavailability in Remote Locations",
-                description: " Transportation disruptions affect rig crews or plant operators."
-              },
-              {
-                title: "Natural Disasters Impacting Offshore or Coastal Sites",
-                description: " Hurricanes, storms, and earthquakes cause high-risk shutdowns."
-              },
-            ],
-          },
+
           dataPrivacy: {
             title: "Data Privacy",
             subtitle: "Oil & Gas firms manage sensitive personnel, contractor, and environmental data — privacy mishaps cause regulatory escalation.",
@@ -1741,36 +1390,7 @@ export default defineComponent({
               },
             ],
           },
-          businessContinuity: {
-            title: "Business Continuity",
-            subtitle: "Even minor disruption to a petrochemical plant can halt entire supply chains and trigger environmental risks.",
-            points: [
-              {
-                title: "Plant Shutdown Due to Equipment Failure",
-                description: " Reactors, compressors, and heat exchangers are critical and costly to repair."
-              },
-              {
-                title: "Chemical Supply Shortages",
-                description: "  Lack of key feedstock halts production."
-              },
-              {
-                title: "Transport Disruptions for Hazardous Materials",
-                description: " Regulatory delays in shipping chemicals create bottlenecks."
-              },
-              {
-                title: "Utility Failures (Steam, Power, Water)",
-                description: "Essential for maintaining stable chemical processes."
-              },
-              {
-                title: "Unplanned Maintenance or Overhaul Delays",
-                description: "  Specialized parts or technicians unavailable."
-              },
-              {
-                title: "Fire or Explosion Incidents Leading to Lockdowns",
-                description: " Safety events cause long-term operational pauses."
-              },
-            ],
-          },
+
           dataPrivacy: {
             title: "Data Privacy",
             subtitle: "Petrochemical operations involve sensitive worker, supplier, and process data — privacy lapses risk legal and operational consequences.",
@@ -1872,36 +1492,7 @@ export default defineComponent({
               },
             ],
           },
-          businessContinuity: {
-            title: "Business Continuity",
-            subtitle: "Pharma supply chain disruptions affect patients globally — continuity is essential from research to distribution.",
-            points: [
-              {
-                title: "Manufacturing Plant Shutdown",
-                description: "  Shutdowns affect drug supply, leading to shortages."
-              },
-              {
-                title: "Cold Chain Failures",
-                description: " Temperature excursions ruin entire batches."
-              },
-              {
-                title: "Clinical Trial Delays or Interruptions",
-                description: "  Failures in site operations impact regulatory timelines."
-              },
-              {
-                title: "Regulatory Hold on Manufacturing Lines",
-                description: " Non-compliance halts production."
-              },
-              {
-                title: "Shortage of Raw Materials or APIs",
-                description: " Global dependency creates vulnerability."
-              },
-              {
-                title: "Logistics Disruptions During Transportation",
-                description: " Delays or mishandling impact time-critical medicines."
-              },
-            ],
-          },
+
           dataPrivacy: {
             title: "Data Privacy",
             subtitle: "Pharma firms handle some of the most sensitive patient and clinical data — privacy breaches cause massive legal fallout.",
@@ -2004,36 +1595,7 @@ export default defineComponent({
               },
             ],
           },
-          businessContinuity: {
-            title: "Business Continuity",
-            subtitle: "Retail downtime equals lost revenue — every hour of outage impacts sales and customer experience.",
-            points: [
-              {
-                title: "E-Commerce Downtime During Peak Hours",
-                description: " Black Friday, holiday sales, or seasonal peaks disrupted."
-              },
-              {
-                title: "Warehouse or Distribution Center Disruptions",
-                description: "  Inability to ship or restock stores impacts sales commitments."
-              },
-              {
-                title: "POS Outage Across Stores",
-                description: " Billing failures prevent transactions."
-              },
-              {
-                title: "Product Shortages Due to Supply Chain Breakdowns",
-                description: " Stockouts damage brand trust."
-              },
-              {
-                title: "Workforce Shortages in Key Seasons",
-                description: "  Festive or seasonal load without enough staff."
-              },
-              {
-                title: "Transport Disruptions Affecting Delivery Timelines",
-                description: " Delays negatively impact customer satisfaction."
-              },
-            ],
-          },
+
           dataPrivacy: {
             title: "Data Privacy",
             subtitle: "Retailers handle identity, payment, behavior, and preference data — privacy gaps directly impact brand loyalty.",
@@ -2136,36 +1698,7 @@ export default defineComponent({
               },
             ],
           },
-          businessContinuity: {
-            title: "Business Continuity",
-            subtitle: "Shipping disruptions ripple across global trade — continuity issues delay entire supply networks.",
-            points: [
-              {
-                title: "Port Closures Due to Weather or Security Events",
-                description: " Storms, strikes, or piracy disrupt logistics."
-              },
-              {
-                title: "Vessel Mechanical Failures",
-                description: " Engine or hull issues delaying voyages."
-              },
-              {
-                title: "Customs or Regulatory Delays",
-                description: " Documentation or compliance issues slow movement."
-              },
-              {
-                title: "Crew Shortages or Quarantine Scenarios",
-                description: " Inability to staff vessels impacts operations."
-              },
-              {
-                title: "Cargo Handling Equipment Failure",
-                description: " Cranes or container handlers breaking down."
-              },
-              {
-                title: "Supply and Fuel Shortages",
-                description: " Bunkering delays affect voyage schedules."
-              },
-            ],
-          },
+
           dataPrivacy: {
             title: "Data Privacy",
             subtitle: "Shipping companies handle sensitive cargo, crew, and client data — privacy failures threaten global supply chains.",
@@ -2268,37 +1801,7 @@ export default defineComponent({
               },
             ],
           },
-          businessContinuity: {
-            title: "Business Continuity",
-            subtitle: "Any delay in logistics has a domino effect — continuity failures disrupt entire supply chains.",
-            points: [
-              {
-                title: "Vehicle Breakdown or Fleet Unavailability",
-                description: " Impacts last-mile and long-distance delivery."
-              },
-              {
-                title: "Warehouse Outage or Fire",
-                description: " Storage and distribution halt instantly."
-              },
-              {
-                title: "Route Blockages Due to Weather or Accidents",
-                description: " Delays ripple through delivery schedules."
-              },
-              {
-                title: "Labor Shortages in Warehousing or Transport",
-                description: " Drivers, loaders, or warehouse staff unavailable."
-              },
-              {
-                title: "Fuel Supply Fluctuations",
-                description: "  Fuel shortages or price spikes affect operations."
-              },
-              {
-                title: "Failure at Logistic Hubs or Customs Points",
-                description: " Congestion or system downtime slows shipping."
-              },
 
-            ],
-          },
           dataPrivacy: {
             title: "Data Privacy",
             subtitle: "Transport companies handle real-time tracking and customer data — privacy failures expose entire supply chains.",
@@ -2370,7 +1873,6 @@ export default defineComponent({
 
     const tabs: Tab[] = [
       { key: "cybersecurity", label: "Cybersecurity" },
-      { key: "businessContinuity", label: "Business Continuity" },
       { key: "dataPrivacy", label: "Data Privacy" },
       { key: "Esg", label: "ESG" }
     ];

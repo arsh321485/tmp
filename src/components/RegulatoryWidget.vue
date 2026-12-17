@@ -129,14 +129,14 @@ export default defineComponent({
           regulator: "BSP",
           control: "Cybersecurity Framework",
           requirement:
-            "Maintain and regularly test cyber incident & BCP response plans.",
-          module: "Cybersecurity / Business Continuity",
+            "Maintain and regularly test cyber incident response plans.",
+          module: "Cybersecurity",
         },
         {
           regulator: "ISO / Internal",
-          control: "ISO 27001 / 22301",
+          control: "ISO 27001",
           requirement:
-            "Provide evidence of regular preparedness and continuity testing.",
+            "Provide evidence of regular preparedness testing.",
           module: "Preparedness Testing",
         },
       ] as {

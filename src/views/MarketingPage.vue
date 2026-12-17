@@ -15,7 +15,6 @@ const PAGES: Record<string, string> = {
   "Terms.html": "/home/terms",
   "DPA.html": "/home/dpa",
   "Sub-processors.html": "/home/sub-processors",
-  "Business Continuity.html": "/home/business-continuity",
   "Cybersecurity.html": "/home/cybersecurity",
   "OT and ICS.html": "/home/ot-and-ics",
   "Data Protection.html": "/home/data-protection",

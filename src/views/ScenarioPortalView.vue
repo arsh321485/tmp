@@ -61,7 +61,7 @@
           <!-- STEP: real scenario data, loaded fresh after a verified OTP -->
           <template v-else-if="stage === 'review'">
             <div class="review-header">
-              <h1 class="title"><span class="title-plain">Phases, injects &amp;</span> <span class="title-accent">decisions</span></h1>
+              <h1 class="title"><span class="title-plain">Decision</span> <span class="title-accent">cards</span></h1>
               <p class="step-para breadcrumb">
                 {{ [scenario?.threat_label, scenario?.incident_name, scenario?.cause_name].filter(Boolean).join("  ›  ") }}
               </p>
@@ -69,6 +69,7 @@
 
             <div v-if="approved" class="approved-banner">✅ Approved</div>
 
+            <h2 class="phases-heading">PHASES</h2>
             <div class="phase-tabs">
               <button
                 v-for="phase in phasesWithInjects"
@@ -79,24 +80,18 @@
               >
                 {{ phase.name }}
               </button>
-              <button
-                v-if="scenario?.consequence_injects?.length"
-                class="phase-tab"
-                :class="{ 'phase-tab-active': activePhaseTab === 'Consequences' }"
-                @click="activePhaseTab = 'Consequences'"
-              >
-                Consequences
-              </button>
             </div>
 
-            <div v-if="activePhaseTab !== 'Consequences'" class="phase-block">
+            <div class="phase-block">
               <div v-for="inject in activePhaseInjects" :key="inject.inject_id" class="inject-card">
                 <div class="inject-meta">
                   <span class="inject-num">{{ inject.seq }}.</span>
                   <span class="inject-title">{{ inject.title }}</span>
                 </div>
                 <p class="inject-sub">To: {{ inject.target_role }}</p>
+                <p class="inject-label">INJECT</p>
                 <p class="inject-message">{{ inject.inject_message }}</p>
+                <p v-if="inject.decision_question" class="inject-label">DECISION</p>
                 <p v-if="inject.decision_question" class="inject-question">{{ inject.decision_question }}</p>
                 <div v-if="inject.options?.length" class="inject-options">
                   <div v-for="(opt, oi) in inject.options" :key="oi" class="inject-option">
@@ -106,17 +101,6 @@
                     <span class="option-text">{{ opt.option_text }}</span>
                   </div>
                 </div>
-              </div>
-            </div>
-
-            <div v-else class="phase-block">
-              <p class="step-para consequences-note">Triggered by a Poor choice during the drill.</p>
-              <div v-for="inject in scenario?.consequence_injects || []" :key="inject.inject_id" class="inject-card">
-                <div class="inject-meta">
-                  <span class="inject-title">{{ inject.title }}</span>
-                </div>
-                <p class="inject-sub">To: {{ inject.target_role }}</p>
-                <p class="inject-message">{{ inject.inject_message }}</p>
               </div>
             </div>
 
@@ -362,7 +346,7 @@ export default defineComponent({
       const data = await resp.json();
       this.scenario = data.scenario;
       this.stage = "review";
-      this.activePhaseTab = this.phasesWithInjects[0]?.name || (this.scenario?.consequence_injects.length ? "Consequences" : "");
+      this.activePhaseTab = this.phasesWithInjects[0]?.name || "";
     },
   },
 });
@@ -469,12 +453,16 @@ export default defineComponent({
 
 .breadcrumb {
   font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
   margin-bottom: 20px;
 }
 
-.consequences-note {
-  font-size: 14px;
-  margin-bottom: 12px;
+.phases-heading {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 10px;
 }
 
 .approve-note {
@@ -675,8 +663,16 @@ export default defineComponent({
 
 .inject-sub {
   font-size: 13px;
-  color: var(--muted);
+  font-weight: 700;
+  color: var(--ink);
   margin-bottom: 8px;
+}
+
+.inject-label {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 4px;
 }
 
 .inject-message {
@@ -687,6 +683,7 @@ export default defineComponent({
 }
 
 .inject-question {
+  font-size: 15px;
   font-weight: 700;
   color: var(--ink);
   margin-bottom: 10px;

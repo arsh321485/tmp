@@ -1044,7 +1044,7 @@ h1, h2, h3, h4, .title, .otp-title {
   margin: 40px auto 0;
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  border-radius: 16px;
+  border-radius: 20px;
   padding: 36px 32px;
   text-align: center;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
@@ -1163,12 +1163,18 @@ h1, h2, h3, h4, .title, .otp-title {
   color: #fff;
   border: none;
   padding: 14px 22px;
-  border-radius: 8px;
+  border-radius: 10px;
   font-size: 16px;
   font-weight: 700;
   cursor: pointer;
   width: 220px;
   height: 52px;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #b2111a;
+  transform: translateY(-1px);
 }
 
 .btn-primary:disabled {

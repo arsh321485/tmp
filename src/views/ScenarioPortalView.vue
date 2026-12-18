@@ -353,30 +353,39 @@ export default defineComponent({
 </script>
 
 <style scoped>
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap");
+
 .auth-page {
-  --bg-cream: #fdf2f3;
-  --ink: #11181c;
-  --muted: #6e767d;
+  --bg-cream: #fbf9f8;
+  --ink: #141516;
+  --muted: #625e5d;
   --teal: #0e6e69;
   --teal-bg: #dff1ee;
   --card-bg: #ffffff;
-  --card-border: #f1d9db;
-  --brand-red: #d31e28;
+  --card-border: #e5e2e1;
+  --brand-red: #e2141b;
+  --brand-yellow: #ffc21a;
   --pink-bg: #fdecee;
   --green: #16a34a;
   --green-bg: #dcfce7;
   --orange: #c2650a;
   --orange-bg: #fef0dc;
+  --font-disp: "Sora", system-ui, sans-serif;
+  --font-ui: "Manrope", system-ui, sans-serif;
 }
 
 * {
   box-sizing: border-box;
-  font-family: "Inter", system-ui, sans-serif;
+  font-family: var(--font-ui);
+}
+
+h1, h2, h3, .title, .otp-title, .phases-heading {
+  font-family: var(--font-disp);
 }
 
 .auth-page {
   min-height: 100vh;
-  background: linear-gradient(180deg, var(--bg-cream) 0%, #fdfaf9 60%);
+  background: var(--bg-cream);
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -385,7 +394,6 @@ export default defineComponent({
 .top-bar {
   background: var(--card-bg);
   border-bottom: 1px solid var(--card-border);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 }
 
 .top-bar-inner {
@@ -411,8 +419,10 @@ export default defineComponent({
 }
 
 .top-bar-logo-text {
-  font-weight: 700;
-  font-size: 17px;
+  font-family: var(--font-disp);
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: -0.02em;
   color: var(--ink);
 }
 
@@ -431,8 +441,9 @@ export default defineComponent({
 }
 
 .title {
-  font-size: 30px;
-  font-weight: 700;
+  font-size: clamp(26px, 3.6vw, 38px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
   margin-bottom: 6px;
   color: var(--ink);
 }

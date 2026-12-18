@@ -21,7 +21,12 @@
           <!-- STEP: enter the OTP that was just DMed to them in Slack -->
           <template v-else-if="stage === 'otp'">
             <div class="otp-card">
-              <span class="otp-icon">🛡️</span>
+              <span class="otp-icon">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 3.5l7 2.6v5.4c0 4.4-2.98 8.28-7 9.5-4.02-1.22-7-5.1-7-9.5V6.1l7-2.6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+                  <path d="M9 12.2l2.1 2.1L15.3 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
               <h1 class="otp-title">Verify your identity</h1>
               <p class="otp-subtitle">A one-time password (OTP) has been sent to your Slack Bot.</p>
 
@@ -91,7 +96,14 @@
                 ></div>
               </div>
               <div class="progress-people">
-                <span class="progress-people-icon">👥</span>
+                <span class="progress-people-icon">
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="9" cy="8" r="3.25" stroke="currentColor" stroke-width="1.6" />
+                    <path d="M3.5 19c0-3.038 2.462-5.5 5.5-5.5s5.5 2.462 5.5 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                    <circle cx="17" cy="9" r="2.5" stroke="currentColor" stroke-width="1.6" />
+                    <path d="M14.75 13.75c2.52.37 4.25 2.37 4.25 5.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                  </svg>
+                </span>
                 <span class="progress-people-count">{{ totalMembersAdded() }}</span>
                 <span class="progress-people-label">members added</span>
               </div>
@@ -124,14 +136,21 @@
                 :class="{ 'team-pill-active': activeTeamSlug === team.slug }"
                 @click="activeTeamSlug = team.slug"
               >
-                <span class="team-pill-icon">{{ activeTeamSlug === team.slug ? "✓" : teamIcon(team) }}</span>
+                <span v-if="activeTeamSlug === team.slug" class="team-pill-icon">✓</span>
                 {{ team.name }}
               </button>
             </div>
 
             <div v-if="activeTeam" class="team-card">
               <div class="team-card-head">
-                <span class="team-card-icon">👥</span>
+                <span class="team-card-icon">
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="9" cy="8" r="3.25" stroke="currentColor" stroke-width="1.6" />
+                    <path d="M3.5 19c0-3.038 2.462-5.5 5.5-5.5s5.5 2.462 5.5 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                    <circle cx="17" cy="9" r="2.5" stroke="currentColor" stroke-width="1.6" />
+                    <path d="M14.75 13.75c2.52.37 4.25 2.37 4.25 5.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                  </svg>
+                </span>
                 <h3>{{ activeTeam.name }}</h3>
                 <span class="team-count-pill">
                   {{ filledCount(activeTeam) }} / {{ activeTeam.members.length }} staffed
@@ -145,27 +164,53 @@
               </div>
 
               <div class="status-badge" :class="{ 'status-badge-done': isTeamStaffed(activeTeam) }">
-                <span class="status-badge-dot">{{ isTeamStaffed(activeTeam) ? "✓" : "⏳" }}</span>
+                <span class="status-badge-dot">
+                  <svg v-if="isTeamStaffed(activeTeam)" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5 12.5l4.5 4.5L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <svg v-else viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6" />
+                    <path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
                 {{ isTeamStaffed(activeTeam) ? "Complete" : "Pending" }}
               </div>
 
               <div class="info-fields">
                 <div class="info-field">
-                  <span class="info-icon">ⓘ</span>
+                  <span class="info-icon">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6" />
+                      <path d="M12 11v5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                      <circle cx="12" cy="8" r="0.9" fill="currentColor" />
+                    </svg>
+                  </span>
                   <div>
                     <div class="info-label">Purpose</div>
                     <div class="info-value">{{ activeTeam.purpose }}</div>
                   </div>
                 </div>
                 <div class="info-field">
-                  <span class="info-icon">🚩</span>
+                  <span class="info-icon">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M6 20.5V4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                      <path d="M6 5h11l-2.2 3.2L17 11.4H6" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+                    </svg>
+                  </span>
                   <div>
                     <div class="info-label">Primary IR phases</div>
                     <div class="info-value">{{ activeTeam.phases }}</div>
                   </div>
                 </div>
                 <div class="info-field">
-                  <span class="info-icon">👥</span>
+                  <span class="info-icon">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="9" cy="8" r="3.25" stroke="currentColor" stroke-width="1.6" />
+                      <path d="M3.5 19c0-3.038 2.462-5.5 5.5-5.5s5.5 2.462 5.5 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                      <circle cx="17" cy="9" r="2.5" stroke="currentColor" stroke-width="1.6" />
+                      <path d="M14.75 13.75c2.52.37 4.25 2.37 4.25 5.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                    </svg>
+                  </span>
                   <div>
                     <div class="info-label">Team type</div>
                     <div class="info-value">{{ activeTeam.type }}</div>
@@ -203,7 +248,14 @@
                 class="role-block"
               >
                 <div class="role-block-head" @click="toggleRole(member.role)">
-                  <span class="role-block-icon">👥</span>
+                  <span class="role-block-icon">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="9" cy="8" r="3.25" stroke="currentColor" stroke-width="1.6" />
+                      <path d="M3.5 19c0-3.038 2.462-5.5 5.5-5.5s5.5 2.462 5.5 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                      <circle cx="17" cy="9" r="2.5" stroke="currentColor" stroke-width="1.6" />
+                      <path d="M14.75 13.75c2.52.37 4.25 2.37 4.25 5.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                    </svg>
+                  </span>
                   <h4>{{ member.role }}</h4>
                   <span class="status-tags">
                     <span v-if="member.primary_status" class="status-tag" :class="statusTagClass(member.primary_status)">
@@ -244,13 +296,13 @@
                       </div>
                       <div class="role-buttons">
                         <span v-if="savingKey === activeTeam.slug + member.role" class="save-status">Saving…</span>
-                        <span v-else-if="savedKey === activeTeam.slug + member.role" class="save-status save-status-saved">✓ Saved & sent</span>
+                        <span v-else-if="savedKey === activeTeam.slug + member.role" class="save-status save-status-saved">✓ Saved &amp; sent</span>
                         <button
                           class="save-send-btn"
                           :disabled="savingKey === activeTeam.slug + member.role || !(member.primary_slack_user_ids[0] || member.backup_slack_user_ids[0])"
                           @click="saveAssignment(activeTeam, member)"
                         >
-                          💾 Save and send
+                          Save and send
                         </button>
                         <button
                           v-if="member.primary_slack_user_ids[0] || member.backup_slack_user_ids[0]"
@@ -258,21 +310,21 @@
                           :disabled="removingKey === activeTeam.slug + member.role"
                           @click="removeAssignment(activeTeam, member)"
                         >
-                          {{ removingKey === activeTeam.slug + member.role ? "Removing…" : "🗑 Remove" }}
+                          {{ removingKey === activeTeam.slug + member.role ? "Removing…" : "Remove" }}
                         </button>
                       </div>
                     </div>
                   </div>
 
                   <div v-if="member.responsibility" class="responsibility-block">
-                    <div class="info-label">📄 Responsibility</div>
+                    <div class="info-label">Responsibility</div>
                     <div class="info-value">{{ member.responsibility }}</div>
                   </div>
 
                   <div v-if="member.activities.length" class="activity-table">
                     <div class="activity-header">
-                      <div>☰ Activity</div>
-                      <div>▤ Phase</div>
+                      <div>Activity</div>
+                      <div>Phase</div>
                     </div>
                     <div v-for="(a, idx) in member.activities" :key="idx" class="activity-row">
                       <div><span class="activity-check">✓</span>{{ a.activity }}</div>
@@ -288,7 +340,7 @@
               website panel instead of a Slack modal. -->
               <div v-if="staffedRoles(activeTeam).length" class="apply-same-user">
                 <button class="apply-toggle" @click="applyOpen = !applyOpen">
-                  🔁 Apply same user to other teams
+                  Apply same user to other teams
                 </button>
 
                 <div v-if="applyOpen" class="apply-panel">
@@ -749,20 +801,6 @@ export default defineComponent({
     toggleRole(role: string) {
       this.expandedRole = this.expandedRole === role ? "" : role;
     },
-    teamIcon(team: TeamDoc): string {
-      // Purely decorative, picked from the team's real name/type -- no
-      // new data, just a nicer glance than a bare checkmark/hourglass.
-      const name = team.name.toLowerCase();
-      if (name.includes("legal") || name.includes("regulatory")) return "⚖️";
-      if (name.includes("communications") || name.includes("pr")) return "📣";
-      if (name.includes("executive") || name.includes("crisis")) return "👑";
-      if (name.includes("it ") || name.includes("infrastructure") || name.includes("technical")) return "💻";
-      if (name.includes("legal counsel") || name.includes("breach coach")) return "⚖️";
-      if (name.includes("insurance")) return "🛡️";
-      if (name.includes("law enforcement") || name.includes("cert")) return "🚓";
-      if (team.type === "External") return "🤝";
-      return "🛡️";
-    },
     outsourceIsYes(team: TeamDoc): boolean {
       const v = (team.outsource || "").toLowerCase();
       return v.startsWith("yes") || v.startsWith("partially");
@@ -1028,7 +1066,13 @@ h1, h2, h3, h4, .title, .otp-title {
 }
 
 .progress-people-icon {
-  font-size: 18px;
+  display: inline-flex;
+  color: var(--brand-red);
+}
+
+.progress-people-icon svg {
+  width: 20px;
+  height: 20px;
 }
 
 .progress-people-count {
@@ -1061,7 +1105,6 @@ h1, h2, h3, h4, .title, .otp-title {
   border-radius: 20px;
   padding: 36px 32px;
   text-align: center;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
 }
 
 .otp-icon {
@@ -1072,8 +1115,13 @@ h1, h2, h3, h4, .title, .otp-title {
   height: 72px;
   border-radius: 50%;
   background: var(--pink-bg);
-  font-size: 32px;
+  color: var(--brand-red);
   margin-bottom: 20px;
+}
+
+.otp-icon svg {
+  width: 32px;
+  height: 32px;
 }
 
 .otp-title {
@@ -1361,10 +1409,10 @@ h1, h2, h3, h4, .title, .otp-title {
 .team-card {
   background: var(--card-bg);
   border: 1px solid var(--card-border);
+  border-left: 4px solid var(--brand-red);
   border-radius: 14px;
   padding: 20px 24px;
   margin-bottom: 20px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
 .team-card-head {
@@ -1423,6 +1471,11 @@ h1, h2, h3, h4, .title, .otp-title {
   justify-content: center;
 }
 
+.status-badge-dot svg {
+  width: 14px;
+  height: 14px;
+}
+
 .status-badge-done {
   color: var(--green);
   background: var(--green-bg);
@@ -1437,11 +1490,16 @@ h1, h2, h3, h4, .title, .otp-title {
   height: 36px;
   border-radius: 50%;
   background: var(--pink-bg);
+  color: var(--brand-red);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 16px;
   flex-shrink: 0;
+}
+
+.team-card-icon svg {
+  width: 18px;
+  height: 18px;
 }
 
 .info-icon,
@@ -1459,7 +1517,11 @@ h1, h2, h3, h4, .title, .otp-title {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 14px;
+}
+
+.info-icon svg {
+  width: 15px;
+  height: 15px;
 }
 
 .info-toggle {
@@ -1501,11 +1563,16 @@ h1, h2, h3, h4, .title, .otp-title {
   height: 32px;
   border-radius: 50%;
   background: var(--pink-bg);
+  color: var(--brand-red);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 14px;
   flex-shrink: 0;
+}
+
+.role-block-icon svg {
+  width: 16px;
+  height: 16px;
 }
 
 .role-block-chevron {

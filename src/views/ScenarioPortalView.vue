@@ -21,7 +21,12 @@
           <!-- STEP: enter the OTP that was just DMed to them in Slack -->
           <template v-else-if="stage === 'otp'">
             <div class="otp-card">
-              <span class="otp-icon">🛡️</span>
+              <span class="otp-icon">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 3.5l7 2.6v5.4c0 4.4-2.98 8.28-7 9.5-4.02-1.22-7-5.1-7-9.5V6.1l7-2.6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+                  <path d="M9 12.2l2.1 2.1L15.3 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
               <h1 class="otp-title">Verify your identity</h1>
               <p class="otp-subtitle">A one-time password (OTP) has been sent to your Slack Bot.</p>
 
@@ -529,7 +534,6 @@ h1, h2, h3, .title, .otp-title, .phases-heading {
   border-radius: 20px;
   padding: 36px 32px;
   text-align: center;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
 }
 
 .otp-icon {
@@ -540,8 +544,13 @@ h1, h2, h3, .title, .otp-title, .phases-heading {
   height: 72px;
   border-radius: 50%;
   background: var(--pink-bg);
-  font-size: 32px;
+  color: var(--brand-red);
   margin-bottom: 20px;
+}
+
+.otp-icon svg {
+  width: 32px;
+  height: 32px;
 }
 
 .otp-title {
@@ -684,10 +693,10 @@ h1, h2, h3, .title, .otp-title, .phases-heading {
 .inject-card {
   background: var(--card-bg);
   border: 1px solid var(--card-border);
+  border-left: 4px solid var(--brand-red);
   border-radius: 14px;
   padding: 18px 20px;
   margin-bottom: 14px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
 }
 
 .inject-meta {

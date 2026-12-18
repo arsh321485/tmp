@@ -61,6 +61,7 @@
           <!-- STEP: real scenario data, loaded fresh after a verified OTP -->
           <template v-else-if="stage === 'review'">
             <div class="review-header">
+              <div class="site-tag"><span>Live drill</span>From your TestMyPlan Slack workspace</div>
               <h1 class="title"><span class="title-plain">Decision</span> <span class="title-accent">cards</span></h1>
               <p class="step-para breadcrumb">
                 {{ [scenario?.threat_label, scenario?.incident_name, scenario?.cause_name].filter(Boolean).join("  ›  ") }}
@@ -392,14 +393,19 @@ h1, h2, h3, .title, .otp-title, .phases-heading {
 }
 
 .top-bar {
-  background: var(--card-bg);
+  background: rgba(251, 249, 248, 0.9);
+  backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--card-border);
+  position: sticky;
+  top: 0;
+  z-index: 20;
 }
 
 .top-bar-inner {
   max-width: 1300px;
   margin: 0 auto;
-  padding: 14px 24px;
+  padding: 0 32px;
+  height: 72px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -408,21 +414,22 @@ h1, h2, h3, .title, .otp-title, .phases-heading {
 .top-bar-logo {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 
 .top-bar-logo-mark {
-  height: 34px;
-  width: auto;
-  border-radius: 8px;
+  height: 44px;
+  width: 44px;
+  border-radius: 10px;
+  object-fit: cover;
   display: block;
 }
 
 .top-bar-logo-text {
   font-family: var(--font-disp);
-  font-weight: 800;
-  font-size: 18px;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: -0.03em;
   color: var(--ink);
 }
 
@@ -602,6 +609,29 @@ h1, h2, h3, .title, .otp-title, .phases-heading {
 
 .review-header {
   margin-bottom: 8px;
+}
+
+.site-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 999px;
+  padding: 6px 14px 6px 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+
+.site-tag span {
+  background: var(--brand-yellow);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 12px;
+  border-radius: 999px;
+  padding: 3px 10px;
 }
 
 .approved-banner {

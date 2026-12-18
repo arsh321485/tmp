@@ -62,7 +62,14 @@
           <template v-else-if="stage === 'assign'">
             <div class="assign-header">
               <div class="assign-header-left">
-                <span class="assign-header-icon">👥</span>
+                <span class="assign-header-icon">
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="9" cy="8" r="3.25" stroke="currentColor" stroke-width="1.6" />
+                    <path d="M3.5 19c0-3.038 2.462-5.5 5.5-5.5s5.5 2.462 5.5 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                    <circle cx="17" cy="9" r="2.5" stroke="currentColor" stroke-width="1.6" />
+                    <path d="M14.75 13.75c2.52.37 4.25 2.37 4.25 5.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                  </svg>
+                </span>
                 <div>
                   <div class="site-tag"><span>Live setup</span>From your TestMyPlan Slack workspace</div>
                   <h1 class="title"><span class="title-plain">Manage</span> <span class="title-accent">Team Assignments</span></h1>
@@ -1254,10 +1261,15 @@ h1, h2, h3, h4, .title, .otp-title {
   height: 56px;
   border-radius: 16px;
   background: var(--pink-bg);
+  color: var(--brand-red);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 24px;
+}
+
+.assign-header-icon svg {
+  width: 28px;
+  height: 28px;
 }
 
 .tier-tabs {

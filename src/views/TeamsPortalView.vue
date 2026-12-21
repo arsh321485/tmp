@@ -1057,7 +1057,8 @@ h1, h2, h3, h4, .title, .otp-title {
   min-width: 140px;
   height: 14px;
   border-radius: 999px;
-  background: #e6e3dd;
+  background: var(--surface-2, #f4f1f0);
+  border: 1px solid var(--card-border);
   overflow: hidden;
 }
 
@@ -1397,12 +1398,14 @@ h1, h2, h3, h4, .title, .otp-title {
 
 .tier-tab:hover {
   border-color: var(--brand-red);
+  transform: translateY(-1px);
 }
 
 .tier-tab-active {
   background: var(--brand-red);
   border-color: var(--brand-red);
   color: #fff;
+  box-shadow: 0 2px 8px rgba(226, 20, 27, 0.25);
 }
 
 .tier-dot {
@@ -1701,14 +1704,14 @@ h1, h2, h3, h4, .title, .otp-title {
   font-size: 12px;
   font-weight: 600;
   font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
-  color: var(--text-muted, #6b7280);
-  background: var(--surface-muted, #f3f4f6);
+  color: var(--muted);
+  background: var(--surface-2, #f4f1f0);
   border-radius: 6px;
   padding: 2px 8px;
 }
 
 .meta-badge-sep {
-  color: var(--text-muted, #6b7280);
+  color: var(--muted);
   font-size: 12px;
 }
 

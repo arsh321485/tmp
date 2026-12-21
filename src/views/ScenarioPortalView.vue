@@ -538,7 +538,7 @@ h1, h2, h3, .title, .otp-title, .phases-heading {
   background: var(--card-bg);
   border: 1px solid var(--card-border);
   border-radius: 20px;
-  padding: 36px 32px;
+  padding: 24px 32px 36px;
   text-align: center;
 }
 

@@ -276,7 +276,11 @@
                       Backup {{ statusTagLabel(member.backup_status) }}
                     </span>
                   </span>
-                  <span class="role-block-chevron">{{ expandedRole === member.role ? "▲" : "▼" }}</span>
+                  <span class="role-block-chevron" :class="{ 'role-block-chevron-open': expandedRole === member.role }">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
                 </div>
 
                 <div v-show="expandedRole === member.role" class="role-block-body">
@@ -339,7 +343,7 @@
                     </div>
                     <div v-for="(a, idx) in member.activities" :key="idx" class="activity-row">
                       <div><span class="activity-check">✓</span>{{ a.activity }}</div>
-                      <div>{{ a.phase }}</div>
+                      <div><span class="phase-pill" :class="phaseTagClass(a.phase)">{{ a.phase }}</span></div>
                     </div>
                   </div>
                 </div>
@@ -833,6 +837,15 @@ export default defineComponent({
       if (status === "acknowledged") return "status-tag-ack";
       if (status === "failed") return "status-tag-failed";
       return "status-tag-sent";
+    },
+    phaseTagClass(phase: string): string {
+      const p = phase.toLowerCase();
+      if (p.includes("identif")) return "phase-pill-yellow";
+      if (p.includes("contain")) return "phase-pill-red";
+      if (p.includes("eradicat")) return "phase-pill-orange";
+      if (p.includes("recover")) return "phase-pill-green";
+      if (p.includes("post-incident") || p.includes("post incident")) return "phase-pill-teal";
+      return "phase-pill-muted";
     },
     nameFor(id: string | undefined): string {
       if (!id) return "?";
@@ -1507,12 +1520,14 @@ h1, h2, h3, h4, .title, .otp-title {
 
 .priority-tab:hover {
   border-color: var(--brand-red);
+  transform: translateY(-1px);
 }
 
 .priority-tab-active {
   background: var(--brand-red);
   border-color: var(--brand-red);
   color: #fff;
+  box-shadow: 0 2px 8px rgba(226, 20, 27, 0.25);
 }
 
 .status-badge {
@@ -1641,8 +1656,25 @@ h1, h2, h3, h4, .title, .otp-title {
 
 .role-block-chevron {
   margin-left: auto;
-  color: var(--muted);
-  font-size: 11px;
+  color: var(--brand-red);
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--card-bg);
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.role-block-chevron svg {
+  width: 14px;
+  height: 14px;
+}
+
+.role-block-chevron-open {
+  transform: rotate(180deg);
 }
 
 .role-block-body {
@@ -1756,12 +1788,20 @@ h1, h2, h3, h4, .title, .otp-title {
 }
 
 .role-block {
-  padding: 18px 0;
-  border-bottom: 1px solid var(--card-border);
+  padding: 18px 20px;
+  margin-bottom: 14px;
+  background: var(--surface-2, #f4f1f0);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.role-block:hover {
+  border-color: var(--line-strong, #d6d2d1);
 }
 
 .role-block:last-child {
-  border-bottom: none;
+  margin-bottom: 0;
 }
 
 .role-block-head {
@@ -1770,16 +1810,11 @@ h1, h2, h3, h4, .title, .otp-title {
   flex-wrap: wrap;
   gap: 10px;
   margin-bottom: 10px;
-  padding: 6px 8px;
-  margin-left: -8px;
-  margin-right: -8px;
-  border-radius: 10px;
   cursor: pointer;
-  transition: background 0.15s ease;
 }
 
-.role-block-head:hover {
-  background: var(--surface-2, #f4f1f0);
+.role-block-head:hover h4 {
+  color: var(--brand-red);
 }
 
 .role-block-head h4 {
@@ -1911,6 +1946,51 @@ h1, h2, h3, h4, .title, .otp-title {
 
 .activity-row {
   color: var(--ink);
+  border-radius: 8px;
+  transition: background 0.15s ease;
+}
+
+.activity-row:hover {
+  background: var(--card-bg);
+}
+
+.phase-pill {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.phase-pill-yellow {
+  background: rgba(255, 194, 26, 0.25);
+  color: #8a6400;
+}
+
+.phase-pill-red {
+  background: rgba(226, 20, 27, 0.14);
+  color: var(--brand-red);
+}
+
+.phase-pill-orange {
+  background: var(--orange-bg);
+  color: var(--orange);
+}
+
+.phase-pill-green {
+  background: var(--green-bg);
+  color: var(--green);
+}
+
+.phase-pill-teal {
+  background: rgba(0, 103, 103, 0.12);
+  color: var(--teal);
+}
+
+.phase-pill-muted {
+  background: var(--card-bg);
+  color: var(--muted);
+  border: 1px solid var(--card-border);
 }
 
 .role-cell {

@@ -94,62 +94,68 @@
               </div>
             </div>
 
-            <div class="progress-summary">
-              <div class="progress-fraction">
-                <span class="progress-num">{{ staffedCountInTier('Mandatory') }}</span>
-                <span class="progress-denom">/{{ teamsInTier('Mandatory').length }}</span>
-                <div class="progress-caption">Mandatory teams staffed</div>
+            <div class="summary-card">
+              <div class="progress-summary">
+                <div class="progress-fraction">
+                  <span class="progress-num">{{ staffedCountInTier('Mandatory') }}</span>
+                  <span class="progress-denom">/{{ teamsInTier('Mandatory').length }}</span>
+                  <div class="progress-caption">Mandatory teams staffed</div>
+                </div>
+                <div class="progress-bar-track">
+                  <div
+                    class="progress-bar-fill"
+                    :style="{ width: progressPercent() + '%' }"
+                  ></div>
+                </div>
+                <div class="progress-people">
+                  <span class="progress-people-icon">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="9" cy="8" r="3.25" stroke="currentColor" stroke-width="1.6" />
+                      <path d="M3.5 19c0-3.038 2.462-5.5 5.5-5.5s5.5 2.462 5.5 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                      <circle cx="17" cy="9" r="2.5" stroke="currentColor" stroke-width="1.6" />
+                      <path d="M14.75 13.75c2.52.37 4.25 2.37 4.25 5.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                  <span class="progress-people-count">{{ totalMembersAdded() }}</span>
+                  <span class="progress-people-label">members added</span>
+                </div>
               </div>
-              <div class="progress-bar-track">
-                <div
-                  class="progress-bar-fill"
-                  :style="{ width: progressPercent() + '%' }"
-                ></div>
+
+              <div class="tier-tabs">
+                <button
+                  v-for="tier in tierOrder"
+                  :key="tier"
+                  class="tier-tab"
+                  :class="{ 'tier-tab-active': activeTier === tier }"
+                  @click="selectTier(tier)"
+                >
+                  <span class="tier-dot" :style="{ background: tierColor(tier) }"></span>
+                  {{ tier }} ({{ teamsInTier(tier).length }})
+                </button>
               </div>
-              <div class="progress-people">
-                <span class="progress-people-icon">
-                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="9" cy="8" r="3.25" stroke="currentColor" stroke-width="1.6" />
-                    <path d="M3.5 19c0-3.038 2.462-5.5 5.5-5.5s5.5 2.462 5.5 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-                    <circle cx="17" cy="9" r="2.5" stroke="currentColor" stroke-width="1.6" />
-                    <path d="M14.75 13.75c2.52.37 4.25 2.37 4.25 5.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-                  </svg>
-                </span>
-                <span class="progress-people-count">{{ totalMembersAdded() }}</span>
-                <span class="progress-people-label">members added</span>
+
+              <div class="tier-divider"></div>
+
+              <p class="tier-summary">
+                {{ activeTier }} tier: {{ staffedCountInTier(activeTier) }} / {{ teamsInTier(activeTier).length }} staffed
+              </p>
+
+              <div class="team-pills">
+                <button
+                  v-for="team in teamsInTier(activeTier)"
+                  :key="team.slug"
+                  class="team-pill"
+                  :class="{ 'team-pill-active': activeTeamSlug === team.slug }"
+                  @click="activeTeamSlug = team.slug"
+                >
+                  <span
+                    class="team-pill-status"
+                    :class="isTeamStaffed(team) ? 'team-pill-status-done' : 'team-pill-status-pending'"
+                  ></span>
+                  <span v-if="activeTeamSlug === team.slug" class="team-pill-icon">✓</span>
+                  {{ team.name }}
+                </button>
               </div>
-            </div>
-
-            <div class="tier-tabs">
-              <button
-                v-for="tier in tierOrder"
-                :key="tier"
-                class="tier-tab"
-                :class="{ 'tier-tab-active': activeTier === tier }"
-                @click="selectTier(tier)"
-              >
-                <span class="tier-dot" :style="{ background: tierColor(tier) }"></span>
-                {{ tier }} ({{ teamsInTier(tier).length }})
-              </button>
-            </div>
-
-            <div class="tier-divider"></div>
-
-            <p class="tier-summary">
-              {{ activeTier }} tier: {{ staffedCountInTier(activeTier) }} / {{ teamsInTier(activeTier).length }} staffed
-            </p>
-
-            <div class="team-pills">
-              <button
-                v-for="team in teamsInTier(activeTier)"
-                :key="team.slug"
-                class="team-pill"
-                :class="{ 'team-pill-active': activeTeamSlug === team.slug }"
-                @click="activeTeamSlug = team.slug"
-              >
-                <span v-if="activeTeamSlug === team.slug" class="team-pill-icon">✓</span>
-                {{ team.name }}
-              </button>
             </div>
 
             <div v-if="activeTeam" class="team-card">
@@ -1036,6 +1042,18 @@ h1, h2, h3, h4, .title, .otp-title {
   color: var(--brand-red);
 }
 
+.summary-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.summary-card .team-pills {
+  margin-bottom: 0;
+}
+
 .progress-summary {
   display: flex;
   align-items: center;
@@ -1480,6 +1498,26 @@ h1, h2, h3, h4, .title, .otp-title {
 
 .team-pill-icon {
   font-size: 13px;
+}
+
+.team-pill-status {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.team-pill-status-done {
+  background: var(--green);
+}
+
+.team-pill-status-pending {
+  background: var(--orange);
+}
+
+.team-pill-active .team-pill-status-done,
+.team-pill-active .team-pill-status-pending {
+  background: #fff;
 }
 
 .team-card {

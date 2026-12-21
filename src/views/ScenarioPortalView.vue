@@ -86,17 +86,19 @@
 
             <div v-if="approved" class="approved-banner">✅ Approved</div>
 
-            <h2 class="phases-heading">PHASES</h2>
-            <div class="phase-tabs">
-              <button
-                v-for="phase in phasesWithInjects"
-                :key="phase.name"
-                class="phase-tab"
-                :class="{ 'phase-tab-active': activePhaseTab === phase.name }"
-                @click="activePhaseTab = phase.name"
-              >
-                {{ phase.name }}
-              </button>
+            <div class="summary-card">
+              <h2 class="phases-heading">PHASES</h2>
+              <div class="phase-tabs">
+                <button
+                  v-for="phase in phasesWithInjects"
+                  :key="phase.name"
+                  class="phase-tab"
+                  :class="{ 'phase-tab-active': activePhaseTab === phase.name }"
+                  @click="activePhaseTab = phase.name"
+                >
+                  {{ phase.name }}
+                </button>
+              </div>
             </div>
 
             <div class="phase-block">
@@ -492,6 +494,18 @@ h1, h2, h3, .title, .otp-title, .phases-heading {
   margin-bottom: 20px;
 }
 
+.summary-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.summary-card .phase-tabs {
+  margin-bottom: 0;
+}
+
 .phases-heading {
   font-size: 18px;
   font-weight: 800;
@@ -723,18 +737,25 @@ h1, h2, h3, .title, .otp-title, .phases-heading {
 .phase-tab {
   background: var(--card-bg);
   border: 1.5px solid var(--card-border);
-  border-radius: 8px;
+  border-radius: 10px;
   padding: 8px 16px;
   font-size: 14px;
   font-weight: 700;
   color: var(--ink);
   cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.phase-tab:hover {
+  border-color: var(--teal);
+  transform: translateY(-1px);
 }
 
 .phase-tab-active {
   background: var(--teal);
   border-color: var(--teal);
   color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 103, 103, 0.25);
 }
 
 .phase-block {
@@ -757,6 +778,11 @@ h1, h2, h3, .title, .otp-title, .phases-heading {
   border-radius: 14px;
   padding: 18px 20px;
   margin-bottom: 14px;
+  transition: border-color 0.15s ease;
+}
+
+.inject-card:hover {
+  border-color: var(--line-strong, #d6d2d1);
 }
 
 .inject-meta {
@@ -839,7 +865,7 @@ h1, h2, h3, .title, .otp-title, .phases-heading {
 }
 
 .option-tag-poor {
-  background: #f1f3f4;
+  background: var(--surface-2, #f4f1f0);
   color: var(--muted);
 }
 

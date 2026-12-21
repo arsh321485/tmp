@@ -102,15 +102,30 @@
             <div class="summary-card">
               <h2 class="phases-heading">PHASES</h2>
               <div class="phase-tabs">
-                <button
-                  v-for="phase in phasesWithInjects"
-                  :key="phase.name"
-                  class="phase-tab"
-                  :class="{ 'phase-tab-active': activePhaseTab === phase.name }"
-                  @click="activePhaseTab = phase.name"
-                >
-                  {{ phase.name }}
-                </button>
+                <template v-for="(phase, pi) in phasesWithInjects" :key="phase.name">
+                  <button
+                    class="phase-tab"
+                    :class="{
+                      'phase-tab-active': activePhaseTab === phase.name,
+                      'phase-tab-done': pi < phasesWithInjects.findIndex((p) => p.name === activePhaseTab),
+                    }"
+                    @click="activePhaseTab = phase.name"
+                  >
+                    <span class="phase-tab-num">
+                      <svg
+                        v-if="pi < phasesWithInjects.findIndex((p) => p.name === activePhaseTab)"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path d="M5 12.5l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                      <template v-else>{{ pi + 1 }}</template>
+                    </span>
+                    {{ phase.name }}
+                  </button>
+                  <span v-if="pi < phasesWithInjects.length - 1" class="phase-tab-connector"></span>
+                </template>
               </div>
             </div>
 
@@ -774,15 +789,19 @@ h1, h2, h3, .title, .otp-title, .phases-heading {
 .phase-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  align-items: center;
+  gap: 0;
   margin-bottom: 20px;
 }
 
 .phase-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   background: var(--card-bg);
   border: 1.5px solid var(--card-border);
   border-radius: 10px;
-  padding: 8px 16px;
+  padding: 7px 16px 7px 7px;
   font-size: 14px;
   font-weight: 700;
   color: var(--ink);
@@ -790,9 +809,40 @@ h1, h2, h3, .title, .otp-title, .phases-heading {
   transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
 }
 
+.phase-tab-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--surface-2, #f4f1f0);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.phase-tab-num svg {
+  width: 13px;
+  height: 13px;
+}
+
+.phase-tab-connector {
+  width: 20px;
+  height: 2px;
+  background: var(--card-border);
+  flex-shrink: 0;
+}
+
 .phase-tab:hover {
   border-color: var(--teal);
   transform: translateY(-1px);
+}
+
+.phase-tab-done .phase-tab-num {
+  background: var(--green-bg);
+  color: var(--green);
 }
 
 .phase-tab-active {
@@ -800,6 +850,11 @@ h1, h2, h3, .title, .otp-title, .phases-heading {
   border-color: var(--teal);
   color: #fff;
   box-shadow: 0 2px 8px rgba(0, 103, 103, 0.25);
+}
+
+.phase-tab-active .phase-tab-num {
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
 }
 
 .phase-block {

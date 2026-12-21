@@ -77,27 +77,27 @@
           <!-- STEP: real scenario data, loaded fresh after a verified OTP -->
           <template v-else-if="stage === 'review'">
             <div class="review-header">
-              <div class="site-tag"><span>Live drill</span>From your TestMyPlan Slack workspace</div>
-              <h1 class="title"><span class="title-plain">Decision</span> <span class="title-accent">cards</span></h1>
-              <div class="breadcrumb-row">
-                <span v-if="scenario?.threat_label" class="breadcrumb-item">
-                  <span class="breadcrumb-label">Threat</span>
-                  <span class="breadcrumb-value">{{ scenario.threat_label }}</span>
-                </span>
-                <span v-if="scenario?.threat_label && scenario?.incident_name" class="breadcrumb-sep">›</span>
-                <span v-if="scenario?.incident_name" class="breadcrumb-item">
-                  <span class="breadcrumb-label">Scenario</span>
-                  <span class="breadcrumb-value">{{ scenario.incident_name }}</span>
-                </span>
-                <span v-if="scenario?.incident_name && scenario?.cause_name" class="breadcrumb-sep">›</span>
-                <span v-if="scenario?.cause_name" class="breadcrumb-item">
-                  <span class="breadcrumb-label">Cause</span>
-                  <span class="breadcrumb-value">{{ scenario.cause_name }}</span>
-                </span>
+              <div class="review-header-top">
+                <div class="site-tag"><span>Live drill</span>From your TestMyPlan Slack workspace</div>
+                <div v-if="approved" class="approved-banner">✅ Approved</div>
               </div>
+              <h1 class="title"><span class="title-plain">Decision</span> <span class="title-accent">cards</span></h1>
             </div>
 
-            <div v-if="approved" class="approved-banner">✅ Approved</div>
+            <div class="context-card">
+              <div v-if="scenario?.threat_label" class="context-col">
+                <span class="context-label">Threat</span>
+                <span class="context-value">{{ scenario.threat_label }}</span>
+              </div>
+              <div v-if="scenario?.incident_name" class="context-col">
+                <span class="context-label">Scenario</span>
+                <span class="context-value">{{ scenario.incident_name }}</span>
+              </div>
+              <div v-if="scenario?.cause_name" class="context-col">
+                <span class="context-label">Cause</span>
+                <span class="context-value">{{ scenario.cause_name }}</span>
+              </div>
+            </div>
 
             <div class="summary-card">
               <h2 class="phases-heading">PHASES</h2>
@@ -136,25 +136,35 @@
             <div class="phase-block">
               <div v-for="inject in activePhaseInjects" :key="inject.inject_id" class="inject-card">
                 <div class="inject-meta">
-                  <span class="inject-num">{{ inject.seq }}</span>
+                  <span class="inject-num">{{ String(inject.seq).padStart(2, "0") }}</span>
                   <div class="inject-meta-text">
+                    <span class="inject-eyebrow">Decision {{ inject.seq }} of {{ scenario?.injects.length || 0 }}</span>
                     <span class="inject-title">{{ inject.title }}</span>
+                  </div>
+                  <div class="inject-owner">
+                    <span class="inject-eyebrow">Owner</span>
                     <span class="inject-sub">To: {{ inject.target_role }}</span>
                   </div>
                 </div>
                 <div class="inject-divider"></div>
-                <span class="inject-eyebrow">Inject</span>
-                <p class="inject-message">{{ inject.inject_message }}</p>
-                <template v-if="inject.decision_question">
-                  <span class="inject-eyebrow inject-eyebrow-decision">Decision</span>
-                  <p class="inject-question">{{ inject.decision_question }}</p>
-                </template>
-                <div v-if="inject.options?.length" class="inject-options">
-                  <div v-for="(opt, oi) in inject.options" :key="oi" class="inject-option">
-                    <span class="option-tag" :class="`option-tag-${(opt.rating || '').toLowerCase()}`">
-                      {{ opt.rating }} · {{ opt.score }}
-                    </span>
-                    <span class="option-text">{{ opt.option_text }}</span>
+                <div class="inject-grid">
+                  <div class="inject-col">
+                    <span class="inject-eyebrow">Inject</span>
+                    <p class="inject-message">{{ inject.inject_message }}</p>
+                  </div>
+                  <div class="inject-col">
+                    <template v-if="inject.decision_question">
+                      <span class="inject-eyebrow inject-eyebrow-decision">Decision</span>
+                      <p class="inject-question">{{ inject.decision_question }}</p>
+                    </template>
+                    <div v-if="inject.options?.length" class="inject-options">
+                      <div v-for="(opt, oi) in inject.options" :key="oi" class="inject-option">
+                        <span class="option-tag" :class="`option-tag-${(opt.rating || '').toLowerCase()}`">
+                          {{ opt.rating }} · {{ opt.score }}
+                        </span>
+                        <span class="option-text">{{ opt.option_text }}</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -524,21 +534,37 @@ h1, h2, h3, .title, .otp-title, .phases-heading {
   margin-bottom: 24px;
 }
 
-.breadcrumb-row {
+.review-header-top {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.context-card {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
   margin-bottom: 20px;
+  overflow: hidden;
 }
 
-.breadcrumb-item {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 6px;
+.context-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 20px;
+  border-left: 1px solid var(--card-border);
 }
 
-.breadcrumb-label {
+.context-col:first-child {
+  border-left: none;
+}
+
+.context-label {
   font-size: 11px;
   font-weight: 800;
   text-transform: uppercase;
@@ -546,15 +572,21 @@ h1, h2, h3, .title, .otp-title, .phases-heading {
   color: var(--brand-red);
 }
 
-.breadcrumb-value {
+.context-value {
   font-size: 14px;
   font-weight: 700;
   color: var(--ink);
 }
 
-.breadcrumb-sep {
-  color: var(--muted);
-  font-size: 14px;
+@media (max-width: 700px) {
+  .context-col {
+    border-left: none;
+    border-top: 1px solid var(--card-border);
+  }
+
+  .context-col:first-child {
+    border-top: none;
+  }
 }
 
 .summary-card {
@@ -898,46 +930,72 @@ h1, h2, h3, .title, .otp-title, .phases-heading {
 
 .inject-meta {
   display: flex;
-  align-items: center;
-  gap: 12px;
+  align-items: flex-start;
+  gap: 16px;
   margin-bottom: 16px;
 }
 
 .inject-num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
   flex-shrink: 0;
-  border-radius: 50%;
-  background: var(--pink-bg);
   color: var(--brand-red);
   font-weight: 800;
-  font-size: 14px;
+  font-size: 32px;
+  font-family: var(--font-disp);
+  line-height: 1;
 }
 
 .inject-meta-text {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
+  flex: 1;
+}
+
+.inject-owner {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-end;
+  text-align: right;
+  flex-shrink: 0;
 }
 
 .inject-title {
   font-weight: 700;
   color: var(--ink);
-  font-size: 16px;
+  font-size: 18px;
 }
 
 .inject-sub {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
 }
 
 .inject-divider {
   border-top: 1px solid var(--card-border);
   margin-bottom: 16px;
+}
+
+.inject-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+@media (max-width: 760px) {
+  .inject-meta {
+    flex-wrap: wrap;
+  }
+
+  .inject-owner {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .inject-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .inject-eyebrow {
@@ -952,7 +1010,7 @@ h1, h2, h3, .title, .otp-title, .phases-heading {
 
 .inject-eyebrow-decision {
   color: var(--teal);
-  margin-top: 12px;
+  margin-top: 0;
 }
 
 .inject-message {

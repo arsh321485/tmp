@@ -626,7 +626,7 @@ h1, h2, h3, .title, .otp-title, .phases-heading {
 .otp-tag-row {
   display: flex;
   justify-content: flex-end;
-  margin-bottom: -8px;
+  margin-bottom: 20px;
 }
 
 .otp-tag {

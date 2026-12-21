@@ -1286,7 +1286,7 @@ h1, h2, h3, h4, .title, .otp-title {
 .otp-tag-row {
   display: flex;
   justify-content: flex-end;
-  margin-bottom: -8px;
+  margin-bottom: 20px;
 }
 
 .otp-tag {

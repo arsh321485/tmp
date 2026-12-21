@@ -79,9 +79,22 @@
             <div class="review-header">
               <div class="site-tag"><span>Live drill</span>From your TestMyPlan Slack workspace</div>
               <h1 class="title"><span class="title-plain">Decision</span> <span class="title-accent">cards</span></h1>
-              <p class="step-para breadcrumb">
-                {{ [scenario?.threat_label, scenario?.incident_name, scenario?.cause_name].filter(Boolean).join("  ›  ") }}
-              </p>
+              <div class="breadcrumb-row">
+                <span v-if="scenario?.threat_label" class="breadcrumb-item">
+                  <span class="breadcrumb-label">Threat</span>
+                  <span class="breadcrumb-value">{{ scenario.threat_label }}</span>
+                </span>
+                <span v-if="scenario?.threat_label && scenario?.incident_name" class="breadcrumb-sep">›</span>
+                <span v-if="scenario?.incident_name" class="breadcrumb-item">
+                  <span class="breadcrumb-label">Scenario</span>
+                  <span class="breadcrumb-value">{{ scenario.incident_name }}</span>
+                </span>
+                <span v-if="scenario?.incident_name && scenario?.cause_name" class="breadcrumb-sep">›</span>
+                <span v-if="scenario?.cause_name" class="breadcrumb-item">
+                  <span class="breadcrumb-label">Cause</span>
+                  <span class="breadcrumb-value">{{ scenario.cause_name }}</span>
+                </span>
+              </div>
             </div>
 
             <div v-if="approved" class="approved-banner">✅ Approved</div>
@@ -487,11 +500,37 @@ h1, h2, h3, .title, .otp-title, .phases-heading {
   margin-bottom: 24px;
 }
 
-.breadcrumb {
+.breadcrumb-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.breadcrumb-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.breadcrumb-label {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--brand-red);
+}
+
+.breadcrumb-value {
   font-size: 14px;
   font-weight: 700;
   color: var(--ink);
-  margin-bottom: 20px;
+}
+
+.breadcrumb-sep {
+  color: var(--muted);
+  font-size: 14px;
 }
 
 .summary-card {

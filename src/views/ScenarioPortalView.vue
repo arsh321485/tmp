@@ -16,7 +16,9 @@
           <template v-if="stage === 'requesting'">
             <div class="otp-card requesting-card">
               <span class="otp-icon requesting-icon">
-                <span class="requesting-dot"></span>
+                <svg class="requesting-plane" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M21 3L3 10.5l7 2.5m11-10l-4 17-7-6.5m11-10.5L10 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
               </span>
               <h1 class="title">Confirming it's you…</h1>
               <p class="step-para requesting-para">We're sending a code to your Slack DM.</p>
@@ -552,18 +554,24 @@ h1, h2, h3, .title, .otp-title, .phases-heading {
   position: relative;
 }
 
-.requesting-dot {
-  display: inline-block;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--brand-red);
-  animation: requesting-pulse 1.4s infinite;
+.requesting-plane {
+  width: 30px;
+  height: 30px;
+  animation: requesting-send 1.6s ease-in-out infinite;
 }
 
-@keyframes requesting-pulse {
+@keyframes requesting-send {
+  0% {
+    transform: translate(-3px, 3px);
+    opacity: 0.4;
+  }
   50% {
-    opacity: 0.25;
+    transform: translate(3px, -3px);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-3px, 3px);
+    opacity: 0.4;
   }
 }
 

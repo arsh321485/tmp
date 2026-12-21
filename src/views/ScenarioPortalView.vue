@@ -15,7 +15,9 @@
           <!-- STEP: requesting the OTP (brief, auto-fires on page load) -->
           <template v-if="stage === 'requesting'">
             <div class="otp-card requesting-card">
-              <span class="requesting-dot"></span>
+              <span class="otp-icon requesting-icon">
+                <span class="requesting-dot"></span>
+              </span>
               <h1 class="title">Confirming it's you…</h1>
               <p class="step-para requesting-para">We're sending a code to your Slack DM.</p>
             </div>
@@ -543,17 +545,19 @@ h1, h2, h3, .title, .otp-title, .phases-heading {
 }
 
 .requesting-card {
-  padding: 48px 32px;
+  padding: 36px 32px;
+}
+
+.requesting-icon {
+  position: relative;
 }
 
 .requesting-dot {
   display: inline-block;
-  width: 10px;
-  height: 10px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
   background: var(--brand-red);
-  box-shadow: 0 0 0 5px rgba(226, 20, 27, 0.15);
-  margin-bottom: 18px;
   animation: requesting-pulse 1.4s infinite;
 }
 

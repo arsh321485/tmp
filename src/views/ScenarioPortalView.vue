@@ -21,6 +21,7 @@
           <!-- STEP: enter the OTP that was just DMed to them in Slack -->
           <template v-else-if="stage === 'otp'">
             <div class="otp-card">
+              <div class="site-tag otp-tag"><span>Secure</span>Verifying through your Slack workspace</div>
               <span class="otp-icon">
                 <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path d="M12 3.5l7 2.6v5.4c0 4.4-2.98 8.28-7 9.5-4.02-1.22-7-5.1-7-9.5V6.1l7-2.6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
@@ -618,6 +619,10 @@ h1, h2, h3, .title, .otp-title, .phases-heading {
 
 .review-header {
   margin-bottom: 8px;
+}
+
+.otp-tag {
+  margin-bottom: 20px;
 }
 
 .site-tag {

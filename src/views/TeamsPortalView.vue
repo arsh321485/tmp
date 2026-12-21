@@ -917,7 +917,7 @@ export default defineComponent({
   --bg-cream: #fbf9f8;
   --ink: #141516;
   --muted: #625e5d;
-  --teal: #0e6e69;
+  --teal: #006767;
   --teal-bg: #dff1ee;
   --footer-teal: #4ac7b7;
   --card-bg: #ffffff;
@@ -1250,7 +1250,7 @@ h1, h2, h3, h4, .title, .otp-title {
   width: 220px;
   padding: 14px 16px;
   margin-bottom: 18px;
-  border-radius: 8px;
+  border-radius: 10px;
   border: 1px solid var(--card-border);
   background: var(--card-bg);
   font-size: 24px;
@@ -1438,7 +1438,7 @@ h1, h2, h3, h4, .title, .otp-title {
   align-items: center;
   gap: 6px;
   padding: 9px 14px;
-  border-radius: 8px;
+  border-radius: 10px;
   border: 1px solid var(--card-border);
   background: var(--card-bg);
   color: var(--ink);
@@ -1488,7 +1488,7 @@ h1, h2, h3, h4, .title, .otp-title {
 
 .priority-tab {
   padding: 7px 14px;
-  border-radius: 8px;
+  border-radius: 10px;
   border: 1px solid var(--card-border);
   background: var(--card-bg);
   color: var(--ink);
@@ -1584,9 +1584,10 @@ h1, h2, h3, h4, .title, .otp-title {
   width: 36px;
   height: 20px;
   border-radius: 999px;
-  background: #e2e2e2;
+  background: var(--card-border);
   position: relative;
   display: inline-block;
+  transition: background 0.15s ease;
 }
 
 .info-toggle-on {
@@ -1762,7 +1763,16 @@ h1, h2, h3, h4, .title, .otp-title {
   flex-wrap: wrap;
   gap: 10px;
   margin-bottom: 10px;
+  padding: 6px 8px;
+  margin-left: -8px;
+  margin-right: -8px;
+  border-radius: 10px;
   cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.role-block-head:hover {
+  background: var(--surface-2, #f4f1f0);
 }
 
 .role-block-head h4 {
@@ -1827,7 +1837,7 @@ h1, h2, h3, h4, .title, .otp-title {
   border: 1.4px solid var(--teal);
   color: #fff;
   background: var(--teal);
-  border-radius: 8px;
+  border-radius: 10px;
   padding: 8px 0;
   width: 100%;
   font-weight: 700;
@@ -1849,7 +1859,7 @@ h1, h2, h3, h4, .title, .otp-title {
   border: 1.4px solid var(--brand-red);
   color: #fff;
   background: var(--brand-red);
-  border-radius: 8px;
+  border-radius: 10px;
   padding: 8px 0;
   width: 100%;
   font-weight: 700;
@@ -1906,7 +1916,7 @@ h1, h2, h3, h4, .title, .otp-title {
   width: 100%;
   max-width: 220px;
   padding: 7px 10px;
-  border-radius: 8px;
+  border-radius: 10px;
   border: 1px solid var(--card-border);
   background: var(--bg-cream);
   font-size: 13px;
@@ -1928,7 +1938,7 @@ h1, h2, h3, h4, .title, .otp-title {
   border: 1.4px solid var(--brand-red);
   color: var(--brand-red);
   background: transparent;
-  border-radius: 8px;
+  border-radius: 10px;
   padding: 8px 0;
   width: 100%;
   font-weight: 700;
@@ -1961,7 +1971,7 @@ h1, h2, h3, h4, .title, .otp-title {
 .apply-toggle {
   background: none;
   border: 1px solid var(--card-border);
-  border-radius: 8px;
+  border-radius: 10px;
   padding: 9px 16px;
   font-size: 14px;
   font-weight: 700;

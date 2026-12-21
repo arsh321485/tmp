@@ -1,13 +1,6 @@
 <template>
   <main class="auth-page">
-    <div class="top-bar">
-      <div class="top-bar-inner">
-        <div class="top-bar-logo">
-          <img src="@/assets/images/tmp-app-icon.png" alt="TestMyPlan" class="top-bar-logo-mark" />
-          <span class="top-bar-logo-text">TestMyPlan</span>
-        </div>
-      </div>
-    </div>
+    <MainNavbar />
     <div class="container">
       <div class="auth-wrapper">
         <div class="auth-left">
@@ -134,6 +127,7 @@
 
 <script lang="ts">
 import { defineComponent } from "vue";
+import MainNavbar from "../components/MainNavbar.vue";
 
 interface InjectOption {
   option: string;
@@ -170,6 +164,9 @@ interface Scenario {
 
 export default defineComponent({
   name: "ScenarioPortal",
+  components: {
+    MainNavbar,
+  },
   data() {
     return {
       stage: "requesting" as "requesting" | "otp" | "review" | "need_slack" | "error",
@@ -397,52 +394,13 @@ h1, h2, h3, .title, .otp-title, .phases-heading {
   align-items: stretch;
 }
 
-.top-bar {
-  background: rgba(251, 249, 248, 0.9);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--card-border);
-  position: sticky;
-  top: 0;
-  z-index: 20;
-}
-
-.top-bar-inner {
-  max-width: 1300px;
-  margin: 0 auto;
-  padding: 0 32px;
-  height: 72px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.top-bar-logo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.top-bar-logo-mark {
-  height: 44px;
-  width: 44px;
-  border-radius: 10px;
-  object-fit: cover;
-  display: block;
-}
-
-.top-bar-logo-text {
-  font-family: var(--font-disp);
-  font-weight: 700;
-  font-size: 19px;
-  letter-spacing: -0.03em;
-  color: var(--ink);
-}
 
 .container {
   display: flex;
   flex-direction: column;
   align-items: center;
   width: 100%;
+  padding-top: 110px;
 }
 
 .auth-wrapper {

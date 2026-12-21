@@ -117,14 +117,19 @@
             <div class="phase-block">
               <div v-for="inject in activePhaseInjects" :key="inject.inject_id" class="inject-card">
                 <div class="inject-meta">
-                  <span class="inject-num">{{ inject.seq }}.</span>
-                  <span class="inject-title">{{ inject.title }}</span>
+                  <span class="inject-num">{{ inject.seq }}</span>
+                  <div class="inject-meta-text">
+                    <span class="inject-title">{{ inject.title }}</span>
+                    <span class="inject-sub">To: {{ inject.target_role }}</span>
+                  </div>
                 </div>
-                <p class="inject-sub">To: {{ inject.target_role }}</p>
-                <p class="inject-label">INJECT</p>
+                <div class="inject-divider"></div>
+                <span class="inject-eyebrow">Inject</span>
                 <p class="inject-message">{{ inject.inject_message }}</p>
-                <p v-if="inject.decision_question" class="inject-label">DECISION</p>
-                <p v-if="inject.decision_question" class="inject-question">{{ inject.decision_question }}</p>
+                <template v-if="inject.decision_question">
+                  <span class="inject-eyebrow inject-eyebrow-decision">Decision</span>
+                  <p class="inject-question">{{ inject.decision_question }}</p>
+                </template>
                 <div v-if="inject.options?.length" class="inject-options">
                   <div v-for="(opt, oi) in inject.options" :key="oi" class="inject-option">
                     <span class="option-tag" :class="`option-tag-${(opt.rating || '').toLowerCase()}`">
@@ -826,14 +831,29 @@ h1, h2, h3, .title, .otp-title, .phases-heading {
 
 .inject-meta {
   display: flex;
-  align-items: baseline;
-  gap: 8px;
-  margin-bottom: 4px;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
 }
 
 .inject-num {
-  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--pink-bg);
   color: var(--brand-red);
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.inject-meta-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .inject-title {
@@ -844,16 +864,28 @@ h1, h2, h3, .title, .otp-title, .phases-heading {
 
 .inject-sub {
   font-size: 13px;
-  font-weight: 700;
-  color: var(--ink);
-  margin-bottom: 8px;
+  font-weight: 600;
+  color: var(--muted);
 }
 
-.inject-label {
-  font-size: 15px;
+.inject-divider {
+  border-top: 1px solid var(--card-border);
+  margin-bottom: 16px;
+}
+
+.inject-eyebrow {
+  display: inline-block;
+  font-size: 11px;
   font-weight: 800;
-  color: var(--ink);
-  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--brand-red);
+  margin-bottom: 6px;
+}
+
+.inject-eyebrow-decision {
+  color: var(--teal);
+  margin-top: 12px;
 }
 
 .inject-message {
@@ -880,6 +912,14 @@ h1, h2, h3, .title, .otp-title, .phases-heading {
   display: flex;
   align-items: flex-start;
   gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface-2, #f4f1f0);
+  transition: background 0.15s ease;
+}
+
+.inject-option:hover {
+  background: var(--card-border);
 }
 
 .option-tag {

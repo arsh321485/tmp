@@ -124,7 +124,11 @@
                     </span>
                     {{ phase.name }}
                   </button>
-                  <span v-if="pi < phasesWithInjects.length - 1" class="phase-tab-connector"></span>
+                  <span
+                    v-if="pi < phasesWithInjects.length - 1"
+                    class="phase-tab-connector"
+                    :class="{ 'phase-tab-connector-done': pi < phasesWithInjects.findIndex((p) => p.name === activePhaseTab) }"
+                  ></span>
                 </template>
               </div>
             </div>
@@ -835,21 +839,29 @@ h1, h2, h3, .title, .otp-title, .phases-heading {
   flex-shrink: 0;
 }
 
+.phase-tab-connector-done {
+  background: var(--brand-yellow);
+}
+
 .phase-tab:hover {
-  border-color: var(--teal);
+  border-color: var(--brand-red);
   transform: translateY(-1px);
 }
 
 .phase-tab-done .phase-tab-num {
-  background: var(--green-bg);
-  color: var(--green);
+  background: rgba(255, 194, 26, 0.3);
+  color: #8a6400;
+}
+
+.phase-tab-done {
+  border-color: rgba(255, 194, 26, 0.5);
 }
 
 .phase-tab-active {
-  background: var(--teal);
-  border-color: var(--teal);
+  background: var(--brand-red);
+  border-color: var(--brand-red);
   color: #fff;
-  box-shadow: 0 2px 8px rgba(0, 103, 103, 0.25);
+  box-shadow: 0 2px 8px rgba(226, 20, 27, 0.25);
 }
 
 .phase-tab-active .phase-tab-num {

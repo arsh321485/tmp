@@ -14,8 +14,11 @@
 
           <!-- STEP: requesting the OTP (brief, auto-fires on page load) -->
           <template v-if="stage === 'requesting'">
-            <h1 class="title">Confirming it's you…</h1>
-            <p class="step-para">We're sending a code to your Slack DM.</p>
+            <div class="otp-card requesting-card">
+              <span class="requesting-dot"></span>
+              <h1 class="title">Confirming it's you…</h1>
+              <p class="step-para requesting-para">We're sending a code to your Slack DM.</p>
+            </div>
           </template>
 
           <!-- STEP: enter the OTP that was just DMed to them in Slack -->
@@ -1108,6 +1111,31 @@ h1, h2, h3, h4, .title, .otp-title {
   border-radius: 20px;
   padding: 36px 32px;
   text-align: center;
+}
+
+.requesting-card {
+  padding: 48px 32px;
+}
+
+.requesting-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--brand-red);
+  box-shadow: 0 0 0 5px rgba(226, 20, 27, 0.15);
+  margin-bottom: 18px;
+  animation: requesting-pulse 1.4s infinite;
+}
+
+@keyframes requesting-pulse {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.requesting-para {
+  margin-bottom: 0;
 }
 
 .otp-icon {

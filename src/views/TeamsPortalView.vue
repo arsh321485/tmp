@@ -317,14 +317,15 @@
                       </div>
                       <div class="role-buttons">
                         <span v-if="savingKey === activeTeam.slug + member.role" class="save-status">Saving…</span>
-                        <span v-else-if="savedKey === activeTeam.slug + member.role" class="save-status save-status-saved">✓ Saved &amp; sent</span>
+                        <span
+                          v-else-if="(member.primary_slack_user_ids[0] || member.backup_slack_user_ids[0]) && isUnchangedSinceSave(activeTeam, member)"
+                          class="save-status save-status-saved"
+                        >
+                          ✓ Saved &amp; sent
+                        </span>
                         <button
+                          v-else-if="member.primary_slack_user_ids[0] || member.backup_slack_user_ids[0]"
                           class="save-send-btn"
-                          :disabled="
-                            savingKey === activeTeam.slug + member.role ||
-                            !(member.primary_slack_user_ids[0] || member.backup_slack_user_ids[0]) ||
-                            isUnchangedSinceSave(activeTeam, member)
-                          "
                           @click="saveAssignment(activeTeam, member)"
                         >
                           Save and send
@@ -496,7 +497,6 @@ export default defineComponent({
       members: [] as Member[],
       teams: [] as TeamDoc[],
       savingKey: "",
-      savedKey: "",
       removingKey: "",
       // Last-saved primary/backup per team+role, so "Save and send" is
       // only clickable when something has actually changed since the
@@ -765,14 +765,10 @@ export default defineComponent({
             backup_slack_user_ids: member.backup_slack_user_ids.filter(Boolean),
           }),
         });
-        this.savedKey = key;
         this.savedAssignments[key] = {
           primary: member.primary_slack_user_ids[0],
           backup: member.backup_slack_user_ids[0],
         };
-        setTimeout(() => {
-          if (this.savedKey === key) this.savedKey = "";
-        }, 2000);
       } finally {
         this.savingKey = "";
       }

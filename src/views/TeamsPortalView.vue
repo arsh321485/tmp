@@ -320,7 +320,11 @@
                         <span v-else-if="savedKey === activeTeam.slug + member.role" class="save-status save-status-saved">✓ Saved &amp; sent</span>
                         <button
                           class="save-send-btn"
-                          :disabled="savingKey === activeTeam.slug + member.role || !(member.primary_slack_user_ids[0] || member.backup_slack_user_ids[0])"
+                          :disabled="
+                            savingKey === activeTeam.slug + member.role ||
+                            !(member.primary_slack_user_ids[0] || member.backup_slack_user_ids[0]) ||
+                            isUnchangedSinceSave(activeTeam, member)
+                          "
                           @click="saveAssignment(activeTeam, member)"
                         >
                           Save and send
@@ -494,6 +498,11 @@ export default defineComponent({
       savingKey: "",
       savedKey: "",
       removingKey: "",
+      // Last-saved primary/backup per team+role, so "Save and send" is
+      // only clickable when something has actually changed since the
+      // last save -- previously it stayed active forever even right
+      // after a successful save, which looked like it hadn't saved.
+      savedAssignments: {} as Record<string, { primary: string | undefined; backup: string | undefined }>,
       tierOrder: TIER_ORDER,
       activeTier: "Mandatory",
       activeTeamSlug: "",
@@ -715,9 +724,22 @@ export default defineComponent({
       const teamsData = await teamsResp.json();
       this.members = membersData.members || [];
       this.teams = teamsData.teams || [];
+      for (const team of this.teams) {
+        for (const member of team.members) {
+          this.savedAssignments[team.slug + member.role] = {
+            primary: member.primary_slack_user_ids[0],
+            backup: member.backup_slack_user_ids[0],
+          };
+        }
+      }
       const firstInTier = this.teamsInTier(this.activeTier)[0];
       this.activeTeamSlug = firstInTier ? firstInTier.slug : "";
       this.stage = "assign";
+    },
+    isUnchangedSinceSave(team: TeamDoc, member: TeamMemberRow): boolean {
+      const saved = this.savedAssignments[team.slug + member.role];
+      if (!saved) return false; // never saved/loaded yet -- treat as changed so it's savable
+      return saved.primary === member.primary_slack_user_ids[0] && saved.backup === member.backup_slack_user_ids[0];
     },
     async saveAssignment(team: TeamDoc, member: TeamMemberRow) {
       // A person just made primary can't also still be their own backup --
@@ -744,6 +766,10 @@ export default defineComponent({
           }),
         });
         this.savedKey = key;
+        this.savedAssignments[key] = {
+          primary: member.primary_slack_user_ids[0],
+          backup: member.backup_slack_user_ids[0],
+        };
         setTimeout(() => {
           if (this.savedKey === key) this.savedKey = "";
         }, 2000);
@@ -770,6 +796,7 @@ export default defineComponent({
         member.backup_slack_user_ids = [undefined];
         member.primary_status = null;
         member.backup_status = null;
+        this.savedAssignments[key] = { primary: undefined, backup: undefined };
       } finally {
         this.removingKey = "";
       }

@@ -281,6 +281,9 @@
                     <span v-if="member.backup_status" class="status-tag" :class="statusTagClass(member.backup_status)">
                       Backup {{ statusTagLabel(member.backup_status) }}
                     </span>
+                    <span v-if="member.both_declined" class="status-tag status-tag-declined">
+                      ⚠ No coverage -- both declined
+                    </span>
                   </span>
                   <span class="role-block-chevron" :class="{ 'role-block-chevron-open': expandedRole === member.role }">
                     <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -451,6 +454,7 @@ interface TeamMemberRow {
   backup_slack_user_ids: (string | undefined)[];
   primary_status: string | null;
   backup_status: string | null;
+  both_declined: boolean;
   responsibility: string;
   activities: Activity[];
 }
@@ -858,12 +862,14 @@ export default defineComponent({
     },
     statusTagLabel(status: string): string {
       if (status === "acknowledged") return "✓ Acknowledged";
+      if (status === "declined") return "✕ Declined";
       if (status === "sent") return "✉ Card sent";
       if (status === "failed") return "⚠ Failed to send";
       return "";
     },
     statusTagClass(status: string): string {
       if (status === "acknowledged") return "status-tag-ack";
+      if (status === "declined") return "status-tag-declined";
       if (status === "failed") return "status-tag-failed";
       return "status-tag-sent";
     },
@@ -1909,6 +1915,11 @@ h1, h2, h3, h4, .title, .otp-title {
 }
 
 .status-tag-failed {
+  background: var(--urgent-bg);
+  color: var(--urgent-fg);
+}
+
+.status-tag-declined {
   background: var(--urgent-bg);
   color: var(--urgent-fg);
 }

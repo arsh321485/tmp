@@ -2014,11 +2014,18 @@ h1, h2, h3, h4, .title, .otp-title {
   margin-top: 8px;
   padding: 8px 16px;
   border-radius: 999px;
-  border: 1px solid var(--border);
-  background: #fff;
-  font-weight: 600;
+  border: 1px solid var(--brand-red);
+  background: var(--brand-red);
+  color: #fff;
+  font-weight: 700;
   font-size: 13px;
   cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.overview-toggle-btn:hover {
+  background: var(--brand-red-dark, #b91c1c);
+  transform: translateY(-1px);
 }
 
 .overview-overlay {

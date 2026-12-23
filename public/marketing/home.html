@@ -718,13 +718,13 @@ footer nav a{color:var(--muted);font-weight:600}
 <div class="wrap">
 <div class="sec-head">
 <div><div class="eyebrow">Live · global incident feed</div><h2>While you read this, someone is being hit.</h2></div>
-<p>Ransomware claims, reported cyberattacks, data breaches and actively exploited vulnerabilities, from public sources worldwide. Every one of these organisations had a plan. The question is whether it had been tested.</p>
+<p>Ransomware claims, reported cyberattacks, data breaches, exploited vulnerabilities, security advisories and malware, from public sources worldwide. Every one of these organisations had a plan. The question is whether it had been tested.</p>
 </div>
 <div class="feed-grid">
 <div class="feed">
 <div class="feed-top"><b>Latest threats</b><span id="feed-clock">Connecting…</span></div>
 <ul class="feed-list" id="feed-list"></ul>
-<div class="feed-src" id="feed-src"><a href="/home/live-threats" target="_top" class="btn btn-red btn-sm" style="text-decoration:none;color:#fff">Open the live threat page →</a><span id="feed-note">Sources: ransomware.live, Have I Been Pwned, CISA KEV</span></div>
+<div class="feed-src" id="feed-src"><a href="/home/live-threats" target="_top" class="btn btn-red btn-sm" style="text-decoration:none;color:#fff">Open the live threat page →</a><span id="feed-note">Sources: ransomware.live, Have I Been Pwned, CISA KEV, GitHub Advisory Database, CIRCL, GitHub Malware Advisories</span></div>
 </div>
 <div class="stats">
 <div class="stat"><small>Ransomware claims · 24 h</small><b id="st-24">—</b><p>publicly disclosed</p></div>
@@ -763,7 +763,7 @@ const F=window.TMPFeed,list=document.getElementById('feed-list'),clock=document.
 async function load(){const d=await F.loadAll();const pick=[],seen={};d.items.forEach(x=>{seen[x.type]=(seen[x.type]||0);if(pick.length<9&&seen[x.type]<3){pick.push(x);seen[x.type]++}});pick.sort((a,b)=>b.d-a.d);
 list.innerHTML=pick.map((x,i)=>`<li style="animation-delay:${i*70}ms"><span class="f-t${Date.now()-x.d<F.H*3?' new':''}">${F.ago(x.d)}</span><div class="f-m"><b>${F.esc(x.title)}</b><small>${F.esc(x.meta)}${(s=>s?`<a class="srcl" href="${F.esc(s.url)}" target="_blank" rel="noopener">Source: ${F.esc(s.name)} ↗</a>`:'')(F.src?F.src(x):null)}</small></div><span class="f-k" style="background:${F.T[x.type].color}">${F.T[x.type].label}</span></li>`).join('');
 const s=F.stats(d.items);document.getElementById('st-24').textContent=s.rw24>=s.rwTotal&&s.rwTotal>=100?'100+':s.rw24;document.getElementById('st-c').textContent=F.fmt(s.acc30);document.getElementById('st-cl').textContent='across '+s.br30+' new breach'+(s.br30===1?'':'es');document.getElementById('st-s').textContent=s.kev30;document.getElementById('st-sp').textContent=s.kevRw30+' linked to ransomware';
-const live=Object.values(d.status).filter(v=>v.live).length;clock.textContent=live?'Updated '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'Sample data';document.getElementById('feed-note').textContent=live===4?'4 public sources · refreshes every 5 minutes':live+' of 4 sources live · others show sample data';
+const live=Object.values(d.status).filter(v=>v.live).length;const total=Object.keys(d.status).length;clock.textContent=live?'Updated '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'Sample data';document.getElementById('feed-note').textContent=live===total?total+' public sources · refreshes every 5 minutes':live+' of '+total+' sources live · others show sample data';
 }
 load();setInterval(load,3e5);
 })();

@@ -92,6 +92,9 @@
                   <p class="step-para">Assign primary, backup and team members with roles and responsibilities.</p>
                 </div>
               </div>
+              <button type="button" class="overview-toggle-btn" @click="showOverview = true">
+                View acceptance status
+              </button>
             </div>
 
             <div class="summary-card">
@@ -415,6 +418,57 @@
               </button>
               <p class="submit-hint">Every change already saved as you went -- this pushes a live refresh of the Teams card in Slack too, so it matches right away.</p>
             </div>
+
+            <!-- Full-screen "who accepted / who rejected" summary --
+                 every role across every team, flattened into one list,
+                 no-coverage rows (both Primary and Backup declined)
+                 shown first since those need action. -->
+            <div v-if="showOverview" class="overview-overlay">
+              <div class="overview-panel">
+                <div class="overview-panel-head">
+                  <h2>Acceptance status -- all teams</h2>
+                  <button type="button" class="overview-close-btn" @click="showOverview = false">Close</button>
+                </div>
+                <p class="step-para">Every role across every team, with who accepted and who declined.</p>
+
+                <div v-if="!overviewRows().length" class="info-value">No roles assigned yet.</div>
+
+                <div v-else class="overview-table">
+                  <div class="overview-row overview-row-head">
+                    <span>Team</span>
+                    <span>Role</span>
+                    <span>Primary</span>
+                    <span>Backup</span>
+                  </div>
+                  <div
+                    v-for="(row, idx) in overviewRows()"
+                    :key="idx"
+                    class="overview-row-wrap"
+                    :class="{ 'overview-row-flagged': row.bothDeclined }"
+                  >
+                    <div class="overview-row">
+                      <span>{{ row.teamName }}</span>
+                      <span>{{ row.role }}</span>
+                      <span>
+                        {{ row.primaryName }}
+                        <span v-if="row.primaryStatus" class="status-tag" :class="statusTagClass(row.primaryStatus)">
+                          {{ statusTagLabel(row.primaryStatus) }}
+                        </span>
+                      </span>
+                      <span>
+                        {{ row.backupName }}
+                        <span v-if="row.backupStatus" class="status-tag" :class="statusTagClass(row.backupStatus)">
+                          {{ statusTagLabel(row.backupStatus) }}
+                        </span>
+                      </span>
+                    </div>
+                    <span v-if="row.bothDeclined" class="status-tag status-tag-declined overview-flag-note">
+                      ⚠ No coverage -- both declined
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </template>
 
           <!-- STEP: came here directly, not via the Slack link -->
@@ -500,6 +554,7 @@ export default defineComponent({
       errorMessage: "",
       members: [] as Member[],
       teams: [] as TeamDoc[],
+      showOverview: false,
       savingKey: "",
       removingKey: "",
       // Last-saved primary/backup per team+role, so "Save and send" is
@@ -885,6 +940,36 @@ export default defineComponent({
     nameFor(id: string | undefined): string {
       if (!id) return "?";
       return this.members.find((p) => p.i === id)?.n || "?";
+    },
+    overviewRows(this: any): Array<{
+      teamName: string;
+      tier: string;
+      role: string;
+      primaryName: string;
+      primaryStatus: string | null;
+      backupName: string;
+      backupStatus: string | null;
+      bothDeclined: boolean;
+    }> {
+      const rows: any[] = [];
+      for (const team of this.teams) {
+        for (const member of team.members) {
+          if (!member.primary_slack_user_ids[0] && !member.backup_slack_user_ids[0]) continue;
+          rows.push({
+            teamName: team.name,
+            tier: team.tier,
+            role: member.role,
+            primaryName: this.nameFor(member.primary_slack_user_ids[0]),
+            primaryStatus: member.primary_status,
+            backupName: this.nameFor(member.backup_slack_user_ids[0]),
+            backupStatus: member.backup_status,
+            bothDeclined: member.both_declined,
+          });
+        }
+      }
+      // No-coverage rows first -- that's what the admin actually needs
+      // to act on; everything else follows in team order.
+      return rows.sort((a, b) => (b.bothDeclined ? 1 : 0) - (a.bothDeclined ? 1 : 0));
     },
     staffedRoles(team: TeamDoc): TeamMemberRow[] {
       return team.members.filter((m) => m.primary_slack_user_ids[0]);
@@ -1922,6 +2007,91 @@ h1, h2, h3, h4, .title, .otp-title {
 .status-tag-declined {
   background: var(--urgent-bg);
   color: var(--urgent-fg);
+}
+
+.overview-toggle-btn {
+  align-self: flex-start;
+  margin-top: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: #fff;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.overview-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 20, 20, 0.45);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 24px;
+  z-index: 50;
+  overflow-y: auto;
+}
+
+.overview-panel {
+  background: #fff;
+  border-radius: 16px;
+  padding: 28px;
+  width: 100%;
+  max-width: 920px;
+}
+
+.overview-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.overview-close-btn {
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.overview-table {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.overview-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1.4fr 1.4fr 1.4fr;
+  gap: 12px;
+  padding: 10px 12px;
+  align-items: center;
+  font-size: 13px;
+}
+
+.overview-row-head {
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+.overview-row-wrap {
+  border-radius: 10px;
+  background: var(--bg-subtle, #f7f6f4);
+}
+
+.overview-row-flagged {
+  background: var(--urgent-bg);
+}
+
+.overview-flag-note {
+  display: inline-block;
+  margin: 0 12px 10px;
 }
 
 .role-picker-table .table-header,

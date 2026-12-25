@@ -139,16 +139,9 @@
                             Sign up with Slack
                         </button>
 
-                        <button
-                            type="button"
-                            class="btn-connect btn-connect-teams btn-connect-disabled"
-                            aria-disabled="true"
-                            title="Coming soon"
-                            @click.prevent
-                        >
+                        <button class="btn-connect btn-connect-teams" @click="handleConnect('teams')">
                             <img class="connect-mark" src="/marketing/assets/logos/teams-mark.png" alt="" />
                             Sign up with Microsoft Teams
-                            <span class="connect-soon">Coming soon</span>
                         </button>
 
                         <button
@@ -395,7 +388,7 @@ export default {
         },
 
         async handleConnect(this: any, provider: "slack" | "teams" | "google") {
-            if (provider === "teams" || provider === "google") return;
+            if (provider === "google") return;
             this.formError = "";
             const { org_name, industry, website_url } = this.orgProfile;
             if (!org_name.trim() || !industry || !website_url.trim()) {
